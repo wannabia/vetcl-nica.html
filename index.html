@@ -819,6 +819,391 @@
       <div class="modal-header">
         <h2 id="modal-title">Cadastrar Paciente</h2>
         <button class="btn btn-rosa btn-sm" onclick="closePatientModal()">✕</button>
+      </dive;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--turquesa-forte);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.22);
+    }
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    /* Timeline de Evoluções */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .timeline-item {
+      background: var(--branco);
+      border: 1px solid var(--azul-borda);
+      border-left: 5px solid var(--turquesa-forte);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .timeline-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--turquesa-texto);
+      background: var(--turquesa);
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-text {
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+
+    /* Exames */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .exam-card {
+      background: var(--branco);
+      border: 1px solid var(--azul-borda);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exam-thumb {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #F3F4F6;
+    }
+
+    /* Receita Preview */
+    .med-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 2fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+      background: var(--branco);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--azul-borda);
+      margin-bottom: 8px;
+    }
+    @media (max-width: 780px) {
+      .med-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Atalhos rápidos */
+    .shortcut-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* Modal Cadastro */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(76, 29, 149, 0.25);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--lilas-card);
+      border: 2px solid var(--rosa-borda);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(88, 28, 135, 0.18);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--lilas-borda);
+    }
+    .modal-header h2 {
+      color: var(--rosa-texto);
+      font-size: 1.15rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--lilas-borda);
+    }
+
+    /* Gaveta Ferramentas */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(124, 45, 18, 0.2);
+      display: none;
+      z-index: 70;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 410px;
+      height: 100vh;
+      background: var(--laranja-bg);
+      border-left: 3px solid var(--laranja-borda);
+      box-shadow: -8px 0 30px rgba(124, 45, 18, 0.15);
+      z-index: 75;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 18px;
+      gap: 14px;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--laranja-borda);
+      padding-bottom: 10px;
+    }
+    .drawer-header h2 {
+      color: var(--laranja-texto);
+      font-size: 1.15rem;
+    }
+
+    .tool-box {
+      background: var(--branco);
+      border: 1px solid var(--laranja-borda);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .tool-box h3 {
+      font-size: 0.95rem;
+      color: var(--laranja-texto);
+      margin-bottom: 8px;
+    }
+
+    /* Cronômetro 15s */
+    .timer-display {
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--laranja-texto);
+      margin: 6px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #FFEDD5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #FDBA74, #FACC15);
+      transition: width 0.1s linear;
+    }
+
+    /* Calculadora */
+    .calc-display {
+      width: 100%;
+      text-align: right;
+      font-size: 1.35rem;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--laranja-borda);
+      background: #FFF7ED;
+      margin-bottom: 8px;
+      font-weight: 700;
+      color: var(--laranja-texto);
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .calc-grid button {
+      justify-content: center;
+      padding: 10px;
+      background: var(--laranja-bg);
+      color: var(--laranja-texto);
+      border: 1px solid var(--laranja-borda);
+      font-size: 1rem;
+    }
+    .calc-grid button.op {
+      background: var(--amarelo);
+      color: var(--amarelo-texto);
+      border-color: var(--amarelo-borda);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--amarelo);
+      color: var(--amarelo-texto);
+      border: 2px solid var(--amarelo-borda);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: var(--sombra);
+      z-index: 100;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    /* Área de Impressão / PDF */
+    #print-area { display: none; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        display: block;
+        position: absolute;
+        inset: 0;
+        background: #FFFFFF;
+        color: #111827;
+        padding: 24px;
+        font-size: 12pt;
+      }
+      .print-via {
+        border: 1.5px solid #374151;
+        border-radius: 8px;
+        padding: 18px;
+        margin-bottom: 18px;
+        page-break-inside: avoid;
+      }
+      .print-header {
+        border-bottom: 2px solid #0F766E;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .print-title {
+        font-size: 15pt;
+        font-weight: 800;
+        color: #0F766E;
+      }
+      .print-section {
+        margin-top: 12px;
+      }
+      .print-section h4 {
+        font-size: 11pt;
+        border-bottom: 1px solid #D1D5DB;
+        padding-bottom: 3px;
+        margin-bottom: 6px;
+        color: #1F2937;
+      }
+      .print-sig {
+        margin-top: 36px;
+        text-align: center;
+      }
+      .print-sig-line {
+        border-top: 1px solid #111827;
+        width: 260px;
+        margin: 0 auto 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🐾</div>
+      <div>
+        <h1>VetClinica</h1>
+        <p>Clínica Médica, Cirúrgica &amp; Pets Não Convencionais</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="btn btn-laranja btn-sm" href="https://www.vetsmart.com.br" target="_blank" rel="noopener">💊 Vet Smart</a>
+      <a class="btn btn-laranja btn-sm" href="https://vetprescreve.com.br" target="_blank" rel="noopener">📋 Vet Prescreve</a>
+      <a class="btn btn-laranja btn-sm" href="https://vetguide.com.br" target="_blank" rel="noopener">📘 Vet Guide</a>
+      <button class="btn btn-laranja" onclick="openDrawer()">🧰 Ferramentas</button>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <!-- Sidebar Pacientes -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Pacientes</h2>
+        <button class="btn btn-rosa btn-sm" onclick="openPatientModal()">+ Novo Paciente</button>
+      </div>
+      <input type="text" id="search-input" class="search-box" placeholder="Buscar por animal, tutor ou CPF..." oninput="renderPatientList()" />
+      <div id="patient-list" class="patient-list"></div>
+      <div class="backup-row">
+        <button class="btn btn-rosa btn-sm" onclick="exportBackup()">⬇ Backup JSON</button>
+        <label class="btn btn-rosa btn-sm" style="cursor:pointer;">
+          ⬆ Importar JSON
+          <input type="file" accept=".json" style="display:none" onchange="importBackup(event)" />
+        </label>
+      </div>
+    </aside>
+
+    <!-- Painel Principal -->
+    <main class="main-panel" id="main-panel">
+      <div class="empty-state">
+        <div class="emoji">🩺</div>
+        <h2>Selecione ou cadastre um paciente</h2>
+        <p style="margin-top:6px;">Seus prontuários, cirurgias, exames e receitas ficam salvos automaticamente neste navegador (independente do VetFicha).</p>
+        <button class="btn btn-rosa" style="margin-top:16px;" onclick="openPatientModal()">+ Cadastrar primeiro paciente</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Novo / Editar Paciente -->
+  <div class="modal-backdrop" id="patient-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Cadastrar Paciente</h2>
+        <button class="btn btn-rosa btn-sm" onclick="closePatientModal()">✕</button>
       </div>
       <form id="patient-form" onsubmit="savePatient(event)">
         <input type="hidden" id="edit-id" />
