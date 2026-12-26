@@ -183,7 +183,7 @@
       }
     }
 
-    /* Sidebar de Pacientes (Fundo lilás suave + botões rosa) */
+    /* Sidebar de Pacientes */
     .sidebar {
       background: var(--lilas-card);
       border: 1px solid var(--lilas-borda);
@@ -281,8 +281,6 @@
     }
     .badge-turquesa { background: var(--turquesa); color: var(--turquesa-texto); }
     .badge-amarelo { background: var(--amarelo); color: var(--amarelo-texto); }
-    .badge-laranja { background: var(--laranja-bg); color: var(--laranja-texto); }
-    .badge-rosa { background: var(--rosa-btn); color: var(--rosa-texto); }
 
     .patient-meta {
       font-size: 0.8rem;
@@ -297,7 +295,7 @@
       border-top: 1px dashed var(--lilas-borda);
     }
 
-    /* Área Principal (Prontuário & Módulos em Azul Claro Pastel) */
+    /* Área Principal */
     .main-panel {
       background: var(--azul-card);
       border: 1px solid var(--azul-borda);
@@ -375,7 +373,7 @@
     .tab-content { display: none; }
     .tab-content.active { display: block; }
 
-    /* Cards de Módulos dentro do Prontuário (Azul Pastel) */
+    /* Cards de Módulos dentro do Prontuário */
     .module-card {
       background: var(--azul-bg);
       border: 1px solid var(--azul-borda);
@@ -533,7 +531,7 @@
       margin-top: 8px;
     }
 
-    /* Modal Cadastro (Botões Rosa Pastel) */
+    /* Modal Cadastro */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -581,7 +579,7 @@
       border-top: 1px solid var(--lilas-borda);
     }
 
-    /* Gaveta Ferramentas (Laranja Pastel) */
+    /* Gaveta Ferramentas */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -831,14 +829,18 @@
           </div>
           <div class="field">
             <label>Espécie *</label>
-            <select id="f-especie" required>
+            <select id="f-especie" required onchange="toggleOtherSpeciesField()">
               <option value="Cão">Cão</option>
               <option value="Gato">Gato</option>
               <option value="Ave / Psitacídeo">Ave / Psitacídeo</option>
               <option value="Roedor / Lagomorfo">Roedor / Lagomorfo</option>
               <option value="Réptil">Réptil</option>
-              <option value="Outro Não Convencional">Outro Não Convencional</option>
+              <option value="Outro">Outro</option>
             </select>
+          </div>
+          <div class="field" id="f-especie-outro-wrap" style="display:none; grid-column: span 2;">
+            <label>Qual espécie? *</label>
+            <input type="text" id="f-especie-outro" placeholder="Digite a espécie do animal" />
           </div>
           <div class="field">
             <label>Raça / Subespécie</label>
@@ -883,10 +885,6 @@
           <label>Endereço Completo (linkado com Google Maps)</label>
           <input type="text" id="f-endereco" placeholder="Rua, número, bairro, cidade - UF" />
         </div>
-        <div class="field" style="margin-top:12px;">
-          <label>Manejo / Ambiente / Dieta (especialmente para Não Convencionais)</label>
-          <textarea id="f-manejo" placeholder="Tipo de recinto/gaiola/terrário, temperatura, umidade, substrato, dieta habitual..."></textarea>
-        </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-azul" onclick="closePatientModal()">Cancelar</button>
           <button type="submit" class="btn btn-rosa">💾 Salvar Ficha</button>
@@ -895,7 +893,7 @@
     </div>
   </div>
 
-  <!-- Gaveta Ferramentas (Laranja Pastel) -->
+  <!-- Gaveta Ferramentas -->
   <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
   <aside class="drawer" id="tools-drawer">
     <div class="drawer-header">
@@ -976,13 +974,11 @@
   <div id="print-area"></div>
 
   <script>
-    /* ============================
-       ESTADO & ARMAZENAMENTO ISOLADO
-       (Separado do VetFicha)
-    ============================ */
     const STORAGE_KEY = 'vetclinica_patients_v1';
     const VET_PROFILE_KEY = 'vetclinica_vet_profile_v1';
     const EPUB_DB_NAME = 'vetclinica_epub_db';
+
+    const PRESET_SPECIES = ['Cão', 'Gato', 'Ave / Psitacídeo', 'Roedor / Lagomorfo', 'Réptil'];
 
     let patients = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     let vetProfile = JSON.parse(localStorage.getItem(VET_PROFILE_KEY) || JSON.stringify({
@@ -1074,9 +1070,16 @@
         .replace(/"/g, '&quot;');
     }
 
-    /* ============================
-       LISTA & CADASTRO
-    ============================ */
+    function toggleOtherSpeciesField() {
+      const sel = document.getElementById('f-especie');
+      const wrap = document.getElementById('f-especie-outro-wrap');
+      const inp = document.getElementById('f-especie-outro');
+      const isOutro = sel.value === 'Outro';
+      wrap.style.display = isOutro ? 'flex' : 'none';
+      inp.required = isOutro;
+      if (!isOutro) inp.value = '';
+    }
+
     function renderPatientList() {
       const q = (document.getElementById('search-input').value || '').toLowerCase();
       const listEl = document.getElementById('patient-list');
@@ -1114,12 +1117,24 @@
       const form = document.getElementById('patient-form');
       form.reset();
       document.getElementById('edit-id').value = editId || '';
+      const sel = document.getElementById('f-especie');
+      const outroInp = document.getElementById('f-especie-outro');
+
       if (editId) {
         const p = patients.find(x => x.id === editId);
         if (!p) return;
         document.getElementById('modal-title').textContent = 'Editar Paciente';
         document.getElementById('f-nome').value = p.nome || '';
-        document.getElementById('f-especie').value = p.especie || 'Cão';
+
+        if (PRESET_SPECIES.includes(p.especie)) {
+          sel.value = p.especie;
+          outroInp.value = '';
+        } else {
+          sel.value = 'Outro';
+          outroInp.value = p.especie === 'Outro Não Convencional' ? '' : (p.especie || '');
+        }
+        toggleOtherSpeciesField();
+
         document.getElementById('f-raca').value = p.raca || '';
         document.getElementById('f-sexo').value = p.sexo || 'Macho Inteiro';
         document.getElementById('f-idade').value = p.idade || '';
@@ -1129,10 +1144,12 @@
         document.getElementById('f-tel').value = p.tel || '';
         document.getElementById('f-data').value = p.data || new Date().toISOString().split('T')[0];
         document.getElementById('f-endereco').value = p.endereco || '';
-        document.getElementById('f-manejo').value = p.manejo || '';
       } else {
         document.getElementById('modal-title').textContent = 'Cadastrar Paciente';
         document.getElementById('f-data').value = new Date().toISOString().split('T')[0];
+        sel.value = 'Cão';
+        outroInp.value = '';
+        toggleOtherSpeciesField();
       }
       document.getElementById('patient-modal').classList.add('open');
     }
@@ -1144,9 +1161,13 @@
     function savePatient(e) {
       e.preventDefault();
       const editId = document.getElementById('edit-id').value;
+      const selSpecies = document.getElementById('f-especie').value;
+      const customSpecies = document.getElementById('f-especie-outro').value.trim();
+      const finalSpecies = selSpecies === 'Outro' ? (customSpecies || 'Outro') : selSpecies;
+
       const dataObj = {
         nome: document.getElementById('f-nome').value.trim(),
-        especie: document.getElementById('f-especie').value,
+        especie: finalSpecies,
         raca: document.getElementById('f-raca').value.trim(),
         sexo: document.getElementById('f-sexo').value,
         idade: document.getElementById('f-idade').value.trim(),
@@ -1155,8 +1176,7 @@
         cpf: document.getElementById('f-cpf').value.trim(),
         tel: document.getElementById('f-tel').value.trim(),
         data: document.getElementById('f-data').value,
-        endereco: document.getElementById('f-endereco').value.trim(),
-        manejo: document.getElementById('f-manejo').value.trim()
+        endereco: document.getElementById('f-endereco').value.trim()
       };
 
       if (editId) {
@@ -1171,6 +1191,7 @@
         patients.unshift({
           id: newId,
           ...dataObj,
+          manejo: '',
           anamnese: '',
           sinaisVitais: { fc: '', fr: '', temp: '', ecc: '' },
           cirurgia: { procedimento: '', asa: 'ASA I', tempo: '', anestesia: '', descricao: '', posOp: '' },
@@ -1196,9 +1217,6 @@
       showToast('Ficha removida.');
     }
 
-    /* ============================
-       PAINEL PRINCIPAL (AZUL PASTEL)
-    ============================ */
     function switchTab(tab) {
       activeTab = tab;
       renderMainPanel();
@@ -1289,8 +1307,9 @@
           </div>
 
           <div class="module-card">
-            <h3>Anamnese &amp; Queixa Principal</h3>
+            <h3>Anamnese &amp; Manejo</h3>
             <div class="field">
+              <label>Anamnese / Queixa Principal</label>
               <textarea onchange="updateField('anamnese', this.value)" placeholder="Relato do tutor, histórico clínico, sinais observados...">${escapeHtml(p.anamnese || '')}</textarea>
             </div>
             <div class="field" style="margin-top:10px;">
@@ -1565,7 +1584,6 @@
       localStorage.setItem(VET_PROFILE_KEY, JSON.stringify(vetProfile));
     }
 
-    /* Receituário dinâmico */
     let rxMeds = [{ farmaco: '', conc: '', posologia: '', qtd: '' }];
 
     function renderRxMeds() {
@@ -1596,9 +1614,6 @@
       renderRxMeds();
     }
 
-    /* ============================
-       IMPRESSÃO / PDF
-    ============================ */
     function printProntuario() {
       const p = getCurrentPatient();
       if (!p) return;
@@ -1732,9 +1747,6 @@
       window.print();
     }
 
-    /* ============================
-       BACKUP JSON
-    ============================ */
     function exportBackup() {
       const blob = new Blob([JSON.stringify({ app: 'VetClinica', patients, vetProfile }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -1772,9 +1784,6 @@
       reader.readAsText(file);
     }
 
-    /* ============================
-       GAVETA FERRAMENTAS
-    ============================ */
     function openDrawer() {
       document.getElementById('drawer-backdrop').classList.add('open');
       document.getElementById('tools-drawer').classList.add('open');
@@ -1784,7 +1793,6 @@
       document.getElementById('tools-drawer').classList.remove('open');
     }
 
-    /* Cronômetro 15s com bipe */
     let timerRemaining = 15.0;
     let timerInterval = null;
 
@@ -1841,7 +1849,6 @@
       updateTimerUI();
     }
 
-    /* Regra de 3 */
     function calcR3() {
       const a = parseFloat(document.getElementById('r3-a').value);
       const b = parseFloat(document.getElementById('r3-b').value);
@@ -1854,7 +1861,6 @@
       }
     }
 
-    /* Calculadora */
     let calcExpr = '';
     function calcInput(val) {
       if (calcExpr === '0') calcExpr = '';
@@ -1880,7 +1886,6 @@
       }
     }
 
-    /* Leitor EPUB simples com JSZip + IndexedDB */
     let epubChaptersData = [];
 
     async function handleEpubUpload(event) {
@@ -1891,7 +1896,7 @@
         const arrayBuf = await file.arrayBuffer();
         await parseEpub(arrayBuf, file.name);
         saveEpubToDB(file.name, arrayBuf);
-      } catch (err) {
+      } catch {
         document.getElementById('epub-status').textContent = 'Erro ao abrir o EPUB.';
       }
     }
@@ -1950,7 +1955,6 @@
       };
     }
 
-    /* Inicialização */
     if (patients.length > 0) selectedId = patients[0].id;
     renderPatientList();
     renderMainPanel();
