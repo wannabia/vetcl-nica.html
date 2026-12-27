@@ -249,6 +249,16 @@
       font-size: 0.84rem;
       color: #1F2937;
     }
+    .doc-dual-sig {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 28px;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .doc-dual-sig { grid-template-columns: 1fr; }
+    }
 
     .vaccine-card {
       background: var(--branco); border: 1px solid var(--azul-borda);
@@ -307,17 +317,107 @@
 
     #print-area { display: none; }
     @media print {
-      @page { size: A4 portrait; margin: 9mm; }
-      body * { visibility: hidden; }
-      #print-area, #print-area * { visibility: visible; }
-      #print-area { display: block; position: absolute; inset: 0; background: #FFFFFF; color: #111827; font-size: 9.8pt; }
-      .print-via { border: 1.5px solid #111827; border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; page-break-inside: avoid; }
-      .print-via.via-especial { padding: 10px 12px; margin-bottom: 10px; font-size: 9.2pt; }
-      .print-header { border-bottom: 1.5px solid #111827; padding-bottom: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-      .print-title { font-size: 11.5pt; font-weight: 800; text-transform: uppercase; }
-      .print-sig-row { margin-top: 22px; padding-top: 6px; display: flex; justify-content: center; }
-      .print-sig { width: 100%; max-width: 380px; text-align: center; }
-      .print-sig-line { border-top: 1px solid #111827; width: 100%; margin: 0 auto 4px; }
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      html, body {
+        width: 210mm;
+        min-height: 297mm;
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      body * {
+        visibility: hidden;
+      }
+
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+
+      #print-area {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: #FFFFFF;
+        color: #111827;
+        font-size: 10pt;
+        line-height: 1.45;
+      }
+
+      .print-via {
+        width: 100%;
+        border: 1.2pt solid #111827;
+        border-radius: 4pt;
+        padding: 12mm 14mm;
+        margin-bottom: 10mm;
+        box-sizing: border-box;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .print-via.via-especial {
+        padding: 8mm 10mm;
+        margin-bottom: 6mm;
+        font-size: 9pt;
+      }
+
+      .print-header {
+        border-bottom: 1.2pt solid #111827;
+        padding-bottom: 6pt;
+        margin-bottom: 10pt;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10pt;
+      }
+
+      .print-title {
+        font-size: 12pt;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .atestado-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 8pt;
+        font-size: 9.2pt;
+      }
+
+      .atestado-table th,
+      .atestado-table td {
+        border: 0.75pt solid #111827;
+        padding: 5pt 6pt;
+      }
+
+      .doc-dual-sig {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16mm;
+        margin-top: 16mm;
+        text-align: center;
+        page-break-inside: avoid;
+      }
+
+      .doc-sig {
+        margin-top: 14mm;
+        text-align: center;
+        page-break-inside: avoid;
+      }
+
+      .doc-sig-line,
+      .print-sig-line {
+        border-top: 0.75pt solid #111827;
+        width: 100%;
+        max-width: 90mm;
+        margin: 0 auto 3pt;
+      }
     }
   </style>
 </head>
@@ -489,6 +589,17 @@
 
     const PRESET_SPECIES = ['Cão', 'Gato', 'Ave / Psitacídeo', 'Roedor / Lagomorfo', 'Réptil'];
 
+    const TERMOS_TITULOS = {
+      atestado_caes_gatos: 'ATESTADO SANITÁRIO PARA O TRÂNSITO DE CÃES E GATOS',
+      atestado_silvestres: 'ATESTADO SANITÁRIO PARA A EMISSÃO DE GTA DE ANIMAIS SILVESTRES',
+      eutanasia: 'TERMO DE AUTORIZAÇÃO PARA REALIZAÇÃO DE EUTANÁSIA',
+      cirurgia_anestesia: 'TERMO DE AUTORIZAÇÃO DE CIRURGIA E ANESTESIA',
+      internacao_uti: 'TERMO DE INTERNAÇÃO E CUIDADOS INTENSIVOS',
+      alta_pedido: 'TERMO DE RESPONSABILIDADE POR ALTA A PEDIDO / RECUSA DE CONDUTA',
+      procedimentos: 'TERMO DE AUTORIZAÇÃO DE PROCEDIMENTOS',
+      hospedagem: 'TERMO DE AUTORIZAÇÃO DE ESTADIA / HOSPEDAGEM'
+    };
+
     let patients = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     let vetProfile = { ...DEFAULT_VET_PROFILE, ...(JSON.parse(localStorage.getItem(VET_PROFILE_KEY) || '{}') || {}) };
     let rxTemplates = JSON.parse(localStorage.getItem(RX_TEMPLATES_KEY) || 'null');
@@ -513,41 +624,24 @@
       crmv: vetProfile.crmv || DEFAULT_VET_PROFILE.crmv,
       mapa: vetProfile.mapa || DEFAULT_VET_PROFILE.mapa
     };
-    let rxManipulado = {
-      formula: '',
-      veiculo: '',
-      posologia: '',
-      quantidade: ''
-    };
+    let rxManipulado = { formula: '', veiculo: '', posologia: '', quantidade: '' };
     let rxMeds = [{ farmaco: '', conc: '', posologia: '', qtd: '' }];
 
-    function saveRxTemplates() {
-      localStorage.setItem(RX_TEMPLATES_KEY, JSON.stringify(rxTemplates));
-    }
+    function saveRxTemplates() { localStorage.setItem(RX_TEMPLATES_KEY, JSON.stringify(rxTemplates)); }
 
     function saveCurrentAsRxTemplate() {
       const nomeInput = document.getElementById('rx-template-name');
       const nome = (nomeInput ? nomeInput.value : rxTemplateName).trim();
-      if (!nome) {
-        showToast('Digite um nome para salvar o modelo.');
-        return;
-      }
+      if (!nome) { showToast('Digite um nome para salvar o modelo.'); return; }
       const existingIdx = rxTemplates.findIndex(t => t.id === rxSelectedTemplateId || t.nome.toLowerCase() === nome.toLowerCase());
       const tplData = {
         id: existingIdx >= 0 ? rxTemplates[existingIdx].id : ('rxt_' + Date.now()),
-        nome,
-        tipo: rxTipo,
-        obs: rxObs,
+        nome, tipo: rxTipo, obs: rxObs,
         meds: JSON.parse(JSON.stringify(rxMeds)),
         manipulado: { ...rxManipulado }
       };
-      if (existingIdx >= 0) {
-        rxTemplates[existingIdx] = tplData;
-        showToast('Modelo de receita atualizado!');
-      } else {
-        rxTemplates.unshift(tplData);
-        showToast('Modelo de receita salvo!');
-      }
+      if (existingIdx >= 0) { rxTemplates[existingIdx] = tplData; showToast('Modelo de receita atualizado!'); }
+      else { rxTemplates.unshift(tplData); showToast('Modelo de receita salvo!'); }
       rxSelectedTemplateId = tplData.id;
       rxTemplateName = tplData.nome;
       saveRxTemplates();
@@ -569,13 +663,9 @@
 
     function deleteRxTemplate(id) {
       const tpl = rxTemplates.find(t => t.id === id);
-      if (!tpl) return;
-      if (!confirm(`Excluir o modelo "${tpl.nome}"?`)) return;
+      if (!tpl || !confirm(`Excluir o modelo "${tpl.nome}"?`)) return;
       rxTemplates = rxTemplates.filter(t => t.id !== id);
-      if (rxSelectedTemplateId === id) {
-        rxSelectedTemplateId = '';
-        rxTemplateName = '';
-      }
+      if (rxSelectedTemplateId === id) { rxSelectedTemplateId = ''; rxTemplateName = ''; }
       saveRxTemplates();
       renderMainPanel();
       showToast('Modelo excluído.');
@@ -637,7 +727,11 @@
         vacinaData: antiRabica.dataAplicacao || '',
         vacinaValidade: antiRabica.validade || '',
         localDocumento: 'São Paulo',
-        observacoesEutanasia: ''
+        observacoesEutanasia: '',
+        detalhesProcedimento: '',
+        dataEntradaHospedagem: new Date().toISOString().split('T')[0],
+        dataSaidaHospedagem: '',
+        observacoesTermo: ''
       };
     }
 
@@ -779,6 +873,28 @@
           <div class="doc-sig-line"></div>
           <div><strong>${vetNome}</strong></div>
           <div class="doc-vet-meta">${vetCrmv} • ${vetMapa}</div>
+        </div>
+      `;
+    }
+
+    function renderDualSignatureHtml(localStr, dataBr, tutorNome, tutorCpf) {
+      const vetNome = escapeHtml(vetProfile.nome || DEFAULT_VET_PROFILE.nome);
+      const vetCrmv = escapeHtml(vetProfile.crmv || DEFAULT_VET_PROFILE.crmv);
+      const vetMapa = escapeHtml(vetProfile.mapa || DEFAULT_VET_PROFILE.mapa);
+      const localEsc = escapeHtml(localStr || 'São Paulo');
+      return `
+        <div class="doc-footer-meta"><strong>Local e data de emissão:</strong> ${localEsc}, ${escapeHtml(dataBr)}</div>
+        <div class="doc-dual-sig">
+          <div>
+            <div class="doc-sig-line"></div>
+            <div><strong>${escapeHtml(tutorNome || 'Tutor / Responsável')}</strong></div>
+            <div class="doc-vet-meta">CPF: ${escapeHtml(tutorCpf || '______________')}</div>
+          </div>
+          <div>
+            <div class="doc-sig-line"></div>
+            <div><strong>${vetNome}</strong></div>
+            <div class="doc-vet-meta">${vetCrmv} • ${vetMapa}</div>
+          </div>
         </div>
       `;
     }
@@ -960,7 +1076,7 @@
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `lembrete_vacina_${p.nome.toLowerCase()}_${reminderDateIso}.ics`; a.click();
     }
 
-    function renderEutanasiaBodyHtml(t, p, emissaoBr) {
+    function renderTermoNarrativeHtml(t, p, emissaoBr) {
       const tutor = escapeHtml(t.tutor || '______________________________');
       const cpf = escapeHtml(t.cpf || '______________');
       const endereco = escapeHtml(t.endereco || '____________________________________');
@@ -970,28 +1086,85 @@
       const raca = escapeHtml(t.raca || p.raca || '__________');
       const sexo = escapeHtml(t.sexo || p.sexo || '__________');
       const idade = escapeHtml(t.nascimentoIdade || p.idade || '__________');
-      const obs = escapeHtml(t.observacoesEutanasia || '________________________________________');
+      const detalhes = escapeHtml(t.detalhesProcedimento || '________________________________________');
+      const obs = escapeHtml(t.observacoesTermo || t.observacoesEutanasia || '—');
+      const entradaBr = formatDateBR(t.dataEntradaHospedagem) || '___/___/____';
+      const saidaBr = formatDateBR(t.dataSaidaHospedagem) || '___/___/____';
 
-      return `
-        <p style="margin-bottom:10px;">
-          Eu, <strong>${tutor}</strong>, CPF nº <strong>${cpf}</strong>, residente na Rua/Av. <strong>${endereco}</strong>, telefone para contato <strong>${telefone}</strong>, declaro estar ciente dos motivos que levam à necessidade de realização da eutanásia no animal de minha responsabilidade de nome <strong>${nome}</strong>, espécie <strong>${especie}</strong>, raça <strong>${raca}</strong>, sexo <strong>${sexo}</strong>, idade (real ou aproximada) <strong>${idade}</strong>.
-        </p>
-        <p style="margin-bottom:10px;">
-          Reconheço que esta é a opção escolhida por mim para cessar definitivamente seu sofrimento e, portanto, AUTORIZO a realização do procedimento da eutanásia no animal supracitado.
-        </p>
-        <p style="margin-bottom:14px;">
-          <strong>Observações Gerais:</strong> ${obs}
-        </p>
-        ${renderDocSignatureHtml(t.localDocumento, emissaoBr)}
-      `;
+      const idBlock = `Eu, <strong>${tutor}</strong>, CPF nº <strong>${cpf}</strong>, residente em <strong>${endereco}</strong>, telefone <strong>${telefone}</strong>, responsável legal pelo animal <strong>${nome}</strong>, espécie <strong>${especie}</strong>, raça <strong>${raca}</strong>, sexo <strong>${sexo}</strong>, idade <strong>${idade}</strong>, `;
+
+      if (t.modelo === 'eutanasia') {
+        return `
+          <p style="margin-bottom:10px;">${idBlock}declaro estar ciente dos motivos que levam à necessidade de realização da eutanásia.</p>
+          <p style="margin-bottom:10px;">Reconheço que esta é a opção escolhida por mim para cessar definitivamente seu sofrimento e, portanto, <strong>AUTORIZO</strong> a realização do procedimento da eutanásia no animal supracitado.</p>
+          <p style="margin-bottom:14px;"><strong>Observações Gerais:</strong> ${obs}</p>
+          ${renderDualSignatureHtml(t.localDocumento, emissaoBr, t.tutor, t.cpf)}
+        `;
+      }
+      if (t.modelo === 'cirurgia_anestesia') {
+        return `
+          <p style="margin-bottom:10px;">${idBlock}<strong>AUTORIZO</strong> a realização do(s) procedimento(s) cirúrgico(s) e/ou anestésico(s): <strong>${detalhes}</strong>.</p>
+          <p style="margin-bottom:10px;">Declaro ter sido devidamente informado(a) sobre os riscos inerentes à anestesia, à sedação e ao ato cirúrgico, bem como sobre a necessidade de exames pré-anestésicos, suporte clínico e eventuais condutas emergenciais que se façam necessárias para preservação da vida do paciente.</p>
+          <p style="margin-bottom:14px;"><strong>Observações:</strong> ${obs}</p>
+          ${renderDualSignatureHtml(t.localDocumento, emissaoBr, t.tutor, t.cpf)}
+        `;
+      }
+      if (t.modelo === 'internacao_uti') {
+        return `
+          <p style="margin-bottom:10px;">${idBlock}<strong>AUTORIZO</strong> a internação clínica e/ou cuidados intensivos (UTI) do referido paciente, em razão de: <strong>${detalhes}</strong>.</p>
+          <p style="margin-bottom:10px;">Estou ciente da necessidade de monitorização contínua, administração de medicações, fluidoterapia, oxigenoterapia e demais intervenções emergenciais conforme evolução do quadro clínico, bem como dos custos diários e horários de visita/boletins médicos.</p>
+          <p style="margin-bottom:14px;"><strong>Observações:</strong> ${obs}</p>
+          ${renderDualSignatureHtml(t.localDocumento, emissaoBr, t.tutor, t.cpf)}
+        `;
+      }
+      if (t.modelo === 'alta_pedido') {
+        return `
+          <p style="margin-bottom:10px;">${idBlock}declaro que solicitei a <strong>ALTA A PEDIDO</strong> e/ou manifestei <strong>RECUSA DE CONDUTA</strong> em relação à orientação veterinária de: <strong>${detalhes}</strong>.</p>
+          <p style="margin-bottom:10px;">Declaro ainda que fui devidamente orientado(a) pelo(a) médico(a) veterinário(a) quanto aos riscos clínicos, agravamento do quadro, sequelas e possibilidade de óbito decorrentes desta decisão, assumindo total responsabilidade.</p>
+          <p style="margin-bottom:14px;"><strong>Observações:</strong> ${obs}</p>
+          ${renderDualSignatureHtml(t.localDocumento, emissaoBr, t.tutor, t.cpf)}
+        `;
+      }
+      if (t.modelo === 'procedimentos') {
+        return `
+          <p style="margin-bottom:10px;">${idBlock}<strong>AUTORIZO</strong> a realização do(s) seguinte(s) procedimento(s) médico(s)-veterinário(s): <strong>${detalhes}</strong>.</p>
+          <p style="margin-bottom:10px;">Declaro estar ciente dos benefícios, indicações, possíveis desconfortos, limitações diagnósticas/terapêuticas e riscos associados aos procedimentos acima descritos, esclarecidos previamente pela equipe veterinária.</p>
+          <p style="margin-bottom:14px;"><strong>Observações:</strong> ${obs}</p>
+          ${renderDualSignatureHtml(t.localDocumento, emissaoBr, t.tutor, t.cpf)}
+        `;
+      }
+      if (t.modelo === 'hospedagem') {
+        return `
+          <p style="margin-bottom:10px;">${idBlock}<strong>AUTORIZO</strong> a estadia / hospedagem do animal acima identificado no período de <strong>${escapeHtml(entradaBr)}</strong> até <strong>${escapeHtml(saidaBr)}</strong>.</p>
+          <p style="margin-bottom:10px;">Declaro estar ciente de que o paciente deve estar em condições clínicas adequadas, com controle sanitário atualizado, e autorizo contato e atendimento veterinário de urgência caso ocorra qualquer intercorrência durante a estadia.</p>
+          <p style="margin-bottom:10px;"><strong>Dieta / Medicações / Rotina:</strong> ${detalhes}</p>
+          <p style="margin-bottom:14px;"><strong>Observações:</strong> ${obs}</p>
+          ${renderDualSignatureHtml(t.localDocumento, emissaoBr, t.tutor, t.cpf)}
+        `;
+      }
+      return '';
     }
 
     function renderTermosTab(p) {
       const t = { ...createDefaultTermosBlock(p, p.vacinas), ...(p.termos || {}) };
+      const isAtestado = t.modelo === 'atestado_caes_gatos' || t.modelo === 'atestado_silvestres';
       const isCaesGatos = t.modelo === 'atestado_caes_gatos';
       const isSilvestres = t.modelo === 'atestado_silvestres';
-      const isEutanasia = t.modelo === 'eutanasia';
+      const isHospedagem = t.modelo === 'hospedagem';
       const hojeBr = formatDateBR(new Date().toISOString().split('T')[0]);
+      const tituloAtual = TERMOS_TITULOS[t.modelo] || TERMOS_TITULOS.atestado_caes_gatos;
+
+      const labelDetalhes = t.modelo === 'cirurgia_anestesia'
+        ? 'Procedimento(s) cirúrgico(s) / anestésico(s)'
+        : t.modelo === 'internacao_uti'
+          ? 'Motivo da internação / cuidados intensivos'
+          : t.modelo === 'alta_pedido'
+            ? 'Conduta recusada / riscos orientados'
+            : t.modelo === 'procedimentos'
+              ? 'Descrição dos procedimentos'
+              : t.modelo === 'hospedagem'
+                ? 'Dieta / Medicações / Rotina'
+                : 'Detalhes';
 
       return `
         <div class="tab-content ${activeTab === 'termos' ? 'active' : ''}">
@@ -1001,20 +1174,25 @@
               <div class="field">
                 <label>Modelo</label>
                 <select onchange="updateTermoField('modelo', this.value)">
-                  <option value="atestado_caes_gatos" ${isCaesGatos ? 'selected' : ''}>Atestado Sanitário — Cães e Gatos (GTA/Trânsito)</option>
-                  <option value="atestado_silvestres" ${isSilvestres ? 'selected' : ''}>Atestado Sanitário — Emissão de GTA Animais Silvestres</option>
-                  <option value="eutanasia" ${isEutanasia ? 'selected' : ''}>Termo de Autorização para Realização de Eutanásia</option>
+                  <option value="atestado_caes_gatos" ${t.modelo === 'atestado_caes_gatos' ? 'selected' : ''}>Atestado Sanitário — Cães e Gatos (GTA/Trânsito)</option>
+                  <option value="atestado_silvestres" ${t.modelo === 'atestado_silvestres' ? 'selected' : ''}>Atestado Sanitário — Emissão de GTA Animais Silvestres</option>
+                  <option value="cirurgia_anestesia" ${t.modelo === 'cirurgia_anestesia' ? 'selected' : ''}>Termo de Autorização de Cirurgia / Anestesia</option>
+                  <option value="internacao_uti" ${t.modelo === 'internacao_uti' ? 'selected' : ''}>Termo de Internação / Cuidados Intensivos</option>
+                  <option value="alta_pedido" ${t.modelo === 'alta_pedido' ? 'selected' : ''}>Termo de Alta a Pedido / Recusa de Conduta</option>
+                  <option value="procedimentos" ${t.modelo === 'procedimentos' ? 'selected' : ''}>Termo de Autorização de Procedimentos</option>
+                  <option value="hospedagem" ${t.modelo === 'hospedagem' ? 'selected' : ''}>Termo de Autorização de Estadia / Hospedagem</option>
+                  <option value="eutanasia" ${t.modelo === 'eutanasia' ? 'selected' : ''}>Termo de Autorização para Realização de Eutanásia</option>
                 </select>
               </div>
               <div class="field"><label>Local</label><input type="text" value="${escapeHtml(t.localDocumento || 'São Paulo')}" onchange="updateTermoField('localDocumento', this.value)" /></div>
-              ${(isCaesGatos || isSilvestres) ? `
+              ${isAtestado ? `
                 <div class="field"><label>Atestado N.º</label><input type="text" value="${escapeHtml(t.atestadoNumero)}" onchange="updateTermoField('atestadoNumero', this.value)" placeholder="Ex: 001/2026" /></div>
               ` : `
                 <div class="field"><label>CPF (ficha)</label><input type="text" value="${escapeHtml(t.cpf)}" onchange="updateTermoField('cpf', this.value)" /></div>
               `}
             </div>
 
-            ${(isCaesGatos || isSilvestres) ? `
+            ${isAtestado ? `
               <div class="grid-4" style="margin-bottom:12px;">
                 <div class="field"><label>1. Proprietário / Tutor</label><input type="text" value="${escapeHtml(t.tutor)}" onchange="updateTermoField('tutor', this.value)" /></div>
                 <div class="field" style="grid-column: span 2;"><label>Endereço Completo</label><input type="text" value="${escapeHtml(t.endereco)}" onchange="updateTermoField('endereco', this.value)" /></div>
@@ -1048,9 +1226,21 @@
                 <div class="field"><label>Raça (ficha)</label><input type="text" value="${escapeHtml(t.raca)}" onchange="updateTermoField('raca', this.value)" /></div>
                 <div class="field"><label>Sexo / Idade (ficha)</label><input type="text" value="${escapeHtml([t.sexo, t.nascimentoIdade].filter(Boolean).join(' • '))}" onchange="updateTermoField('nascimentoIdade', this.value)" /></div>
               </div>
+              ${isHospedagem ? `
+                <div class="grid-2" style="margin-bottom:12px;">
+                  <div class="field"><label>Data de Entrada</label><input type="date" value="${escapeHtml(t.dataEntradaHospedagem)}" onchange="updateTermoField('dataEntradaHospedagem', this.value)" /></div>
+                  <div class="field"><label>Data Prevista de Saída</label><input type="date" value="${escapeHtml(t.dataSaidaHospedagem)}" onchange="updateTermoField('dataSaidaHospedagem', this.value)" /></div>
+                </div>
+              ` : ''}
+              ${t.modelo !== 'eutanasia' ? `
+                <div class="field" style="margin-bottom:12px;">
+                  <label>${escapeHtml(labelDetalhes)}</label>
+                  <input type="text" value="${escapeHtml(t.detalhesProcedimento)}" onchange="updateTermoField('detalhesProcedimento', this.value)" />
+                </div>
+              ` : ''}
               <div class="field" style="margin-bottom:12px;">
                 <label>Observações Gerais (opcional)</label>
-                <input type="text" value="${escapeHtml(t.observacoesEutanasia)}" onchange="updateTermoField('observacoesEutanasia', this.value)" />
+                <input type="text" value="${escapeHtml(t.observacoesTermo || t.observacoesEutanasia)}" onchange="updateTermoField('observacoesTermo', this.value)" />
               </div>
             `}
 
@@ -1059,10 +1249,10 @@
               <button class="btn btn-azul btn-sm" onclick="resetTermoFromPatient()">↺ Reaplicar dados da ficha</button>
             </div>
 
-            ${(isCaesGatos || isSilvestres) ? `
+            ${isAtestado ? `
               <div class="atestado-preview">
                 <div class="atestado-top">
-                  <div class="atestado-title">${isCaesGatos ? 'Atestado Sanitário para o Trânsito de Cães e Gatos' : 'Atestado Sanitário para a Emissão de GTA de Animais Silvestres'}</div>
+                  <div class="atestado-title">${escapeHtml(tituloAtual)}</div>
                   <div class="atestado-num-box"><strong>ATESTADO N.º:</strong> ${escapeHtml(t.atestadoNumero || '________')}</div>
                 </div>
                 <table class="atestado-table">
@@ -1095,8 +1285,8 @@
               </div>
             ` : `
               <div class="atestado-preview">
-                <div class="atestado-title" style="text-align:center; margin-bottom:14px;">TERMO DE AUTORIZAÇÃO PARA REALIZAÇÃO DE EUTANÁSIA</div>
-                ${renderEutanasiaBodyHtml(t, p, hojeBr)}
+                <div class="atestado-title" style="text-align:center; margin-bottom:14px;">${escapeHtml(tituloAtual)}</div>
+                ${renderTermoNarrativeHtml(t, p, hojeBr)}
               </div>
             `}
           </div>
@@ -1119,20 +1309,16 @@
       const now = new Date();
       const dateBR = formatDateBR(now.toISOString().split('T')[0]);
       const dateTimeBR = formatDateTime(now);
-      const isCaesGatos = t.modelo === 'atestado_caes_gatos';
+      const isAtestado = t.modelo === 'atestado_caes_gatos' || t.modelo === 'atestado_silvestres';
       const isSilvestres = t.modelo === 'atestado_silvestres';
-      const titulo = isCaesGatos
-        ? 'ATESTADO SANITÁRIO PARA O TRÂNSITO DE CÃES E GATOS'
-        : isSilvestres
-          ? 'ATESTADO SANITÁRIO PARA A EMISSÃO DE GTA DE ANIMAIS SILVESTRES'
-          : 'TERMO DE AUTORIZAÇÃO PARA REALIZAÇÃO DE EUTANÁSIA';
+      const titulo = TERMOS_TITULOS[t.modelo] || TERMOS_TITULOS.atestado_caes_gatos;
 
       p.termosEmitidos = p.termosEmitidos || [];
       p.termosEmitidos.unshift({ id: 'te_' + Date.now(), iso: now.toISOString(), dataHora: dateTimeBR, titulo, resumo: `Tutor: ${t.tutor} | Paciente: ${t.animalNome || p.nome}` });
       saveAll();
 
       const area = document.getElementById('print-area');
-      if (isCaesGatos || isSilvestres) {
+      if (isAtestado) {
         area.innerHTML = `
           <div class="print-via">
             <div class="print-header">
@@ -1168,7 +1354,7 @@
         area.innerHTML = `
           <div class="print-via">
             <div class="print-title" style="text-align:center; margin-bottom:14px;">${escapeHtml(titulo)}</div>
-            ${renderEutanasiaBodyHtml(t, p, dateBR)}
+            ${renderTermoNarrativeHtml(t, p, dateBR)}
           </div>
         `;
       }
