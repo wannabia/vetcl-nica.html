@@ -512,6 +512,32 @@
       color: var(--texto-suave);
     }
 
+    /* Vacinas */
+    .vaccine-card {
+      background: var(--branco);
+      border: 1px solid var(--azul-borda);
+      border-left: 5px solid var(--turquesa-forte);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .vaccine-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .vaccine-reminders {
+      margin-top: 10px;
+      background: #F0FDFA;
+      border: 1px dashed var(--turquesa-forte);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.82rem;
+    }
+
     /* Timeline de Evoluções e Histórico */
     .timeline {
       display: flex;
@@ -911,7 +937,7 @@
       <div class="empty-state">
         <div class="emoji">🩺</div>
         <h2>Selecione ou cadastre um paciente</h2>
-        <p style="margin-top:6px;">Seus prontuários, consultas, cirurgias, exames e receitas ficam salvos automaticamente neste navegador (independente do VetFicha).</p>
+        <p style="margin-top:6px;">Seus prontuários, consultas, vacinas, cirurgias, exames e receitas ficam salvos automaticamente neste navegador (independente do VetFicha).</p>
         <button class="btn btn-rosa" style="margin-top:16px;" onclick="openPatientModal()">+ Cadastrar primeiro paciente</button>
       </div>
     </main>
@@ -979,6 +1005,10 @@
           <div class="field">
             <label>Telefone / WhatsApp</label>
             <input type="text" id="f-tel" placeholder="(11) 99999-9999" />
+          </div>
+          <div class="field">
+            <label>E-mail do Tutor (lembretes de vacina)</label>
+            <input type="email" id="f-email" placeholder="tutor@email.com" />
           </div>
           <div class="field">
             <label>Data de Abertura da Ficha</label>
@@ -1099,8 +1129,39 @@
     };
     let selectedId = null;
     let activeTab = 'consultas';
-    let consultaViewMode = 'prontuario'; // 'prontuario' | 'historico'
-    let historyOrder = 'desc'; // 'desc' | 'asc'
+    let consultaViewMode = 'prontuario';
+    let historyOrder = 'desc';
+
+    function createDefaultVacinasBlock() {
+      const today = new Date().toISOString().split('T')[0];
+      return {
+        exameFisico: {
+          fr: '',
+          fc: '',
+          linfonodos: '',
+          palpacaoAbdominal: '',
+          mucosas: '',
+          observacoes: ''
+        },
+        itens: [
+          {
+            id: 'vac_' + Date.now(),
+            vacina: '',
+            marca: '',
+            lote: '',
+            validade: '',
+            dataAplicacao: today,
+            proximaVacina: ''
+          }
+        ],
+        desparasitacao: {
+          produto: '',
+          doseVia: '',
+          data: '',
+          proximoReforco: ''
+        }
+      };
+    }
 
     if (!patients || !Array.isArray(patients) || patients.length === 0) {
       const nowIso = new Date().toISOString();
@@ -1116,6 +1177,7 @@
           tutor: 'Camila Rocha',
           cpf: '123.456.789-00',
           tel: '(11) 98765-4321',
+          email: 'camila@exemplo.com',
           data: nowIso.split('T')[0],
           endereco: 'Av. Paulista, 1000, São Paulo - SP',
           consultas: [
@@ -1138,6 +1200,7 @@
             }
           ],
           activeConsultaId: 'cons_demo_1',
+          vacinas: createDefaultVacinasBlock(),
           cirurgia: {
             procedimento: '',
             asa: 'ASA I',
@@ -1201,10 +1264,19 @@
         ? p.activeConsultaId
         : consultas[consultas.length - 1].id;
 
+      const defaultVac = createDefaultVacinasBlock();
+      const vacinas = {
+        exameFisico: { ...defaultVac.exameFisico, ...(p.vacinas?.exameFisico || {}) },
+        itens: Array.isArray(p.vacinas?.itens) && p.vacinas.itens.length > 0 ? p.vacinas.itens : defaultVac.itens,
+        desparasitacao: { ...defaultVac.desparasitacao, ...(p.vacinas?.desparasitacao || {}) }
+      };
+
       return {
         ...p,
+        email: p.email || '',
         consultas,
         activeConsultaId,
+        vacinas,
         cirurgia: p.cirurgia || { procedimento: '', asa: 'ASA I', tempo: '', anestesia: '', descricao: '', posOp: '' },
         exames: Array.isArray(p.exames) ? p.exames : []
       };
@@ -1250,6 +1322,14 @@
       if (!isoDate) return '';
       const [y, m, d] = isoDate.split('-');
       return `${d}/${m}/${y}`;
+    }
+
+    function shiftDaysIso(isoDate, deltaDays) {
+      if (!isoDate) return '';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      if (!y || !m || !d) return '';
+      const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+      return dt.toISOString().split('T')[0];
     }
 
     function formatDateTime(dateObj) {
@@ -1355,6 +1435,7 @@
         document.getElementById('f-tutor').value = p.tutor || '';
         document.getElementById('f-cpf').value = p.cpf || '';
         document.getElementById('f-tel').value = p.tel || '';
+        document.getElementById('f-email').value = p.email || '';
         document.getElementById('f-data').value = p.data || new Date().toISOString().split('T')[0];
         document.getElementById('f-endereco').value = p.endereco || '';
       } else {
@@ -1388,6 +1469,7 @@
         tutor: document.getElementById('f-tutor').value.trim(),
         cpf: document.getElementById('f-cpf').value.trim(),
         tel: document.getElementById('f-tel').value.trim(),
+        email: document.getElementById('f-email').value.trim(),
         data: document.getElementById('f-data').value,
         endereco: document.getElementById('f-endereco').value.trim()
       };
@@ -1419,6 +1501,7 @@
             }
           ],
           activeConsultaId: firstConsId,
+          vacinas: createDefaultVacinasBlock(),
           cirurgia: { procedimento: '', asa: 'ASA I', tempo: '', anestesia: '', descricao: '', posOp: '' },
           exames: []
         });
@@ -1541,161 +1624,259 @@
       return items;
     }
 
-    function renderConsultasTab(p) {
-      const consultasSorted = [...(p.consultas || [])].sort((a, b) => {
-        const ta = Date.parse(a.dataHoraIso || '') || 0;
-        const tb = Date.parse(b.dataHoraIso || '') || 0;
-        return tb - ta;
-      });
-      const activeCons = getActiveConsulta(p);
+    function buildVaccineReminderMessage(p, vacItem, windowLabel, reminderDateIso) {
+      const vacNome = (vacItem.vacina || '').trim() || 'vacina';
+      const nextBr = formatDateBR(vacItem.proximaVacina);
+      const remBr = formatDateBR(reminderDateIso);
+      return `Olá ${p.tutor || 'Tutor(a)'}! Lembrete da VetClinica (${vetProfile.nome}): o reforço da vacina *${vacNome}* do(a) *${p.nome}* está previsto para *${nextBr}* (aviso de ${windowLabel}, em ${remBr}). Agende seu horário!`;
+    }
 
-      const toolbarHtml = `
-        <div class="consulta-toolbar">
-          <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; flex:1; min-width:240px;">
-            <div class="field" style="min-width:230px; flex:1;">
-              <label>Consulta em edição</label>
-              <select onchange="selectConsulta(this.value)">
-                ${consultasSorted.map(c => `
-                  <option value="${escapeHtml(c.id)}" ${activeCons && c.id === activeCons.id ? 'selected' : ''}>
-                    ${escapeHtml(c.titulo)} — ${escapeHtml(c.dataHoraLabel)}
-                  </option>
-                `).join('')}
-              </select>
-            </div>
-            <button class="btn btn-turquesa btn-sm" onclick="createNewConsulta()">+ Nova Consulta</button>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn ${consultaViewMode === 'prontuario' ? 'btn-rosa' : 'btn-azul'} btn-sm" onclick="setConsultaViewMode('prontuario')">📋 Prontuário</button>
-            <button class="btn ${consultaViewMode === 'historico' ? 'btn-rosa' : 'btn-azul'} btn-sm" onclick="setConsultaViewMode('historico')">📚 Histórico (${p.consultas.length})</button>
-          </div>
-        </div>
-      `;
+    function getWhatsAppUrl(phone, text) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      const normalized = digits.length <= 11 && digits.length >= 10 ? '55' + digits : digits;
+      return `https://wa.me/${normalized}?text=${encodeURIComponent(text)}`;
+    }
 
-      if (consultaViewMode === 'historico') {
-        const timelineItems = getOrderedTimelineItems(p);
-        return `
-          <div class="tab-content ${activeTab === 'consultas' ? 'active' : ''}">
-            ${toolbarHtml}
-            <div class="module-card">
-              <h3>
-                <span>📚 Histórico Completo (Consultas &amp; Evoluções por Data)</span>
-                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                  <select class="search-box" style="width:auto; padding:5px 9px; font-size:0.8rem;" onchange="setHistoryOrder(this.value)">
-                    <option value="desc" ${historyOrder === 'desc' ? 'selected' : ''}>Mais recentes primeiro</option>
-                    <option value="asc" ${historyOrder === 'asc' ? 'selected' : ''}>Mais antigas primeiro</option>
-                  </select>
-                  <button class="btn btn-amarelo btn-sm" onclick="printHistorico()">🖨 Imprimir Histórico</button>
-                </div>
-              </h3>
-              <div class="timeline">
-                ${timelineItems.map(item => {
-                  if (item.type === 'consulta') {
-                    const c = item.consulta;
-                    return `
-                      <div class="timeline-item consulta-entry">
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                          <span class="timeline-date" style="background:#EDE9FE; color:#5B21B6;">🩺 ${escapeHtml(c.titulo)} • ${escapeHtml(item.dataHora)}</span>
-                          <button class="btn btn-azul btn-sm" onclick="selectConsulta('${escapeHtml(c.id)}')">Abrir consulta</button>
-                        </div>
-                        <div class="timeline-text" style="font-size:0.84rem; margin-bottom:4px;">
-                          <strong>Sinais:</strong> FC ${escapeHtml(c.sinaisVitais?.fc || '-')} | FR ${escapeHtml(c.sinaisVitais?.fr || '-')} | Temp ${escapeHtml(c.sinaisVitais?.temp || '-')} | ECC ${escapeHtml(c.sinaisVitais?.ecc || '-')}
-                        </div>
-                        ${c.anamnese ? `<div class="timeline-text"><strong>Anamnese:</strong> ${escapeHtml(c.anamnese)}</div>` : ''}
-                        ${c.manejo ? `<div class="timeline-text" style="margin-top:4px;"><strong>Manejo:</strong> ${escapeHtml(c.manejo)}</div>` : ''}
-                      </div>
-                    `;
-                  }
-                  const ev = item.evolucao;
-                  return `
-                    <div class="timeline-item evolucao-entry">
-                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                        <span class="timeline-date">🕒 Evolução (${escapeHtml(item.consulta.titulo)}) • ${escapeHtml(item.dataHora)}</span>
-                        <button class="btn btn-azul btn-sm" onclick="removeEvolucao('${escapeHtml(item.consulta.id)}', '${escapeHtml(ev.id)}')">✕</button>
-                      </div>
-                      <div class="timeline-text">${escapeHtml(ev.texto)}</div>
-                    </div>
-                  `;
-                }).join('') || '<p style="font-size:0.84rem; color:var(--texto-suave);">Nenhum registro no histórico.</p>'}
+    function getMailtoUrl(email, subject, body) {
+      return `mailto:${encodeURIComponent(email || '')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function downloadVaccineIcs(p, vacItem, windowLabel, reminderDateIso) {
+      if (!reminderDateIso) return;
+      const cleanDate = reminderDateIso.replace(/-/g, '');
+      const vacNome = (vacItem.vacina || 'Vacina').replace(/[\r\n]/g, ' ');
+      const uid = `${p.id}_${vacItem.id}_${windowLabel.replace(/\s+/g, '')}@vetclinica`;
+      const summary = `Lembrete (${windowLabel}): ${vacNome} — ${p.nome}`;
+      const desc = buildVaccineReminderMessage(p, vacItem, windowLabel, reminderDateIso).replace(/\*/g, '');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//VetClinica//Lembrete Vacina//PT',
+        'BEGIN:VEVENT',
+        `UID:${uid}`,
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
+        `DTSTART;VALUE=DATE:${cleanDate}`,
+        `SUMMARY:${summary}`,
+        `DESCRIPTION:${desc}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `lembrete_vacina_${p.nome.toLowerCase()}_${reminderDateIso}.ics`;
+      a.click();
+      showToast('Evento .ics gerado para o calendário!');
+    }
+
+    function renderVacinasTab(p) {
+      const v = p.vacinas || createDefaultVacinasBlock();
+      const ef = v.exameFisico || {};
+      const desp = v.desparasitacao || {};
+
+      return `
+        <div class="tab-content ${activeTab === 'vacinas' ? 'active' : ''}">
+          <div class="module-card">
+            <h3>🩺 Exame Físico Pré-Vacinal</h3>
+            <div class="grid-3">
+              <div class="field">
+                <label>FR</label>
+                <input type="text" value="${escapeHtml(ef.fr || '')}" onchange="updateVacExameFisico('fr', this.value)" placeholder="Ex: 24 mpm" />
+              </div>
+              <div class="field">
+                <label>FC</label>
+                <input type="text" value="${escapeHtml(ef.fc || '')}" onchange="updateVacExameFisico('fc', this.value)" placeholder="Ex: 110 bpm" />
+              </div>
+              <div class="field">
+                <label>Linfonodos</label>
+                <input type="text" value="${escapeHtml(ef.linfonodos || '')}" onchange="updateVacExameFisico('linfonodos', this.value)" placeholder="Ex: Não reativos / normais" />
+              </div>
+              <div class="field">
+                <label>Palpação abdominal</label>
+                <input type="text" value="${escapeHtml(ef.palpacaoAbdominal || '')}" onchange="updateVacExameFisico('palpacaoAbdominal', this.value)" placeholder="Ex: Macia, sem dor" />
+              </div>
+              <div class="field">
+                <label>Mucosas</label>
+                <input type="text" value="${escapeHtml(ef.mucosas || '')}" onchange="updateVacExameFisico('mucosas', this.value)" placeholder="Ex: Normocoradas, úmidas" />
+              </div>
+              <div class="field">
+                <label>Observações</label>
+                <input type="text" value="${escapeHtml(ef.observacoes || '')}" onchange="updateVacExameFisico('observacoes', this.value)" placeholder="Ex: Apto para vacinação" />
               </div>
             </div>
           </div>
-        `;
-      }
-
-      const c = activeCons;
-      return `
-        <div class="tab-content ${activeTab === 'consultas' ? 'active' : ''}">
-          ${toolbarHtml}
 
           <div class="module-card">
             <h3>
-              <span>Prontuário — ${escapeHtml(c.titulo)}</span>
-              <span class="badge badge-lilas">${escapeHtml(c.dataHoraLabel)}</span>
+              <span>💉 Quadro de Vacinas do Dia</span>
+              <button class="btn btn-turquesa btn-sm" onclick="addVacinaItem()">+ Adicionar Vacina no Mesmo Dia</button>
             </h3>
-            <div class="grid-2" style="margin-bottom:10px;">
-              <div class="field">
-                <label>Título / Tipo da Consulta</label>
-                <input type="text" value="${escapeHtml(c.titulo)}" onchange="updateConsultaField('titulo', this.value)" placeholder="Ex: Consulta Inicial, Retorno..." />
-              </div>
-              <div class="field">
-                <label>Data e Hora da Consulta</label>
-                <input type="datetime-local" value="${escapeHtml(toDatetimeLocalValue(c.dataHoraIso))}" onchange="updateConsultaDateTime(this.value)" />
-              </div>
-            </div>
-            <div class="grid-4">
-              <div class="field">
-                <label>FC (bpm)</label>
-                <input type="text" value="${escapeHtml(c.sinaisVitais?.fc || '')}" onchange="updateVital('fc', this.value)" placeholder="Ex: 110 bpm" />
-              </div>
-              <div class="field">
-                <label>FR (mpm)</label>
-                <input type="text" value="${escapeHtml(c.sinaisVitais?.fr || '')}" onchange="updateVital('fr', this.value)" placeholder="Ex: 24 mpm" />
-              </div>
-              <div class="field">
-                <label>Temperatura (°C)</label>
-                <input type="text" value="${escapeHtml(c.sinaisVitais?.temp || '')}" onchange="updateVital('temp', this.value)" placeholder="Ex: 38.5 °C" />
-              </div>
-              <div class="field">
-                <label>ECC / Condição</label>
-                <input type="text" value="${escapeHtml(c.sinaisVitais?.ecc || '')}" onchange="updateVital('ecc', this.value)" placeholder="Ex: 3/5" />
-              </div>
-            </div>
-          </div>
+            ${(v.itens || []).map((item, idx) => {
+              const rem30 = item.proximaVacina ? shiftDaysIso(item.proximaVacina, -30) : '';
+              const rem15 = item.proximaVacina ? shiftDaysIso(item.proximaVacina, -15) : '';
+              const msg30 = rem30 ? buildVaccineReminderMessage(p, item, '1 mês antes', rem30) : '';
+              const msg15 = rem15 ? buildVaccineReminderMessage(p, item, '15 dias antes', rem15) : '';
+              const subject = `Lembrete de próxima vacina — ${p.nome}`;
 
-          <div class="module-card">
-            <h3>Anamnese &amp; Manejo</h3>
-            <div class="field">
-              <label>Anamnese / Queixa Principal</label>
-              <textarea onchange="updateConsultaField('anamnese', this.value)" placeholder="Relato do tutor, histórico clínico, sinais observados...">${escapeHtml(c.anamnese || '')}</textarea>
-            </div>
-            <div class="field" style="margin-top:10px;">
-              <label>Manejo / Ambiente / Dieta</label>
-              <textarea onchange="updateConsultaField('manejo', this.value)" placeholder="Detalhes do recinto, temperatura, umidade, alimentação...">${escapeHtml(c.manejo || '')}</textarea>
-            </div>
-          </div>
-
-          <div class="module-card">
-            <h3>Evolução desta Consulta (carimbada com data e hora)</h3>
-            <div class="field">
-              <textarea id="new-evolucao" placeholder="Escreva um novo registro de evolução ou retorno para esta consulta..."></textarea>
-            </div>
-            <div style="margin-top:8px;">
-              <button class="btn btn-turquesa btn-sm" onclick="addEvolucao()">+ Adicionar Evolução com Data/Hora</button>
-            </div>
-            <div class="timeline">
-              ${(c.evolucoes || []).slice().reverse().map(ev => `
-                <div class="timeline-item">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="timeline-date">🕒 ${escapeHtml(ev.dataHora)}</span>
-                    <button class="btn btn-azul btn-sm" onclick="removeEvolucao('${escapeHtml(c.id)}', '${escapeHtml(ev.id)}')">✕</button>
+              return `
+                <div class="vaccine-card">
+                  <div class="vaccine-card-header">
+                    <strong>Vacina #${idx + 1}</strong>
+                    <div style="display:flex; gap:6px;">
+                      <button class="btn btn-turquesa btn-sm" onclick="addVacinaItem('${escapeHtml(item.dataAplicacao || '')}')">+</button>
+                      <button class="btn btn-rosa btn-sm" onclick="removeVacinaItem(${idx})">✕</button>
+                    </div>
                   </div>
-                  <div class="timeline-text">${escapeHtml(ev.texto)}</div>
+                  <div class="grid-4">
+                    <div class="field">
+                      <label>Vacina</label>
+                      <input type="text" value="${escapeHtml(item.vacina || '')}" onchange="updateVacinaItem(${idx}, 'vacina', this.value)" placeholder="Ex: V10 / Antirrábica" />
+                    </div>
+                    <div class="field">
+                      <label>Marca</label>
+                      <input type="text" value="${escapeHtml(item.marca || '')}" onchange="updateVacinaItem(${idx}, 'marca', this.value)" placeholder="Ex: Zoetis" />
+                    </div>
+                    <div class="field">
+                      <label>Lote</label>
+                      <input type="text" value="${escapeHtml(item.lote || '')}" onchange="updateVacinaItem(${idx}, 'lote', this.value)" placeholder="Ex: L12345" />
+                    </div>
+                    <div class="field">
+                      <label>Data de validade</label>
+                      <input type="date" value="${escapeHtml(item.validade || '')}" onchange="updateVacinaItem(${idx}, 'validade', this.value)" />
+                    </div>
+                  </div>
+                  <div class="grid-2" style="margin-top:10px;">
+                    <div class="field">
+                      <label>Data da aplicação</label>
+                      <input type="date" value="${escapeHtml(item.dataAplicacao || '')}" onchange="updateVacinaItem(${idx}, 'dataAplicacao', this.value)" />
+                    </div>
+                    <div class="field">
+                      <label>Próxima vacina (gera lembretes 30d e 15d antes)</label>
+                      <input type="date" value="${escapeHtml(item.proximaVacina || '')}" onchange="updateVacinaItem(${idx}, 'proximaVacina', this.value)" />
+                    </div>
+                  </div>
+
+                  ${item.proximaVacina ? `
+                    <div class="vaccine-reminders">
+                      <div style="font-weight:700; color:var(--turquesa-texto); margin-bottom:6px;">
+                        🔔 Lembretes automáticos calculados (Próxima vacina: ${formatDateBR(item.proximaVacina)})
+                      </div>
+                      <div class="grid-2" style="gap:8px;">
+                        <div style="background:#FFF; border:1px solid var(--azul-borda); border-radius:8px; padding:8px;">
+                          <div><strong>1 mês antes:</strong> ${formatDateBR(rem30)}</div>
+                          <div class="shortcut-bar" style="margin-top:6px;">
+                            <a class="btn btn-azul btn-sm" href="${getMailtoUrl(p.email, subject, msg30)}">✉ E-mail (30d)</a>
+                            <a class="btn btn-turquesa btn-sm" target="_blank" rel="noopener" href="${getWhatsAppUrl(p.tel, msg30)}">💬 WhatsApp (30d)</a>
+                            <button class="btn btn-amarelo btn-sm" onclick="downloadVaccineIcs(getCurrentPatient(), getCurrentPatient().vacinas.itens[${idx}], '1 mês antes', '${rem30}')">📅 .ics</button>
+                          </div>
+                        </div>
+                        <div style="background:#FFF; border:1px solid var(--azul-borda); border-radius:8px; padding:8px;">
+                          <div><strong>15 dias antes:</strong> ${formatDateBR(rem15)}</div>
+                          <div class="shortcut-bar" style="margin-top:6px;">
+                            <a class="btn btn-azul btn-sm" href="${getMailtoUrl(p.email, subject, msg15)}">✉ E-mail (15d)</a>
+                            <a class="btn btn-turquesa btn-sm" target="_blank" rel="noopener" href="${getWhatsAppUrl(p.tel, msg15)}">💬 WhatsApp (15d)</a>
+                            <button class="btn btn-amarelo btn-sm" onclick="downloadVaccineIcs(getCurrentPatient(), getCurrentPatient().vacinas.itens[${idx}], '15 dias antes', '${rem15}')">📅 .ics</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div style="margin-top:6px; font-size:0.75rem; color:var(--texto-suave);">
+                        ${p.email ? `E-mail: <strong>${escapeHtml(p.email)}</strong>` : 'Cadastre o e-mail do tutor em Editar Paciente para preencher o destinatário.'}
+                        ${p.tel ? ` • WhatsApp: <strong>${escapeHtml(p.tel)}</strong>` : ''}
+                      </div>
+                    </div>
+                  ` : ''}
                 </div>
-              `).join('') || '<p style="font-size:0.84rem; color:var(--texto-suave);">Nenhuma evolução registrada nesta consulta.</p>'}
+              `;
+            }).join('')}
+
+            <br />
+
+            <div style="border-top:2px dashed var(--azul-borda); padding-top:14px;">
+              <h3>🐛 Desparasitação e Vermifugação</h3>
+              <div class="grid-4">
+                <div class="field">
+                  <label>Desparasitação e Vermifugação</label>
+                  <input type="text" value="${escapeHtml(desp.produto || '')}" onchange="updateDesparasitacao('produto', this.value)" placeholder="Ex: Drontal / NexGard" />
+                </div>
+                <div class="field">
+                  <label>Dose / Via</label>
+                  <input type="text" value="${escapeHtml(desp.doseVia || '')}" onchange="updateDesparasitacao('doseVia', this.value)" placeholder="Ex: 1 comp VO" />
+                </div>
+                <div class="field">
+                  <label>Data</label>
+                  <input type="date" value="${escapeHtml(desp.data || '')}" onchange="updateDesparasitacao('data', this.value)" />
+                </div>
+                <div class="field">
+                  <label>Próximo reforço</label>
+                  <input type="date" value="${escapeHtml(desp.proximoReforco || '')}" onchange="updateDesparasitacao('proximoReforco', this.value)" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       `;
+    }
+
+    function updateVacExameFisico(field, value) {
+      const p = getCurrentPatient();
+      if (!p) return;
+      p.vacinas.exameFisico[field] = value;
+      saveAll();
+    }
+
+    function updateVacinaItem(idx, field, value) {
+      const p = getCurrentPatient();
+      if (!p || !p.vacinas.itens[idx]) return;
+      p.vacinas.itens[idx][field] = value;
+      saveAll();
+      if (field === 'proximaVacina') {
+        renderMainPanel();
+      }
+    }
+
+    function addVacinaItem(sameDayDate = '') {
+      const p = getCurrentPatient();
+      if (!p) return;
+      const baseDate = sameDayDate || (p.vacinas.itens?.[0]?.dataAplicacao) || new Date().toISOString().split('T')[0];
+      p.vacinas.itens.push({
+        id: 'vac_' + Date.now(),
+        vacina: '',
+        marca: '',
+        lote: '',
+        validade: '',
+        dataAplicacao: baseDate,
+        proximaVacina: ''
+      });
+      saveAll();
+      renderMainPanel();
+      showToast('Nova vacina adicionada no dia!');
+    }
+
+    function removeVacinaItem(idx) {
+      const p = getCurrentPatient();
+      if (!p) return;
+      if (p.vacinas.itens.length === 1) {
+        p.vacinas.itens[0] = {
+          id: 'vac_' + Date.now(),
+          vacina: '',
+          marca: '',
+          lote: '',
+          validade: '',
+          dataAplicacao: new Date().toISOString().split('T')[0],
+          proximaVacina: ''
+        };
+      } else {
+        p.vacinas.itens.splice(idx, 1);
+      }
+      saveAll();
+      renderMainPanel();
+    }
+
+    function updateDesparasitacao(field, value) {
+      const p = getCurrentPatient();
+      if (!p) return;
+      p.vacinas.desparasitacao[field] = value;
+      saveAll();
     }
 
     function toDatetimeLocalValue(isoStr) {
@@ -1756,12 +1937,14 @@
 
         <div class="tabs">
           <button class="tab-btn ${activeTab === 'consultas' ? 'active' : ''}" onclick="switchTab('consultas')">🩺 Consultas</button>
+          <button class="tab-btn ${activeTab === 'vacinas' ? 'active' : ''}" onclick="switchTab('vacinas')">💉 Vacina</button>
           <button class="tab-btn ${activeTab === 'cirurgia' ? 'active' : ''}" onclick="switchTab('cirurgia')">🔪 Módulo Cirúrgico</button>
           <button class="tab-btn ${activeTab === 'exames' ? 'active' : ''}" onclick="switchTab('exames')">🧪 Exames (Fotos/PDF)</button>
           <button class="tab-btn ${activeTab === 'receitas' ? 'active' : ''}" onclick="switchTab('receitas')">💊 Receitas &amp; Doses</button>
         </div>
 
         ${renderConsultasTab(p)}
+        ${renderVacinasTab(p)}
 
         <!-- ABA CIRÚRGICO -->
         <div class="tab-content ${activeTab === 'cirurgia' ? 'active' : ''}">
@@ -1933,6 +2116,163 @@
         renderRxMeds();
         calcDose();
       }
+    }
+
+    function renderConsultasTab(p) {
+      const consultasSorted = [...(p.consultas || [])].sort((a, b) => {
+        const ta = Date.parse(a.dataHoraIso || '') || 0;
+        const tb = Date.parse(b.dataHoraIso || '') || 0;
+        return tb - ta;
+      });
+      const activeCons = getActiveConsulta(p);
+
+      const toolbarHtml = `
+        <div class="consulta-toolbar">
+          <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; flex:1; min-width:240px;">
+            <div class="field" style="min-width:230px; flex:1;">
+              <label>Consulta em edição</label>
+              <select onchange="selectConsulta(this.value)">
+                ${consultasSorted.map(c => `
+                  <option value="${escapeHtml(c.id)}" ${activeCons && c.id === activeCons.id ? 'selected' : ''}>
+                    ${escapeHtml(c.titulo)} — ${escapeHtml(c.dataHoraLabel)}
+                  </option>
+                `).join('')}
+              </select>
+            </div>
+            <button class="btn btn-turquesa btn-sm" onclick="createNewConsulta()">+ Nova Consulta</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn ${consultaViewMode === 'prontuario' ? 'btn-rosa' : 'btn-azul'} btn-sm" onclick="setConsultaViewMode('prontuario')">📋 Prontuário</button>
+            <button class="btn ${consultaViewMode === 'historico' ? 'btn-rosa' : 'btn-azul'} btn-sm" onclick="setConsultaViewMode('historico')">📚 Histórico (${p.consultas.length})</button>
+          </div>
+        </div>
+      `;
+
+      if (consultaViewMode === 'historico') {
+        const timelineItems = getOrderedTimelineItems(p);
+        return `
+          <div class="tab-content ${activeTab === 'consultas' ? 'active' : ''}">
+            ${toolbarHtml}
+            <div class="module-card">
+              <h3>
+                <span>📚 Histórico Completo (Consultas &amp; Evoluções por Data)</span>
+                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                  <select class="search-box" style="width:auto; padding:5px 9px; font-size:0.8rem;" onchange="setHistoryOrder(this.value)">
+                    <option value="desc" ${historyOrder === 'desc' ? 'selected' : ''}>Mais recentes primeiro</option>
+                    <option value="asc" ${historyOrder === 'asc' ? 'selected' : ''}>Mais antigas primeiro</option>
+                  </select>
+                  <button class="btn btn-amarelo btn-sm" onclick="printHistorico()">🖨 Imprimir Histórico</button>
+                </div>
+              </h3>
+              <div class="timeline">
+                ${timelineItems.map(item => {
+                  if (item.type === 'consulta') {
+                    const c = item.consulta;
+                    return `
+                      <div class="timeline-item consulta-entry">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                          <span class="timeline-date" style="background:#EDE9FE; color:#5B21B6;">🩺 ${escapeHtml(c.titulo)} • ${escapeHtml(item.dataHora)}</span>
+                          <button class="btn btn-azul btn-sm" onclick="selectConsulta('${escapeHtml(c.id)}')">Abrir consulta</button>
+                        </div>
+                        <div class="timeline-text" style="font-size:0.84rem; margin-bottom:4px;">
+                          <strong>Sinais:</strong> FC ${escapeHtml(c.sinaisVitais?.fc || '-')} | FR ${escapeHtml(c.sinaisVitais?.fr || '-')} | Temp ${escapeHtml(c.sinaisVitais?.temp || '-')} | ECC ${escapeHtml(c.sinaisVitais?.ecc || '-')}
+                        </div>
+                        ${c.anamnese ? `<div class="timeline-text"><strong>Anamnese:</strong> ${escapeHtml(c.anamnese)}</div>` : ''}
+                        ${c.manejo ? `<div class="timeline-text" style="margin-top:4px;"><strong>Manejo:</strong> ${escapeHtml(c.manejo)}</div>` : ''}
+                      </div>
+                    `;
+                  }
+                  const ev = item.evolucao;
+                  return `
+                    <div class="timeline-item evolucao-entry">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span class="timeline-date">🕒 Evolução (${escapeHtml(item.consulta.titulo)}) • ${escapeHtml(item.dataHora)}</span>
+                        <button class="btn btn-azul btn-sm" onclick="removeEvolucao('${escapeHtml(item.consulta.id)}', '${escapeHtml(ev.id)}')">✕</button>
+                      </div>
+                      <div class="timeline-text">${escapeHtml(ev.texto)}</div>
+                    </div>
+                  `;
+                }).join('') || '<p style="font-size:0.84rem; color:var(--texto-suave);">Nenhum registro no histórico.</p>'}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const c = activeCons;
+      return `
+        <div class="tab-content ${activeTab === 'consultas' ? 'active' : ''}">
+          ${toolbarHtml}
+
+          <div class="module-card">
+            <h3>
+              <span>Prontuário — ${escapeHtml(c.titulo)}</span>
+              <span class="badge badge-lilas">${escapeHtml(c.dataHoraLabel)}</span>
+            </h3>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div class="field">
+                <label>Título / Tipo da Consulta</label>
+                <input type="text" value="${escapeHtml(c.titulo)}" onchange="updateConsultaField('titulo', this.value)" placeholder="Ex: Consulta Inicial, Retorno..." />
+              </div>
+              <div class="field">
+                <label>Data e Hora da Consulta</label>
+                <input type="datetime-local" value="${escapeHtml(toDatetimeLocalValue(c.dataHoraIso))}" onchange="updateConsultaDateTime(this.value)" />
+              </div>
+            </div>
+            <div class="grid-4">
+              <div class="field">
+                <label>FC (bpm)</label>
+                <input type="text" value="${escapeHtml(c.sinaisVitais?.fc || '')}" onchange="updateVital('fc', this.value)" placeholder="Ex: 110 bpm" />
+              </div>
+              <div class="field">
+                <label>FR (mpm)</label>
+                <input type="text" value="${escapeHtml(c.sinaisVitais?.fr || '')}" onchange="updateVital('fr', this.value)" placeholder="Ex: 24 mpm" />
+              </div>
+              <div class="field">
+                <label>Temperatura (°C)</label>
+                <input type="text" value="${escapeHtml(c.sinaisVitais?.temp || '')}" onchange="updateVital('temp', this.value)" placeholder="Ex: 38.5 °C" />
+              </div>
+              <div class="field">
+                <label>ECC / Condição</label>
+                <input type="text" value="${escapeHtml(c.sinaisVitais?.ecc || '')}" onchange="updateVital('ecc', this.value)" placeholder="Ex: 3/5" />
+              </div>
+            </div>
+          </div>
+
+          <div class="module-card">
+            <h3>Anamnese &amp; Manejo</h3>
+            <div class="field">
+              <label>Anamnese / Queixa Principal</label>
+              <textarea onchange="updateConsultaField('anamnese', this.value)" placeholder="Relato do tutor, histórico clínico, sinais observados...">${escapeHtml(c.anamnese || '')}</textarea>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label>Manejo / Ambiente / Dieta</label>
+              <textarea onchange="updateConsultaField('manejo', this.value)" placeholder="Detalhes do recinto, temperatura, umidade, alimentação...">${escapeHtml(c.manejo || '')}</textarea>
+            </div>
+          </div>
+
+          <div class="module-card">
+            <h3>Evolução desta Consulta (carimbada com data e hora)</h3>
+            <div class="field">
+              <textarea id="new-evolucao" placeholder="Escreva um novo registro de evolução ou retorno para esta consulta..."></textarea>
+            </div>
+            <div style="margin-top:8px;">
+              <button class="btn btn-turquesa btn-sm" onclick="addEvolucao()">+ Adicionar Evolução com Data/Hora</button>
+            </div>
+            <div class="timeline">
+              ${(c.evolucoes || []).slice().reverse().map(ev => `
+                <div class="timeline-item">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="timeline-date">🕒 ${escapeHtml(ev.dataHora)}</span>
+                    <button class="btn btn-azul btn-sm" onclick="removeEvolucao('${escapeHtml(c.id)}', '${escapeHtml(ev.id)}')">✕</button>
+                  </div>
+                  <div class="timeline-text">${escapeHtml(ev.texto)}</div>
+                </div>
+              `).join('') || '<p style="font-size:0.84rem; color:var(--texto-suave);">Nenhuma evolução registrada nesta consulta.</p>'}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function updateConsultaField(field, value) {
@@ -2172,6 +2512,7 @@
       const vetLines = getVetHeaderLines();
       const nowStr = formatDateTime(new Date());
       const timelineItems = getOrderedTimelineItems(p);
+      const vac = p.vacinas || createDefaultVacinasBlock();
 
       area.innerHTML = `
         <div class="print-via">
@@ -2200,6 +2541,16 @@
               <p>FC: ${escapeHtml(activeCons.sinaisVitais?.fc || '-')} | FR: ${escapeHtml(activeCons.sinaisVitais?.fr || '-')} | Temp: ${escapeHtml(activeCons.sinaisVitais?.temp || '-')} | ECC: ${escapeHtml(activeCons.sinaisVitais?.ecc || '-')}</p>
               ${activeCons.anamnese ? `<p style="margin-top:4px;"><strong>Anamnese:</strong> ${escapeHtml(activeCons.anamnese)}</p>` : ''}
               ${activeCons.manejo ? `<p style="margin-top:4px;"><strong>Manejo:</strong> ${escapeHtml(activeCons.manejo)}</p>` : ''}
+            </div>
+          ` : ''}
+
+          ${(vac.itens || []).some(it => it.vacina) ? `
+            <div class="print-section">
+              <h4>Vacinação &amp; Desparasitação</h4>
+              ${vac.itens.filter(it => it.vacina).map(it => `
+                <p>• <strong>${escapeHtml(it.vacina)}</strong> (Marca: ${escapeHtml(it.marca || '-')} | Lote: ${escapeHtml(it.lote || '-')} | Validade: ${formatDateBR(it.validade) || '-'} | Aplicação: ${formatDateBR(it.dataAplicacao) || '-'} | Próxima: ${formatDateBR(it.proximaVacina) || '-'})</p>
+              `).join('')}
+              ${vac.desparasitacao?.produto ? `<p style="margin-top:4px;"><strong>Desparasitação / Vermifugação:</strong> ${escapeHtml(vac.desparasitacao.produto)} (${escapeHtml(vac.desparasitacao.doseVia || '-')}) — Data: ${formatDateBR(vac.desparasitacao.data) || '-'}</p>` : ''}
             </div>
           ` : ''}
 
