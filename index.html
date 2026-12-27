@@ -281,6 +281,7 @@
     }
     .badge-turquesa { background: var(--turquesa); color: var(--turquesa-texto); }
     .badge-amarelo { background: var(--amarelo); color: var(--amarelo-texto); }
+    .badge-lilas { background: var(--lilas-bg); color: #5B21B6; border: 1px solid var(--lilas-borda); }
 
     .patient-meta {
       font-size: 0.8rem;
@@ -393,6 +394,19 @@
       flex-wrap: wrap;
     }
 
+    .consulta-toolbar {
+      background: var(--branco);
+      border: 1px solid var(--azul-borda);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -498,7 +512,7 @@
       color: var(--texto-suave);
     }
 
-    /* Timeline de Evoluções */
+    /* Timeline de Evoluções e Histórico */
     .timeline {
       display: flex;
       flex-direction: column;
@@ -512,6 +526,16 @@
       border-left: 5px solid var(--turquesa-forte);
       border-radius: 10px;
       padding: 12px;
+    }
+
+    .timeline-item.consulta-entry {
+      border-left-color: #7C3AED;
+      background: #FAF5FF;
+    }
+
+    .timeline-item.evolucao-entry {
+      border-left-color: var(--turquesa-forte);
+      margin-left: 14px;
     }
 
     .timeline-date {
@@ -860,9 +884,6 @@
       </div>
     </div>
     <div class="header-actions">
-      <a class="btn btn-laranja btn-sm" href="https://www.vetsmart.com.br" target="_blank" rel="noopener">💊 Vet Smart</a>
-      <a class="btn btn-laranja btn-sm" href="https://vetprescreve.com.br" target="_blank" rel="noopener">📋 Vet Prescreve</a>
-      <a class="btn btn-laranja btn-sm" href="https://vetguide.com.br" target="_blank" rel="noopener">📘 Vet Guide</a>
       <button class="btn btn-laranja" onclick="openDrawer()">🧰 Ferramentas</button>
     </div>
   </header>
@@ -890,7 +911,7 @@
       <div class="empty-state">
         <div class="emoji">🩺</div>
         <h2>Selecione ou cadastre um paciente</h2>
-        <p style="margin-top:6px;">Seus prontuários, cirurgias, exames e receitas ficam salvos automaticamente neste navegador (independente do VetFicha).</p>
+        <p style="margin-top:6px;">Seus prontuários, consultas, cirurgias, exames e receitas ficam salvos automaticamente neste navegador (independente do VetFicha).</p>
         <button class="btn btn-rosa" style="margin-top:16px;" onclick="openPatientModal()">+ Cadastrar primeiro paciente</button>
       </div>
     </main>
@@ -987,9 +1008,9 @@
     <div class="tool-box">
       <h3>🔗 Atalhos de Aplicativos</h3>
       <div class="shortcut-bar">
-        <a class="btn btn-laranja btn-sm" href="https://www.vetsmart.com.br" target="_blank" rel="noopener">💊 Vet Smart</a>
-        <a class="btn btn-laranja btn-sm" href="https://vetprescreve.com.br" target="_blank" rel="noopener">📋 Vet Prescreve</a>
         <a class="btn btn-laranja btn-sm" href="https://vetguide.com.br" target="_blank" rel="noopener">📘 Vet Guide</a>
+        <a class="btn btn-laranja btn-sm" href="https://vetprescreve.com.br" target="_blank" rel="noopener">📋 Vet Prescreve</a>
+        <a class="btn btn-laranja btn-sm" href="https://www.vetsmart.com.br" target="_blank" rel="noopener">💊 Vet Smart</a>
       </div>
     </div>
 
@@ -1077,9 +1098,12 @@
       ...(JSON.parse(localStorage.getItem(VET_PROFILE_KEY) || '{}') || {})
     };
     let selectedId = null;
-    let activeTab = 'prontuario';
+    let activeTab = 'consultas';
+    let consultaViewMode = 'prontuario'; // 'prontuario' | 'historico'
+    let historyOrder = 'desc'; // 'desc' | 'asc'
 
     if (!patients || !Array.isArray(patients) || patients.length === 0) {
+      const nowIso = new Date().toISOString();
       patients = [
         {
           id: 'vc_demo_1',
@@ -1092,11 +1116,28 @@
           tutor: 'Camila Rocha',
           cpf: '123.456.789-00',
           tel: '(11) 98765-4321',
-          data: new Date().toISOString().split('T')[0],
+          data: nowIso.split('T')[0],
           endereco: 'Av. Paulista, 1000, São Paulo - SP',
-          manejo: 'Viveiro amplo, temperatura 22–26°C, dieta com ração extrusada + sementes + vegetais verde-escuros.',
-          anamnese: 'Tutora relata leve espirro e penas levemente eriçadas há 2 dias. Apetite preservado.',
-          sinaisVitais: { fc: '240 bpm', fr: '42 mpm', temp: '40.5 °C', ecc: '3/5' },
+          consultas: [
+            {
+              id: 'cons_demo_1',
+              dataHoraIso: nowIso,
+              dataHoraLabel: formatDateTime(new Date()),
+              titulo: 'Consulta Inicial',
+              sinaisVitais: { fc: '240 bpm', fr: '42 mpm', temp: '40.5 °C', ecc: '3/5' },
+              anamnese: 'Tutora relata leve espirro e penas levemente eriçadas há 2 dias. Apetite preservado.',
+              manejo: 'Viveiro amplo, temperatura 22–26°C, dieta com ração extrusada + sementes + vegetais verde-escuros.',
+              evolucoes: [
+                {
+                  id: 'ev_demo_1',
+                  dataHoraIso: nowIso,
+                  dataHora: formatDateTime(new Date()),
+                  texto: 'Consulta inicial realizada. Exame físico estável, narinas limpas, sem secreção ocular. Solicitado check-up básico.'
+                }
+              ]
+            }
+          ],
+          activeConsultaId: 'cons_demo_1',
           cirurgia: {
             procedimento: '',
             asa: 'ASA I',
@@ -1105,16 +1146,76 @@
             descricao: '',
             posOp: ''
           },
-          evolucoes: [
-            {
-              dataHora: formatDateTime(new Date()),
-              texto: 'Consulta inicial realizada. Exame físico estável, narinas limpas, sem secreção ocular. Solicitado check-up básico.'
-            }
-          ],
           exames: []
         }
       ];
       saveAll();
+    } else {
+      patients = patients.map(migratePatientRecord);
+      saveAll();
+    }
+
+    function migratePatientRecord(p) {
+      const baseIso = p.data ? `${p.data}T09:00:00` : new Date().toISOString();
+      let consultas = Array.isArray(p.consultas) ? p.consultas : [];
+
+      if (consultas.length === 0) {
+        const legacyEvolucoes = Array.isArray(p.evolucoes) ? p.evolucoes.map((ev, idx) => ({
+          id: ev.id || `ev_leg_${idx}_${Date.now()}`,
+          dataHoraIso: ev.dataHoraIso || parseBRDateTimeToIso(ev.dataHora) || baseIso,
+          dataHora: ev.dataHora || formatDateTime(new Date()),
+          texto: ev.texto || ''
+        })) : [];
+
+        consultas = [
+          {
+            id: `cons_${p.id || Date.now()}`,
+            dataHoraIso: baseIso,
+            dataHoraLabel: p.data ? `${formatDateBR(p.data)} 09:00` : formatDateTime(new Date()),
+            titulo: 'Consulta Inicial',
+            sinaisVitais: p.sinaisVitais || { fc: '', fr: '', temp: '', ecc: '' },
+            anamnese: p.anamnese || '',
+            manejo: p.manejo || '',
+            evolucoes: legacyEvolucoes
+          }
+        ];
+      }
+
+      consultas = consultas.map((c, idx) => ({
+        id: c.id || `cons_${idx}_${Date.now()}`,
+        dataHoraIso: c.dataHoraIso || parseBRDateTimeToIso(c.dataHoraLabel) || baseIso,
+        dataHoraLabel: c.dataHoraLabel || formatDateTime(new Date(c.dataHoraIso || baseIso)),
+        titulo: c.titulo || `Consulta #${idx + 1}`,
+        sinaisVitais: c.sinaisVitais || { fc: '', fr: '', temp: '', ecc: '' },
+        anamnese: c.anamnese || '',
+        manejo: c.manejo || '',
+        evolucoes: Array.isArray(c.evolucoes) ? c.evolucoes.map((ev, eIdx) => ({
+          id: ev.id || `ev_${idx}_${eIdx}`,
+          dataHoraIso: ev.dataHoraIso || parseBRDateTimeToIso(ev.dataHora) || c.dataHoraIso || baseIso,
+          dataHora: ev.dataHora || formatDateTime(new Date()),
+          texto: ev.texto || ''
+        })) : []
+      }));
+
+      const activeConsultaId = consultas.some(c => c.id === p.activeConsultaId)
+        ? p.activeConsultaId
+        : consultas[consultas.length - 1].id;
+
+      return {
+        ...p,
+        consultas,
+        activeConsultaId,
+        cirurgia: p.cirurgia || { procedimento: '', asa: 'ASA I', tempo: '', anestesia: '', descricao: '', posOp: '' },
+        exames: Array.isArray(p.exames) ? p.exames : []
+      };
+    }
+
+    function parseBRDateTimeToIso(brStr) {
+      if (!brStr) return null;
+      const m = String(brStr).match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/);
+      if (!m) return null;
+      const [, dd, mm, yyyy, hh = '00', min = '00'] = m;
+      return `${yyyy}-${mm}-${dd}T${hh}:${min}:00`;
     }
 
     function saveAll() {
@@ -1220,6 +1321,7 @@
 
     function selectPatient(id) {
       selectedId = id;
+      consultaViewMode = 'prontuario';
       renderPatientList();
       renderMainPanel();
     }
@@ -1293,20 +1395,31 @@
       if (editId) {
         const idx = patients.findIndex(p => p.id === editId);
         if (idx >= 0) {
-          patients[idx] = { ...patients[idx], ...dataObj };
+          patients[idx] = migratePatientRecord({ ...patients[idx], ...dataObj });
           selectedId = editId;
         }
         showToast('Ficha atualizada!');
       } else {
         const newId = 'vc_' + Date.now();
+        const now = new Date();
+        const firstConsId = 'cons_' + Date.now();
         patients.unshift({
           id: newId,
           ...dataObj,
-          manejo: '',
-          anamnese: '',
-          sinaisVitais: { fc: '', fr: '', temp: '', ecc: '' },
+          consultas: [
+            {
+              id: firstConsId,
+              dataHoraIso: now.toISOString(),
+              dataHoraLabel: formatDateTime(now),
+              titulo: 'Consulta Inicial',
+              sinaisVitais: { fc: '', fr: '', temp: '', ecc: '' },
+              anamnese: '',
+              manejo: '',
+              evolucoes: []
+            }
+          ],
+          activeConsultaId: firstConsId,
           cirurgia: { procedimento: '', asa: 'ASA I', tempo: '', anestesia: '', descricao: '', posOp: '' },
-          evolucoes: [],
           exames: []
         });
         selectedId = newId;
@@ -1334,7 +1447,262 @@
     }
 
     function getCurrentPatient() {
-      return patients.find(p => p.id === selectedId);
+      const p = patients.find(x => x.id === selectedId);
+      if (!p) return null;
+      const migrated = migratePatientRecord(p);
+      if (migrated !== p) {
+        const idx = patients.findIndex(x => x.id === selectedId);
+        patients[idx] = migrated;
+      }
+      return patients.find(x => x.id === selectedId);
+    }
+
+    function getActiveConsulta(p) {
+      if (!p || !Array.isArray(p.consultas) || p.consultas.length === 0) return null;
+      return p.consultas.find(c => c.id === p.activeConsultaId) || p.consultas[p.consultas.length - 1];
+    }
+
+    function setConsultaViewMode(mode) {
+      consultaViewMode = mode;
+      renderMainPanel();
+    }
+
+    function setHistoryOrder(order) {
+      historyOrder = order;
+      renderMainPanel();
+    }
+
+    function selectConsulta(consultaId) {
+      const p = getCurrentPatient();
+      if (!p) return;
+      p.activeConsultaId = consultaId;
+      consultaViewMode = 'prontuario';
+      saveAll();
+      renderMainPanel();
+    }
+
+    function createNewConsulta() {
+      const p = getCurrentPatient();
+      if (!p) return;
+      const now = new Date();
+      const seq = (p.consultas?.length || 0) + 1;
+      const newCons = {
+        id: 'cons_' + Date.now(),
+        dataHoraIso: now.toISOString(),
+        dataHoraLabel: formatDateTime(now),
+        titulo: `Consulta #${seq}`,
+        sinaisVitais: { fc: '', fr: '', temp: '', ecc: '' },
+        anamnese: '',
+        manejo: '',
+        evolucoes: []
+      };
+      p.consultas.push(newCons);
+      p.activeConsultaId = newCons.id;
+      consultaViewMode = 'prontuario';
+      saveAll();
+      renderMainPanel();
+      showToast('Nova consulta criada!');
+    }
+
+    function getOrderedTimelineItems(p) {
+      const items = [];
+      (p.consultas || []).forEach((c, idx) => {
+        const cTs = Date.parse(c.dataHoraIso || '') || 0;
+        items.push({
+          type: 'consulta',
+          ts: cTs,
+          dataHora: c.dataHoraLabel || formatDateTime(new Date(cTs || Date.now())),
+          consulta: c,
+          consultaIndex: idx
+        });
+        (c.evolucoes || []).forEach((ev, eIdx) => {
+          const eTs = Date.parse(ev.dataHoraIso || '') || cTs;
+          items.push({
+            type: 'evolucao',
+            ts: eTs,
+            dataHora: ev.dataHora || formatDateTime(new Date(eTs || Date.now())),
+            consulta: c,
+            evolucao: ev,
+            evolucaoIndex: eIdx
+          });
+        });
+      });
+
+      items.sort((a, b) => {
+        if (a.ts !== b.ts) {
+          return historyOrder === 'asc' ? a.ts - b.ts : b.ts - a.ts;
+        }
+        if (a.type === b.type) return 0;
+        return historyOrder === 'asc'
+          ? (a.type === 'consulta' ? -1 : 1)
+          : (a.type === 'evolucao' ? -1 : 1);
+      });
+
+      return items;
+    }
+
+    function renderConsultasTab(p) {
+      const consultasSorted = [...(p.consultas || [])].sort((a, b) => {
+        const ta = Date.parse(a.dataHoraIso || '') || 0;
+        const tb = Date.parse(b.dataHoraIso || '') || 0;
+        return tb - ta;
+      });
+      const activeCons = getActiveConsulta(p);
+
+      const toolbarHtml = `
+        <div class="consulta-toolbar">
+          <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; flex:1; min-width:240px;">
+            <div class="field" style="min-width:230px; flex:1;">
+              <label>Consulta em edição</label>
+              <select onchange="selectConsulta(this.value)">
+                ${consultasSorted.map(c => `
+                  <option value="${escapeHtml(c.id)}" ${activeCons && c.id === activeCons.id ? 'selected' : ''}>
+                    ${escapeHtml(c.titulo)} — ${escapeHtml(c.dataHoraLabel)}
+                  </option>
+                `).join('')}
+              </select>
+            </div>
+            <button class="btn btn-turquesa btn-sm" onclick="createNewConsulta()">+ Nova Consulta</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn ${consultaViewMode === 'prontuario' ? 'btn-rosa' : 'btn-azul'} btn-sm" onclick="setConsultaViewMode('prontuario')">📋 Prontuário</button>
+            <button class="btn ${consultaViewMode === 'historico' ? 'btn-rosa' : 'btn-azul'} btn-sm" onclick="setConsultaViewMode('historico')">📚 Histórico (${p.consultas.length})</button>
+          </div>
+        </div>
+      `;
+
+      if (consultaViewMode === 'historico') {
+        const timelineItems = getOrderedTimelineItems(p);
+        return `
+          <div class="tab-content ${activeTab === 'consultas' ? 'active' : ''}">
+            ${toolbarHtml}
+            <div class="module-card">
+              <h3>
+                <span>📚 Histórico Completo (Consultas &amp; Evoluções por Data)</span>
+                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                  <select class="search-box" style="width:auto; padding:5px 9px; font-size:0.8rem;" onchange="setHistoryOrder(this.value)">
+                    <option value="desc" ${historyOrder === 'desc' ? 'selected' : ''}>Mais recentes primeiro</option>
+                    <option value="asc" ${historyOrder === 'asc' ? 'selected' : ''}>Mais antigas primeiro</option>
+                  </select>
+                  <button class="btn btn-amarelo btn-sm" onclick="printHistorico()">🖨 Imprimir Histórico</button>
+                </div>
+              </h3>
+              <div class="timeline">
+                ${timelineItems.map(item => {
+                  if (item.type === 'consulta') {
+                    const c = item.consulta;
+                    return `
+                      <div class="timeline-item consulta-entry">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                          <span class="timeline-date" style="background:#EDE9FE; color:#5B21B6;">🩺 ${escapeHtml(c.titulo)} • ${escapeHtml(item.dataHora)}</span>
+                          <button class="btn btn-azul btn-sm" onclick="selectConsulta('${escapeHtml(c.id)}')">Abrir consulta</button>
+                        </div>
+                        <div class="timeline-text" style="font-size:0.84rem; margin-bottom:4px;">
+                          <strong>Sinais:</strong> FC ${escapeHtml(c.sinaisVitais?.fc || '-')} | FR ${escapeHtml(c.sinaisVitais?.fr || '-')} | Temp ${escapeHtml(c.sinaisVitais?.temp || '-')} | ECC ${escapeHtml(c.sinaisVitais?.ecc || '-')}
+                        </div>
+                        ${c.anamnese ? `<div class="timeline-text"><strong>Anamnese:</strong> ${escapeHtml(c.anamnese)}</div>` : ''}
+                        ${c.manejo ? `<div class="timeline-text" style="margin-top:4px;"><strong>Manejo:</strong> ${escapeHtml(c.manejo)}</div>` : ''}
+                      </div>
+                    `;
+                  }
+                  const ev = item.evolucao;
+                  return `
+                    <div class="timeline-item evolucao-entry">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span class="timeline-date">🕒 Evolução (${escapeHtml(item.consulta.titulo)}) • ${escapeHtml(item.dataHora)}</span>
+                        <button class="btn btn-azul btn-sm" onclick="removeEvolucao('${escapeHtml(item.consulta.id)}', '${escapeHtml(ev.id)}')">✕</button>
+                      </div>
+                      <div class="timeline-text">${escapeHtml(ev.texto)}</div>
+                    </div>
+                  `;
+                }).join('') || '<p style="font-size:0.84rem; color:var(--texto-suave);">Nenhum registro no histórico.</p>'}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const c = activeCons;
+      return `
+        <div class="tab-content ${activeTab === 'consultas' ? 'active' : ''}">
+          ${toolbarHtml}
+
+          <div class="module-card">
+            <h3>
+              <span>Prontuário — ${escapeHtml(c.titulo)}</span>
+              <span class="badge badge-lilas">${escapeHtml(c.dataHoraLabel)}</span>
+            </h3>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div class="field">
+                <label>Título / Tipo da Consulta</label>
+                <input type="text" value="${escapeHtml(c.titulo)}" onchange="updateConsultaField('titulo', this.value)" placeholder="Ex: Consulta Inicial, Retorno..." />
+              </div>
+              <div class="field">
+                <label>Data e Hora da Consulta</label>
+                <input type="datetime-local" value="${escapeHtml(toDatetimeLocalValue(c.dataHoraIso))}" onchange="updateConsultaDateTime(this.value)" />
+              </div>
+            </div>
+            <div class="grid-4">
+              <div class="field">
+                <label>FC (bpm)</label>
+                <input type="text" value="${escapeHtml(c.sinaisVitais?.fc || '')}" onchange="updateVital('fc', this.value)" placeholder="Ex: 110 bpm" />
+              </div>
+              <div class="field">
+                <label>FR (mpm)</label>
+                <input type="text" value="${escapeHtml(c.sinaisVitais?.fr || '')}" onchange="updateVital('fr', this.value)" placeholder="Ex: 24 mpm" />
+              </div>
+              <div class="field">
+                <label>Temperatura (°C)</label>
+                <input type="text" value="${escapeHtml(c.sinaisVitais?.temp || '')}" onchange="updateVital('temp', this.value)" placeholder="Ex: 38.5 °C" />
+              </div>
+              <div class="field">
+                <label>ECC / Condição</label>
+                <input type="text" value="${escapeHtml(c.sinaisVitais?.ecc || '')}" onchange="updateVital('ecc', this.value)" placeholder="Ex: 3/5" />
+              </div>
+            </div>
+          </div>
+
+          <div class="module-card">
+            <h3>Anamnese &amp; Manejo</h3>
+            <div class="field">
+              <label>Anamnese / Queixa Principal</label>
+              <textarea onchange="updateConsultaField('anamnese', this.value)" placeholder="Relato do tutor, histórico clínico, sinais observados...">${escapeHtml(c.anamnese || '')}</textarea>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label>Manejo / Ambiente / Dieta</label>
+              <textarea onchange="updateConsultaField('manejo', this.value)" placeholder="Detalhes do recinto, temperatura, umidade, alimentação...">${escapeHtml(c.manejo || '')}</textarea>
+            </div>
+          </div>
+
+          <div class="module-card">
+            <h3>Evolução desta Consulta (carimbada com data e hora)</h3>
+            <div class="field">
+              <textarea id="new-evolucao" placeholder="Escreva um novo registro de evolução ou retorno para esta consulta..."></textarea>
+            </div>
+            <div style="margin-top:8px;">
+              <button class="btn btn-turquesa btn-sm" onclick="addEvolucao()">+ Adicionar Evolução com Data/Hora</button>
+            </div>
+            <div class="timeline">
+              ${(c.evolucoes || []).slice().reverse().map(ev => `
+                <div class="timeline-item">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="timeline-date">🕒 ${escapeHtml(ev.dataHora)}</span>
+                    <button class="btn btn-azul btn-sm" onclick="removeEvolucao('${escapeHtml(c.id)}', '${escapeHtml(ev.id)}')">✕</button>
+                  </div>
+                  <div class="timeline-text">${escapeHtml(ev.texto)}</div>
+                </div>
+              `).join('') || '<p style="font-size:0.84rem; color:var(--texto-suave);">Nenhuma evolução registrada nesta consulta.</p>'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toDatetimeLocalValue(isoStr) {
+      const d = new Date(isoStr || Date.now());
+      if (isNaN(d.getTime())) return '';
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
     function renderMainPanel() {
@@ -1387,69 +1755,13 @@
         </div>
 
         <div class="tabs">
-          <button class="tab-btn ${activeTab === 'prontuario' ? 'active' : ''}" onclick="switchTab('prontuario')">📋 Prontuário &amp; Evolução</button>
+          <button class="tab-btn ${activeTab === 'consultas' ? 'active' : ''}" onclick="switchTab('consultas')">🩺 Consultas</button>
           <button class="tab-btn ${activeTab === 'cirurgia' ? 'active' : ''}" onclick="switchTab('cirurgia')">🔪 Módulo Cirúrgico</button>
           <button class="tab-btn ${activeTab === 'exames' ? 'active' : ''}" onclick="switchTab('exames')">🧪 Exames (Fotos/PDF)</button>
           <button class="tab-btn ${activeTab === 'receitas' ? 'active' : ''}" onclick="switchTab('receitas')">💊 Receitas &amp; Doses</button>
         </div>
 
-        <!-- ABA PRONTUÁRIO -->
-        <div class="tab-content ${activeTab === 'prontuario' ? 'active' : ''}">
-          <div class="module-card">
-            <h3>Sinais Vitais &amp; Parâmetros</h3>
-            <div class="grid-4">
-              <div class="field">
-                <label>FC (bpm)</label>
-                <input type="text" value="${escapeHtml(p.sinaisVitais?.fc || '')}" onchange="updateVital('fc', this.value)" placeholder="Ex: 110 bpm" />
-              </div>
-              <div class="field">
-                <label>FR (mpm)</label>
-                <input type="text" value="${escapeHtml(p.sinaisVitais?.fr || '')}" onchange="updateVital('fr', this.value)" placeholder="Ex: 24 mpm" />
-              </div>
-              <div class="field">
-                <label>Temperatura (°C)</label>
-                <input type="text" value="${escapeHtml(p.sinaisVitais?.temp || '')}" onchange="updateVital('temp', this.value)" placeholder="Ex: 38.5 °C" />
-              </div>
-              <div class="field">
-                <label>ECC / Condição</label>
-                <input type="text" value="${escapeHtml(p.sinaisVitais?.ecc || '')}" onchange="updateVital('ecc', this.value)" placeholder="Ex: 3/5" />
-              </div>
-            </div>
-          </div>
-
-          <div class="module-card">
-            <h3>Anamnese &amp; Manejo</h3>
-            <div class="field">
-              <label>Anamnese / Queixa Principal</label>
-              <textarea onchange="updateField('anamnese', this.value)" placeholder="Relato do tutor, histórico clínico, sinais observados...">${escapeHtml(p.anamnese || '')}</textarea>
-            </div>
-            <div class="field" style="margin-top:10px;">
-              <label>Manejo / Ambiente / Dieta</label>
-              <textarea onchange="updateField('manejo', this.value)" placeholder="Detalhes do recinto, temperatura, umidade, alimentação...">${escapeHtml(p.manejo || '')}</textarea>
-            </div>
-          </div>
-
-          <div class="module-card">
-            <h3>Evolução / Comentários (carimbados com data e hora)</h3>
-            <div class="field">
-              <textarea id="new-evolucao" placeholder="Escreva um novo registro de evolução ou retorno para adicionar à linha do tempo desta ficha..."></textarea>
-            </div>
-            <div style="margin-top:8px;">
-              <button class="btn btn-turquesa btn-sm" onclick="addEvolucao()">+ Adicionar Evolução com Data/Hora</button>
-            </div>
-            <div class="timeline">
-              ${(p.evolucoes || []).map((ev, i) => `
-                <div class="timeline-item">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="timeline-date">🕒 ${escapeHtml(ev.dataHora)}</span>
-                    <button class="btn btn-azul btn-sm" onclick="removeEvolucao(${i})">✕</button>
-                  </div>
-                  <div class="timeline-text">${escapeHtml(ev.texto)}</div>
-                </div>
-              `).join('') || '<p style="font-size:0.84rem; color:var(--texto-suave);">Nenhuma evolução registrada ainda.</p>'}
-            </div>
-          </div>
-        </div>
+        ${renderConsultasTab(p)}
 
         <!-- ABA CIRÚRGICO -->
         <div class="tab-content ${activeTab === 'cirurgia' ? 'active' : ''}">
@@ -1534,9 +1846,7 @@
               </div>
             </div>
             <div class="shortcut-bar">
-              <a class="btn btn-laranja btn-sm" href="https://www.vetsmart.com.br" target="_blank" rel="noopener">💊 Consultar no Vet Smart</a>
-              <a class="btn btn-laranja btn-sm" href="https://vetprescreve.com.br" target="_blank" rel="noopener">📋 Abrir Vet Prescreve</a>
-              <a class="btn btn-laranja btn-sm" href="https://vetguide.com.br" target="_blank" rel="noopener">📘 Consultar Vet Guide</a>
+              <button class="btn btn-laranja btn-sm" onclick="openDrawer()">🧰 Abrir Ferramentas (Vet Guide / Prescreve / Smart)</button>
             </div>
           </div>
 
@@ -1625,18 +1935,32 @@
       }
     }
 
-    function updateField(field, value) {
+    function updateConsultaField(field, value) {
       const p = getCurrentPatient();
-      if (!p) return;
-      p[field] = value;
+      const c = getActiveConsulta(p);
+      if (!c) return;
+      c[field] = value;
       saveAll();
+    }
+
+    function updateConsultaDateTime(localVal) {
+      const p = getCurrentPatient();
+      const c = getActiveConsulta(p);
+      if (!c || !localVal) return;
+      const d = new Date(localVal);
+      if (isNaN(d.getTime())) return;
+      c.dataHoraIso = d.toISOString();
+      c.dataHoraLabel = formatDateTime(d);
+      saveAll();
+      renderMainPanel();
     }
 
     function updateVital(field, value) {
       const p = getCurrentPatient();
-      if (!p) return;
-      if (!p.sinaisVitais) p.sinaisVitais = {};
-      p.sinaisVitais[field] = value;
+      const c = getActiveConsulta(p);
+      if (!c) return;
+      if (!c.sinaisVitais) c.sinaisVitais = {};
+      c.sinaisVitais[field] = value;
       saveAll();
     }
 
@@ -1650,12 +1974,16 @@
 
     function addEvolucao() {
       const p = getCurrentPatient();
+      const c = getActiveConsulta(p);
       const box = document.getElementById('new-evolucao');
       const texto = (box.value || '').trim();
-      if (!p || !texto) return;
-      if (!p.evolucoes) p.evolucoes = [];
-      p.evolucoes.unshift({
-        dataHora: formatDateTime(new Date()),
+      if (!c || !texto) return;
+      const now = new Date();
+      if (!c.evolucoes) c.evolucoes = [];
+      c.evolucoes.push({
+        id: 'ev_' + Date.now(),
+        dataHoraIso: now.toISOString(),
+        dataHora: formatDateTime(now),
         texto
       });
       saveAll();
@@ -1663,10 +1991,12 @@
       showToast('Evolução registrada!');
     }
 
-    function removeEvolucao(index) {
+    function removeEvolucao(consultaId, evolucaoId) {
       const p = getCurrentPatient();
       if (!p || !confirm('Remover este comentário da evolução?')) return;
-      p.evolucoes.splice(index, 1);
+      const c = (p.consultas || []).find(x => x.id === consultaId);
+      if (!c) return;
+      c.evolucoes = (c.evolucoes || []).filter(ev => ev.id !== evolucaoId);
       saveAll();
       renderMainPanel();
     }
@@ -1782,13 +2112,66 @@
       `;
     }
 
+    function printHistorico() {
+      const p = getCurrentPatient();
+      if (!p) return;
+      const area = document.getElementById('print-area');
+      const vetLines = getVetHeaderLines();
+      const nowStr = formatDateTime(new Date());
+      const items = getOrderedTimelineItems(p);
+
+      area.innerHTML = `
+        <div class="print-via">
+          <div class="print-header">
+            <div>
+              <div class="print-title">VetClinica — Histórico de Consultas &amp; Evoluções</div>
+              ${vetLines.map(line => `<div>${escapeHtml(line)}</div>`).join('')}
+            </div>
+            <div style="text-align:right;">
+              <div><strong>Emitido em:</strong> ${nowStr}</div>
+              <div><strong>Ordem:</strong> ${historyOrder === 'asc' ? 'Mais antigas' : 'Mais recentes'}</div>
+            </div>
+          </div>
+          <div class="print-section">
+            <h4>Paciente &amp; Tutor</h4>
+            <p><strong>Paciente:</strong> ${escapeHtml(p.nome)} (${escapeHtml(p.especie)}) | <strong>Tutor:</strong> ${escapeHtml(p.tutor)}</p>
+          </div>
+          <div class="print-section">
+            <h4>Linha do Tempo</h4>
+            ${items.map(item => {
+              if (item.type === 'consulta') {
+                const c = item.consulta;
+                return `
+                  <p style="margin-bottom:8px;">
+                    <strong>[${escapeHtml(item.dataHora)}] ${escapeHtml(c.titulo)}</strong><br/>
+                    Sinais: FC ${escapeHtml(c.sinaisVitais?.fc || '-')} | FR ${escapeHtml(c.sinaisVitais?.fr || '-')} | Temp ${escapeHtml(c.sinaisVitais?.temp || '-')} | ECC ${escapeHtml(c.sinaisVitais?.ecc || '-')}<br/>
+                    ${c.anamnese ? `Anamnese: ${escapeHtml(c.anamnese)}<br/>` : ''}
+                    ${c.manejo ? `Manejo: ${escapeHtml(c.manejo)}` : ''}
+                  </p>
+                `;
+              }
+              return `
+                <p style="margin-bottom:6px; margin-left:14px;">
+                  <strong>↳ Evolução [${escapeHtml(item.dataHora)}]:</strong> ${escapeHtml(item.evolucao.texto)}
+                </p>
+              `;
+            }).join('')}
+          </div>
+          ${renderSignatureBlock(nowStr, false)}
+        </div>
+      `;
+      window.print();
+    }
+
     function printProntuario() {
       const p = getCurrentPatient();
       if (!p) return;
       const mode = document.getElementById('pdf-mode')?.value || 'completo';
+      const activeCons = getActiveConsulta(p);
       const area = document.getElementById('print-area');
       const vetLines = getVetHeaderLines();
       const nowStr = formatDateTime(new Date());
+      const timelineItems = getOrderedTimelineItems(p);
 
       area.innerHTML = `
         <div class="print-via">
@@ -1811,24 +2194,12 @@
             ${p.endereco ? `<p><strong>Endereço:</strong> ${escapeHtml(p.endereco)}</p>` : ''}
           </div>
 
-          ${mode === 'completo' ? `
+          ${activeCons && mode === 'completo' ? `
             <div class="print-section">
-              <h4>Sinais Vitais</h4>
-              <p>FC: ${escapeHtml(p.sinaisVitais?.fc || '-')} | FR: ${escapeHtml(p.sinaisVitais?.fr || '-')} | Temp: ${escapeHtml(p.sinaisVitais?.temp || '-')} | ECC: ${escapeHtml(p.sinaisVitais?.ecc || '-')}</p>
-            </div>
-          ` : ''}
-
-          ${p.anamnese ? `
-            <div class="print-section">
-              <h4>Anamnese / Queixa</h4>
-              <p style="white-space:pre-wrap;">${escapeHtml(p.anamnese)}</p>
-            </div>
-          ` : ''}
-
-          ${p.manejo ? `
-            <div class="print-section">
-              <h4>Manejo / Ambiente / Dieta</h4>
-              <p style="white-space:pre-wrap;">${escapeHtml(p.manejo)}</p>
+              <h4>Consulta Atual (${escapeHtml(activeCons.titulo)} — ${escapeHtml(activeCons.dataHoraLabel)})</h4>
+              <p>FC: ${escapeHtml(activeCons.sinaisVitais?.fc || '-')} | FR: ${escapeHtml(activeCons.sinaisVitais?.fr || '-')} | Temp: ${escapeHtml(activeCons.sinaisVitais?.temp || '-')} | ECC: ${escapeHtml(activeCons.sinaisVitais?.ecc || '-')}</p>
+              ${activeCons.anamnese ? `<p style="margin-top:4px;"><strong>Anamnese:</strong> ${escapeHtml(activeCons.anamnese)}</p>` : ''}
+              ${activeCons.manejo ? `<p style="margin-top:4px;"><strong>Manejo:</strong> ${escapeHtml(activeCons.manejo)}</p>` : ''}
             </div>
           ` : ''}
 
@@ -1842,10 +2213,13 @@
             </div>
           ` : ''}
 
-          ${(p.evolucoes || []).length ? `
+          ${timelineItems.length ? `
             <div class="print-section">
-              <h4>Evoluções</h4>
-              ${p.evolucoes.map(ev => `<p style="margin-bottom:6px;"><strong>[${escapeHtml(ev.dataHora)}]</strong> ${escapeHtml(ev.texto)}</p>`).join('')}
+              <h4>Histórico de Consultas &amp; Evoluções</h4>
+              ${timelineItems.map(item => item.type === 'consulta'
+                ? `<p style="margin-bottom:6px;"><strong>[${escapeHtml(item.dataHora)}] ${escapeHtml(item.consulta.titulo)}</strong> — ${escapeHtml(item.consulta.anamnese || '')}</p>`
+                : `<p style="margin-bottom:5px; margin-left:12px;"><strong>↳ Evolução [${escapeHtml(item.dataHora)}]:</strong> ${escapeHtml(item.evolucao.texto)}</p>`
+              ).join('')}
             </div>
           ` : ''}
 
@@ -1928,7 +2302,7 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (Array.isArray(parsed.patients)) {
-            patients = parsed.patients;
+            patients = parsed.patients.map(migratePatientRecord);
             if (parsed.vetProfile) {
               vetProfile = { ...DEFAULT_VET_PROFILE, ...parsed.vetProfile };
               saveVetProfile();
