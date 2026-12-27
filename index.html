@@ -7,7 +7,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
-      /* Paleta Pastel solicitada */
       --lilas-bg: #F3E8FF;
       --lilas-card: #FAF5FF;
       --lilas-borda: #E2CCF7;
@@ -56,7 +55,6 @@
       line-height: 1.45;
     }
 
-    /* Topo */
     header {
       background: linear-gradient(135deg, #EDE9FE 0%, #E0F2FE 55%, #CCFBF1 100%);
       border-bottom: 2px solid var(--lilas-borda);
@@ -72,830 +70,254 @@
       box-shadow: var(--sombra);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--turquesa);
-      color: var(--turquesa-texto);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 700;
-      border: 2px solid var(--turquesa-forte);
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--turquesa); color: var(--turquesa-texto);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 700; border: 2px solid var(--turquesa-forte);
     }
+    .brand h1 { font-size: 1.2rem; color: #4C1D95; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.78rem; color: var(--turquesa-texto); font-weight: 500; }
 
-    .brand h1 {
-      font-size: 1.2rem;
-      color: #4C1D95;
-      letter-spacing: -0.02em;
-    }
-
-    .brand p {
-      font-size: 0.78rem;
-      color: var(--turquesa-texto);
-      font-weight: 500;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Botões */
     button, .btn {
-      cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-      text-decoration: none;
+      cursor: pointer; border: none; border-radius: 10px;
+      padding: 9px 14px; font-size: 0.88rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s ease; text-decoration: none;
     }
-
-    .btn-rosa {
-      background: var(--rosa-btn);
-      color: var(--rosa-texto);
-      border: 1px solid var(--rosa-borda);
-    }
+    .btn-rosa { background: var(--rosa-btn); color: var(--rosa-texto); border: 1px solid var(--rosa-borda); }
     .btn-rosa:hover { background: var(--rosa-btn-hover); transform: translateY(-1px); }
-
-    .btn-laranja {
-      background: var(--laranja-bg);
-      color: var(--laranja-texto);
-      border: 1px solid var(--laranja-borda);
-    }
-    .btn-laranja:hover { background: var(--laranja-hover); transform: translateY(-1px); }
-
-    .btn-turquesa {
-      background: var(--turquesa);
-      color: var(--turquesa-texto);
-      border: 1px solid var(--turquesa-forte);
-    }
-    .btn-turquesa:hover { filter: brightness(0.95); }
-
-    .btn-amarelo {
-      background: var(--amarelo);
-      color: var(--amarelo-texto);
-      border: 1px solid var(--amarelo-borda);
-    }
-    .btn-amarelo:hover { filter: brightness(0.96); }
-
-    .btn-azul {
-      background: var(--azul-bg);
-      color: var(--azul-texto);
-      border: 1px solid var(--azul-borda);
-    }
+    .btn-laranja { background: var(--laranja-bg); color: var(--laranja-texto); border: 1px solid var(--laranja-borda); }
+    .btn-turquesa { background: var(--turquesa); color: var(--turquesa-texto); border: 1px solid var(--turquesa-forte); }
+    .btn-amarelo { background: var(--amarelo); color: var(--amarelo-texto); border: 1px solid var(--amarelo-borda); }
+    .btn-azul { background: var(--azul-bg); color: var(--azul-texto); border: 1px solid var(--azul-borda); }
     .btn-azul:hover { background: #BAE6FD; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
 
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      border-radius: 8px;
-    }
-
-    /* Layout Principal */
     .app-container {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 18px;
-      display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 18px;
+      max-width: 1360px; margin: 0 auto; padding: 18px;
+      display: grid; grid-template-columns: 320px 1fr; gap: 18px;
     }
+    @media (max-width: 920px) { .app-container { grid-template-columns: 1fr; } }
 
-    @media (max-width: 920px) {
-      .app-container {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Sidebar de Pacientes */
     .sidebar {
-      background: var(--lilas-card);
-      border: 1px solid var(--lilas-borda);
-      border-radius: var(--raio);
-      padding: 16px;
-      box-shadow: var(--sombra);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      height: fit-content;
-      max-height: calc(100vh - 100px);
-      position: sticky;
-      top: 84px;
+      background: var(--lilas-card); border: 1px solid var(--lilas-borda);
+      border-radius: var(--raio); padding: 16px; box-shadow: var(--sombra);
+      display: flex; flex-direction: column; gap: 12px; height: fit-content;
+      max-height: calc(100vh - 100px); position: sticky; top: 84px;
     }
+    @media (max-width: 920px) { .sidebar { position: static; max-height: none; } }
 
-    @media (max-width: 920px) {
-      .sidebar {
-        position: static;
-        max-height: none;
-      }
-    }
-
-    .sidebar-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .sidebar-header h2 {
-      font-size: 1rem;
-      color: #5B21B6;
-    }
+    .sidebar-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sidebar-header h2 { font-size: 1rem; color: #5B21B6; }
 
     .search-box {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--lilas-borda);
-      background: var(--branco);
-      font-size: 0.88rem;
-      outline: none;
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--lilas-borda); background: var(--branco);
+      font-size: 0.88rem; outline: none;
     }
-    .search-box:focus {
-      border-color: var(--rosa-borda);
-      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.2);
-    }
-
-    .patient-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      overflow-y: auto;
-      max-height: 55vh;
-      padding-right: 2px;
-    }
-
+    .patient-list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: 55vh; }
     .patient-item {
-      background: var(--branco);
-      border: 1px solid var(--lilas-borda);
-      border-radius: 12px;
-      padding: 10px 12px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      background: var(--branco); border: 1px solid var(--lilas-borda);
+      border-radius: 12px; padding: 10px 12px; cursor: pointer;
     }
-    .patient-item:hover {
-      border-color: var(--turquesa-forte);
-      background: #F0FDFA;
-    }
-    .patient-item.active {
-      background: var(--azul-bg);
-      border: 2px solid var(--turquesa-forte);
-    }
-
-    .patient-item-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 3px;
-    }
-
-    .patient-name {
-      font-weight: 700;
-      color: #4C1D95;
-      font-size: 0.96rem;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
+    .patient-item.active { background: var(--azul-bg); border: 2px solid var(--turquesa-forte); }
+    .patient-item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+    .patient-name { font-weight: 700; color: #4C1D95; font-size: 0.96rem; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
     .badge-turquesa { background: var(--turquesa); color: var(--turquesa-texto); }
     .badge-amarelo { background: var(--amarelo); color: var(--amarelo-texto); }
     .badge-lilas { background: var(--lilas-bg); color: #5B21B6; border: 1px solid var(--lilas-borda); }
+    .patient-meta { font-size: 0.8rem; color: var(--texto-suave); }
+    .backup-row { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed var(--lilas-borda); }
 
-    .patient-meta {
-      font-size: 0.8rem;
-      color: var(--texto-suave);
-    }
-
-    .backup-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-      border-top: 1px dashed var(--lilas-borda);
-    }
-
-    /* Área Principal */
     .main-panel {
-      background: var(--azul-card);
-      border: 1px solid var(--azul-borda);
-      border-radius: var(--raio);
-      padding: 20px;
-      box-shadow: var(--sombra);
-      min-height: 70vh;
+      background: var(--azul-card); border: 1px solid var(--azul-borda);
+      border-radius: var(--raio); padding: 20px; box-shadow: var(--sombra); min-height: 70vh;
     }
-
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--azul-texto);
-    }
-    .empty-state .emoji {
-      font-size: 3rem;
-      margin-bottom: 10px;
-    }
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--azul-texto); }
 
     .patient-banner {
       background: linear-gradient(135deg, #E0F2FE 0%, #F0FDFA 100%);
-      border: 1px solid var(--azul-borda);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      border: 1px solid var(--azul-borda); border-radius: 14px; padding: 16px;
+      margin-bottom: 16px; display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
+    .patient-banner h2 { font-size: 1.4rem; color: var(--azul-texto); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .patient-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-    .patient-banner h2 {
-      font-size: 1.4rem;
-      color: var(--azul-texto);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .patient-banner-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    /* Abas */
     .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      border-bottom: 2px solid var(--azul-borda);
-      padding-bottom: 10px;
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+      border-bottom: 2px solid var(--azul-borda); padding-bottom: 10px;
     }
-
     .tab-btn {
-      background: var(--branco);
-      color: var(--azul-texto);
-      border: 1px solid var(--azul-borda);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.86rem;
+      background: var(--branco); color: var(--azul-texto); border: 1px solid var(--azul-borda);
+      padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 0.86rem;
     }
-    .tab-btn:hover { background: var(--azul-bg); }
-    .tab-btn.active {
-      background: var(--turquesa);
-      color: var(--turquesa-texto);
-      border-color: var(--turquesa-forte);
-    }
-
+    .tab-btn.active { background: var(--turquesa); color: var(--turquesa-texto); border-color: var(--turquesa-forte); }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
 
-    /* Cards de Módulos dentro do Prontuário */
     .module-card {
-      background: var(--azul-bg);
-      border: 1px solid var(--azul-borda);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--azul-bg); border: 1px solid var(--azul-borda);
+      border-radius: 12px; padding: 16px; margin-bottom: 14px;
     }
-
     .module-card h3 {
-      font-size: 1rem;
-      color: var(--azul-texto);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      font-size: 1rem; color: var(--azul-texto); margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
 
-    .consulta-toolbar {
-      background: var(--branco);
-      border: 1px solid var(--azul-borda);
+    .rx-templates-bar {
+      background: var(--lilas-card);
+      border: 1px dashed var(--lilas-borda);
       border-radius: 12px;
       padding: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+    .rx-templates-list {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
     }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    @media (max-width: 720px) {
-      .grid-2, .grid-3, .grid-4 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .field label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--azul-texto);
-    }
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--azul-borda);
-      background: var(--branco);
-      font-size: 0.9rem;
-      color: var(--texto);
-      outline: none;
-    }
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--turquesa-forte);
-      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.22);
-    }
-    .field textarea {
-      min-height: 82px;
-      resize: vertical;
-    }
-
-    .checkbox-row {
+    .rx-template-chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--branco);
-      border: 1px solid var(--azul-borda);
+      border: 1px solid var(--lilas-borda);
       border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--azul-texto);
-      cursor: pointer;
-      user-select: none;
-    }
-    .checkbox-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--turquesa-forte);
-      cursor: pointer;
-    }
-
-    .vet-summary-box {
-      background: var(--branco);
-      border: 1px solid var(--azul-borda);
-      border-left: 5px solid var(--turquesa-forte);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.88rem;
-      color: var(--texto);
-    }
-
-    .gov-box {
-      margin-top: 14px;
-      background: var(--branco);
-      border: 1px solid var(--azul-borda);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .gov-box-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--azul-texto);
-    }
-    .gov-box-note {
-      font-size: 0.78rem;
-      color: var(--texto-suave);
-    }
-
-    /* Vacinas */
-    .vaccine-card {
-      background: var(--branco);
-      border: 1px solid var(--azul-borda);
-      border-left: 5px solid var(--turquesa-forte);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .vaccine-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-    .vaccine-reminders {
-      margin-top: 10px;
-      background: #F0FDFA;
-      border: 1px dashed var(--turquesa-forte);
-      border-radius: 10px;
-      padding: 10px;
+      padding: 5px 8px;
       font-size: 0.82rem;
     }
 
-    /* Timeline de Evoluções e Histórico */
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .consulta-toolbar {
+      background: var(--branco); border: 1px solid var(--azul-borda); border-radius: 12px;
+      padding: 12px; margin-bottom: 14px; display: flex; align-items: flex-end;
+      justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.8rem; font-weight: 700; color: var(--azul-texto); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--azul-borda);
+      background: var(--branco); font-size: 0.9rem; color: var(--texto); outline: none;
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+
+    .atestado-preview {
+      background: var(--branco); border: 1.5px solid #374151; border-radius: 8px;
+      padding: 18px; font-size: 0.9rem; color: #111827; line-height: 1.6;
+    }
+    .atestado-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      border-bottom: 1.5px solid #111827; padding-bottom: 8px; margin-bottom: 12px;
+    }
+    .atestado-title { font-weight: 800; font-size: 1.02rem; text-transform: uppercase; letter-spacing: 0.02em; }
+    .atestado-num-box { border: 1px solid #111827; padding: 4px 10px; min-width: 150px; font-size: 0.82rem; }
+    .atestado-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    .atestado-table th, .atestado-table td { border: 1px solid #374151; padding: 6px 8px; text-align: left; vertical-align: top; }
+    .atestado-table th { background: #F3F4F6; font-size: 0.8rem; }
+    .atestado-checks { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.85rem; }
+
+    .doc-header-loc {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border-bottom: 1px solid #374151; padding-bottom: 6px; margin-bottom: 10px;
+      font-size: 0.88rem; color: #111827;
+    }
+    .doc-footer-meta {
       margin-top: 12px;
-    }
-
-    .timeline-item {
-      background: var(--branco);
-      border: 1px solid var(--azul-borda);
-      border-left: 5px solid var(--turquesa-forte);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .timeline-item.consulta-entry {
-      border-left-color: #7C3AED;
-      background: #FAF5FF;
-    }
-
-    .timeline-item.evolucao-entry {
-      border-left-color: var(--turquesa-forte);
-      margin-left: 14px;
-    }
-
-    .timeline-date {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--turquesa-texto);
-      background: var(--turquesa);
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .timeline-text {
-      font-size: 0.9rem;
-      white-space: pre-wrap;
-    }
-
-    /* Exames */
-    .exam-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .exam-card {
-      background: var(--branco);
-      border: 1px solid var(--azul-borda);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .exam-thumb {
-      width: 100%;
-      height: 130px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: #F3F4F6;
-    }
-
-    /* Receita Preview */
-    .med-row {
-      display: grid;
-      grid-template-columns: 2fr 1fr 2fr 1fr auto;
-      gap: 8px;
-      align-items: end;
-      background: var(--branco);
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--azul-borda);
-      margin-bottom: 8px;
-    }
-    @media (max-width: 780px) {
-      .med-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Atalhos rápidos */
-    .shortcut-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    /* Modal Cadastro */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(76, 29, 149, 0.25);
-      backdrop-filter: blur(2px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 60;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: var(--lilas-card);
-      border: 2px solid var(--rosa-borda);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 680px;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-shadow: 0 20px 45px rgba(88, 28, 135, 0.18);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--lilas-borda);
-    }
-    .modal-header h2 {
-      color: var(--rosa-texto);
-      font-size: 1.15rem;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--lilas-borda);
-    }
-
-    /* Gaveta Ferramentas */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(124, 45, 18, 0.2);
-      display: none;
-      z-index: 70;
-    }
-    .drawer-backdrop.open { display: block; }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 100%;
-      max-width: 410px;
-      height: 100vh;
-      background: var(--laranja-bg);
-      border-left: 3px solid var(--laranja-borda);
-      box-shadow: -8px 0 30px rgba(124, 45, 18, 0.15);
-      z-index: 75;
-      transform: translateX(100%);
-      transition: transform 0.22s ease;
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-      padding: 18px;
-      gap: 14px;
-    }
-    .drawer.open { transform: translateX(0); }
-
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid var(--laranja-borda);
-      padding-bottom: 10px;
-    }
-    .drawer-header h2 {
-      color: var(--laranja-texto);
-      font-size: 1.15rem;
-    }
-
-    .tool-box {
-      background: var(--branco);
-      border: 1px solid var(--laranja-borda);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .tool-box h3 {
-      font-size: 0.95rem;
-      color: var(--laranja-texto);
-      margin-bottom: 8px;
-    }
-
-    /* Cronômetro 15s */
-    .timer-display {
-      font-size: 2.2rem;
-      font-weight: 800;
-      text-align: center;
-      color: var(--laranja-texto);
-      margin: 6px 0;
-      font-variant-numeric: tabular-nums;
-    }
-    .timer-bar-wrap {
-      width: 100%;
-      height: 10px;
-      background: #FFEDD5;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-    .timer-bar {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #FDBA74, #FACC15);
-      transition: width 0.1s linear;
-    }
-
-    /* Calculadora */
-    .calc-display {
-      width: 100%;
-      text-align: right;
-      font-size: 1.35rem;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--laranja-borda);
-      background: #FFF7ED;
-      margin-bottom: 8px;
-      font-weight: 700;
-      color: var(--laranja-texto);
-    }
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .calc-grid button {
-      justify-content: center;
-      padding: 10px;
-      background: var(--laranja-bg);
-      color: var(--laranja-texto);
-      border: 1px solid var(--laranja-borda);
-      font-size: 1rem;
-    }
-    .calc-grid button.op {
-      background: var(--amarelo);
-      color: var(--amarelo-texto);
-      border-color: var(--amarelo-borda);
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--amarelo);
-      color: var(--amarelo-texto);
-      border: 2px solid var(--amarelo-borda);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
       font-size: 0.88rem;
-      box-shadow: var(--sombra);
-      z-index: 100;
-      display: none;
+      color: #111827;
     }
+    .doc-sig {
+      margin-top: 24px;
+      text-align: center;
+    }
+    .doc-sig-line {
+      border-top: 1px solid #111827;
+      max-width: 380px;
+      margin: 0 auto 6px;
+    }
+    .doc-vet-meta {
+      font-size: 0.84rem;
+      color: #1F2937;
+    }
+
+    .vaccine-card {
+      background: var(--branco); border: 1px solid var(--azul-borda);
+      border-left: 5px solid var(--turquesa-forte); border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .vaccine-card-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .vaccine-reminders {
+      margin-top: 10px; background: #F0FDFA; border: 1px dashed var(--turquesa-forte);
+      border-radius: 10px; padding: 10px; font-size: 0.82rem;
+    }
+
+    .timeline { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .timeline-item { background: var(--branco); border: 1px solid var(--azul-borda); border-left: 5px solid var(--turquesa-forte); border-radius: 10px; padding: 12px; }
+    .timeline-item.consulta-entry { border-left-color: #7C3AED; background: #FAF5FF; }
+    .timeline-item.evolucao-entry { border-left-color: var(--turquesa-forte); margin-left: 14px; }
+    .timeline-item.vacina-entry { border-left-color: #0D9488; background: #F0FDFA; }
+    .timeline-item.cirurgia-entry { border-left-color: #DB2777; background: #FDF2F8; }
+    .timeline-item.termo-entry { border-left-color: #D97706; background: #FFFBEB; }
+    .timeline-item.exame-entry { border-left-color: #2563EB; background: #EFF6FF; }
+    .timeline-date { font-size: 0.78rem; font-weight: 700; color: var(--turquesa-texto); background: var(--turquesa); display: inline-block; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+    .timeline-text { font-size: 0.9rem; white-space: pre-wrap; }
+
+    .exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+    .exam-card { background: var(--branco); border: 1px solid var(--azul-borda); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+
+    .med-row { display: grid; grid-template-columns: 2fr 1fr 2fr 1fr auto; gap: 8px; align-items: end; background: var(--branco); padding: 10px; border-radius: 10px; border: 1px solid var(--azul-borda); margin-bottom: 8px; }
+    @media (max-width: 780px) { .med-row { grid-template-columns: 1fr; } }
+
+    .shortcut-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(76, 29, 149, 0.25); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--lilas-card); border: 2px solid var(--rosa-borda); border-radius: 16px; width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto; padding: 20px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--lilas-borda); }
+    .modal-header h2 { color: var(--rosa-texto); font-size: 1.15rem; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--lilas-borda); }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(124, 45, 18, 0.2); display: none; z-index: 70; }
+    .drawer-backdrop.open { display: block; }
+    .drawer { position: fixed; top: 0; right: 0; width: 100%; max-width: 410px; height: 100vh; background: var(--laranja-bg); border-left: 3px solid var(--laranja-borda); z-index: 75; transform: translateX(100%); transition: transform 0.22s ease; display: flex; flex-direction: column; overflow-y: auto; padding: 18px; gap: 14px; }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--laranja-borda); padding-bottom: 10px; }
+    .drawer-header h2 { color: var(--laranja-texto); font-size: 1.15rem; }
+    .tool-box { background: var(--branco); border: 1px solid var(--laranja-borda); border-radius: 12px; padding: 12px; }
+    .tool-box h3 { font-size: 0.95rem; color: var(--laranja-texto); margin-bottom: 8px; }
+    .timer-display { font-size: 2.2rem; font-weight: 800; text-align: center; color: var(--laranja-texto); margin: 6px 0; font-variant-numeric: tabular-nums; }
+    .timer-bar-wrap { width: 100%; height: 10px; background: #FFEDD5; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+    .timer-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #FDBA74, #FACC15); transition: width 0.1s linear; }
+    .calc-display { width: 100%; text-align: right; font-size: 1.35rem; padding: 10px; border-radius: 8px; border: 1px solid var(--laranja-borda); background: #FFF7ED; margin-bottom: 8px; font-weight: 700; color: var(--laranja-texto); }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .calc-grid button { justify-content: center; padding: 10px; background: var(--laranja-bg); color: var(--laranja-texto); border: 1px solid var(--laranja-borda); font-size: 1rem; }
+    .calc-grid button.op { background: var(--amarelo); color: var(--amarelo-texto); border-color: var(--amarelo-borda); }
+
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--amarelo); color: var(--amarelo-texto); border: 2px solid var(--amarelo-borda); padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; z-index: 100; display: none; }
     .toast.show { display: block; }
 
-    /* Área de Impressão / PDF */
     #print-area { display: none; }
-
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 10mm;
-      }
+      @page { size: A4 portrait; margin: 9mm; }
       body * { visibility: hidden; }
       #print-area, #print-area * { visibility: visible; }
-      #print-area {
-        display: block;
-        position: absolute;
-        inset: 0;
-        background: #FFFFFF;
-        color: #111827;
-        padding: 0;
-        font-size: 10.5pt;
-      }
-      .no-print { display: none !important; }
-      .print-via {
-        border: 1.5px solid #374151;
-        border-radius: 8px;
-        padding: 14px 16px;
-        margin-bottom: 14px;
-        page-break-inside: avoid;
-      }
-      .print-via.via-especial {
-        padding: 11px 14px;
-        margin-bottom: 10px;
-        font-size: 9.8pt;
-      }
-      .print-header {
-        border-bottom: 2px solid #0F766E;
-        padding-bottom: 6px;
-        margin-bottom: 9px;
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 10px;
-      }
-      .print-title {
-        font-size: 13.5pt;
-        font-weight: 800;
-        color: #0F766E;
-      }
-      .via-especial .print-title {
-        font-size: 12pt;
-      }
-      .print-section {
-        margin-top: 9px;
-      }
-      .via-especial .print-section {
-        margin-top: 7px;
-      }
-      .print-section h4 {
-        font-size: 10.2pt;
-        border-bottom: 1px solid #D1D5DB;
-        padding-bottom: 2px;
-        margin-bottom: 5px;
-        color: #1F2937;
-      }
-      .print-sig-row {
-        margin-top: 14px;
-        padding-top: 8px;
-        border-top: 1px dashed #9CA3AF;
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 16px;
-      }
-      .print-sig-date {
-        font-size: 9.2pt;
-        color: #374151;
-        min-width: 170px;
-      }
-      .print-sig {
-        flex: 1;
-        max-width: 320px;
-        text-align: center;
-      }
-      .print-sig-line {
-        border-top: 1px solid #111827;
-        width: 100%;
-        margin: 0 auto 3px;
-      }
+      #print-area { display: block; position: absolute; inset: 0; background: #FFFFFF; color: #111827; font-size: 9.8pt; }
+      .print-via { border: 1.5px solid #111827; border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; page-break-inside: avoid; }
+      .print-via.via-especial { padding: 10px 12px; margin-bottom: 10px; font-size: 9.2pt; }
+      .print-header { border-bottom: 1.5px solid #111827; padding-bottom: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+      .print-title { font-size: 11.5pt; font-weight: 800; text-transform: uppercase; }
+      .print-sig-row { margin-top: 22px; padding-top: 6px; display: flex; justify-content: center; }
+      .print-sig { width: 100%; max-width: 380px; text-align: center; }
+      .print-sig-line { border-top: 1px solid #111827; width: 100%; margin: 0 auto 4px; }
     }
   </style>
 </head>
@@ -915,7 +337,6 @@
   </header>
 
   <div class="app-container">
-    <!-- Sidebar Pacientes -->
     <aside class="sidebar">
       <div class="sidebar-header">
         <h2>Pacientes</h2>
@@ -932,13 +353,10 @@
       </div>
     </aside>
 
-    <!-- Painel Principal -->
     <main class="main-panel" id="main-panel">
       <div class="empty-state">
         <div class="emoji">🩺</div>
         <h2>Selecione ou cadastre um paciente</h2>
-        <p style="margin-top:6px;">Seus prontuários, consultas, vacinas, cirurgias, exames e receitas ficam salvos automaticamente neste navegador (independente do VetFicha).</p>
-        <button class="btn btn-rosa" style="margin-top:16px;" onclick="openPatientModal()">+ Cadastrar primeiro paciente</button>
       </div>
     </main>
   </div>
@@ -953,10 +371,7 @@
       <form id="patient-form" onsubmit="savePatient(event)">
         <input type="hidden" id="edit-id" />
         <div class="grid-2">
-          <div class="field">
-            <label>Nome do Animal *</label>
-            <input type="text" id="f-nome" required placeholder="Ex: Pipoca" />
-          </div>
+          <div class="field"><label>Nome do Animal *</label><input type="text" id="f-nome" required /></div>
           <div class="field">
             <label>Espécie *</label>
             <select id="f-especie" required onchange="toggleOtherSpeciesField()">
@@ -970,12 +385,9 @@
           </div>
           <div class="field" id="f-especie-outro-wrap" style="display:none; grid-column: span 2;">
             <label>Qual espécie? *</label>
-            <input type="text" id="f-especie-outro" placeholder="Digite a espécie do animal" />
+            <input type="text" id="f-especie-outro" />
           </div>
-          <div class="field">
-            <label>Raça / Subespécie</label>
-            <input type="text" id="f-raca" placeholder="Ex: Calopsita, Coelho Mini Lop, SRD..." />
-          </div>
+          <div class="field"><label>Raça / Subespécie</label><input type="text" id="f-raca" /></div>
           <div class="field">
             <label>Sexo / Castração</label>
             <select id="f-sexo">
@@ -986,39 +398,15 @@
               <option value="Indeterminado">Indeterminado</option>
             </select>
           </div>
-          <div class="field">
-            <label>Idade</label>
-            <input type="text" id="f-idade" placeholder="Ex: 3 anos" />
-          </div>
-          <div class="field">
-            <label>Peso (kg)</label>
-            <input type="number" step="0.001" id="f-peso" placeholder="Ex: 4.5 ou 0.095" />
-          </div>
-          <div class="field">
-            <label>Nome do Tutor *</label>
-            <input type="text" id="f-tutor" required placeholder="Ex: Mariana Silva" />
-          </div>
-          <div class="field">
-            <label>CPF do Tutor</label>
-            <input type="text" id="f-cpf" placeholder="000.000.000-00" oninput="maskCPF(this)" maxlength="14" />
-          </div>
-          <div class="field">
-            <label>Telefone / WhatsApp</label>
-            <input type="text" id="f-tel" placeholder="(11) 99999-9999" />
-          </div>
-          <div class="field">
-            <label>E-mail do Tutor (lembretes de vacina)</label>
-            <input type="email" id="f-email" placeholder="tutor@email.com" />
-          </div>
-          <div class="field">
-            <label>Data de Abertura da Ficha</label>
-            <input type="date" id="f-data" />
-          </div>
+          <div class="field"><label>Idade / Data de nascimento</label><input type="text" id="f-idade" /></div>
+          <div class="field"><label>Peso (kg)</label><input type="number" step="0.001" id="f-peso" /></div>
+          <div class="field"><label>Nome do Tutor *</label><input type="text" id="f-tutor" required /></div>
+          <div class="field"><label>CPF do Tutor</label><input type="text" id="f-cpf" oninput="maskCPF(this)" maxlength="14" /></div>
+          <div class="field"><label>Telefone / WhatsApp</label><input type="text" id="f-tel" /></div>
+          <div class="field"><label>E-mail do Tutor</label><input type="email" id="f-email" /></div>
+          <div class="field"><label>Data de Abertura da Ficha</label><input type="date" id="f-data" /></div>
         </div>
-        <div class="field" style="margin-top:12px;">
-          <label>Endereço Completo (linkado com Google Maps)</label>
-          <input type="text" id="f-endereco" placeholder="Rua, número, bairro, cidade - UF" />
-        </div>
+        <div class="field" style="margin-top:12px;"><label>Endereço Completo</label><input type="text" id="f-endereco" /></div>
         <div class="modal-footer">
           <button type="button" class="btn btn-azul" onclick="closePatientModal()">Cancelar</button>
           <button type="submit" class="btn btn-rosa">💾 Salvar Ficha</button>
@@ -1034,69 +422,47 @@
       <h2>🧰 Ferramentas Rápidas</h2>
       <button class="btn btn-laranja btn-sm" onclick="closeDrawer()">✕ Fechar</button>
     </div>
-
     <div class="tool-box">
-      <h3>🔗 Atalhos de Aplicativos</h3>
+      <h3>🔗 Atalhos</h3>
       <div class="shortcut-bar">
         <a class="btn btn-laranja btn-sm" href="https://vetguide.com.br" target="_blank" rel="noopener">📘 Vet Guide</a>
         <a class="btn btn-laranja btn-sm" href="https://vetprescreve.com.br" target="_blank" rel="noopener">📋 Vet Prescreve</a>
         <a class="btn btn-laranja btn-sm" href="https://www.vetsmart.com.br" target="_blank" rel="noopener">💊 Vet Smart</a>
       </div>
     </div>
-
     <div class="tool-box">
       <h3>⏱ Cronômetro 15s (FC / FR)</h3>
       <div class="timer-display" id="timer-display">15.0s</div>
-      <div class="timer-bar-wrap">
-        <div class="timer-bar" id="timer-bar"></div>
-      </div>
+      <div class="timer-bar-wrap"><div class="timer-bar" id="timer-bar"></div></div>
       <div style="display:flex; gap:8px; justify-content:center;">
         <button class="btn btn-laranja btn-sm" onclick="toggleTimer()" id="timer-toggle">▶ Iniciar</button>
         <button class="btn btn-amarelo btn-sm" onclick="resetTimer()">↺ Zerar</button>
       </div>
     </div>
-
     <div class="tool-box">
       <h3>🧮 Regra de 3 Rápida</h3>
       <div class="grid-2" style="gap:6px;">
-        <div class="field"><label>A</label><input type="number" id="r3-a" placeholder="Ex: 10" oninput="calcR3()" /></div>
-        <div class="field"><label>está para B</label><input type="number" id="r3-b" placeholder="Ex: 1" oninput="calcR3()" /></div>
-        <div class="field"><label>C</label><input type="number" id="r3-c" placeholder="Ex: 2.5" oninput="calcR3()" /></div>
-        <div class="field"><label>X (resultado)</label><input type="text" id="r3-x" readonly style="background:#FFF7ED; font-weight:700;" /></div>
+        <div class="field"><label>A</label><input type="number" id="r3-a" oninput="calcR3()" /></div>
+        <div class="field"><label>está para B</label><input type="number" id="r3-b" oninput="calcR3()" /></div>
+        <div class="field"><label>C</label><input type="number" id="r3-c" oninput="calcR3()" /></div>
+        <div class="field"><label>X</label><input type="text" id="r3-x" readonly /></div>
       </div>
     </div>
-
     <div class="tool-box">
       <h3>🔢 Calculadora</h3>
       <input type="text" id="calc-display" class="calc-display" readonly value="0" />
       <div class="calc-grid">
-        <button onclick="calcInput('7')">7</button>
-        <button onclick="calcInput('8')">8</button>
-        <button onclick="calcInput('9')">9</button>
-        <button class="op" onclick="calcInput('/')">÷</button>
-        <button onclick="calcInput('4')">4</button>
-        <button onclick="calcInput('5')">5</button>
-        <button onclick="calcInput('6')">6</button>
-        <button class="op" onclick="calcInput('*')">×</button>
-        <button onclick="calcInput('1')">1</button>
-        <button onclick="calcInput('2')">2</button>
-        <button onclick="calcInput('3')">3</button>
-        <button class="op" onclick="calcInput('-')">−</button>
-        <button onclick="calcInput('0')">0</button>
-        <button onclick="calcInput('.')">.</button>
-        <button class="op" onclick="calcEqual()">=</button>
-        <button class="op" onclick="calcInput('+')">+</button>
-        <button style="grid-column: span 2;" onclick="calcClear()">C</button>
-        <button style="grid-column: span 2;" onclick="calcBack()">⌫</button>
+        <button onclick="calcInput('7')">7</button><button onclick="calcInput('8')">8</button><button onclick="calcInput('9')">9</button><button class="op" onclick="calcInput('/')">÷</button>
+        <button onclick="calcInput('4')">4</button><button onclick="calcInput('5')">5</button><button onclick="calcInput('6')">6</button><button class="op" onclick="calcInput('*')">×</button>
+        <button onclick="calcInput('1')">1</button><button onclick="calcInput('2')">2</button><button onclick="calcInput('3')">3</button><button class="op" onclick="calcInput('-')">−</button>
+        <button onclick="calcInput('0')">0</button><button onclick="calcInput('.')">.</button><button class="op" onclick="calcEqual()">=</button><button class="op" onclick="calcInput('+')">+</button>
+        <button style="grid-column: span 2;" onclick="calcClear()">C</button><button style="grid-column: span 2;" onclick="calcBack()">⌫</button>
       </div>
     </div>
-
     <div class="tool-box">
       <h3>📚 Atlas / Guia EPUB Local</h3>
-      <p style="font-size:0.78rem; color:var(--texto-suave); margin-bottom:8px;">Abra um arquivo <code>.epub</code> do seu dispositivo. Ele fica salvo localmente no IndexedDB do VetClinica.</p>
       <label class="btn btn-laranja btn-sm" style="cursor:pointer; margin-bottom:8px;">
-        📂 Carregar EPUB
-        <input type="file" accept=".epub" style="display:none" onchange="handleEpubUpload(event)" />
+        📂 Carregar EPUB <input type="file" accept=".epub" style="display:none" onchange="handleEpubUpload(event)" />
       </label>
       <div id="epub-status" style="font-size:0.8rem; color:var(--laranja-texto); margin-bottom:6px;"></div>
       <select id="epub-chapters" class="search-box" style="display:none; margin-bottom:8px;" onchange="showEpubChapter()"></select>
@@ -1110,6 +476,7 @@
   <script>
     const STORAGE_KEY = 'vetclinica_patients_v1';
     const VET_PROFILE_KEY = 'vetclinica_vet_profile_v2';
+    const RX_TEMPLATES_KEY = 'vetclinica_rx_templates_v1';
     const EPUB_DB_NAME = 'vetclinica_epub_db';
 
     const DEFAULT_VET_PROFILE = {
@@ -1123,163 +490,240 @@
     const PRESET_SPECIES = ['Cão', 'Gato', 'Ave / Psitacídeo', 'Roedor / Lagomorfo', 'Réptil'];
 
     let patients = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    let vetProfile = {
-      ...DEFAULT_VET_PROFILE,
-      ...(JSON.parse(localStorage.getItem(VET_PROFILE_KEY) || '{}') || {})
-    };
+    let vetProfile = { ...DEFAULT_VET_PROFILE, ...(JSON.parse(localStorage.getItem(VET_PROFILE_KEY) || '{}') || {}) };
+    let rxTemplates = JSON.parse(localStorage.getItem(RX_TEMPLATES_KEY) || 'null');
+    if (!Array.isArray(rxTemplates)) {
+      rxTemplates = [];
+      localStorage.setItem(RX_TEMPLATES_KEY, JSON.stringify(rxTemplates));
+    }
+
     let selectedId = null;
     let activeTab = 'consultas';
     let consultaViewMode = 'prontuario';
     let historyOrder = 'desc';
+    let generalHistoryFilter = 'all';
+
+    let rxTipo = 'simples';
+    let rxLocal = 'São Paulo';
+    let rxObs = '';
+    let rxTemplateName = '';
+    let rxSelectedTemplateId = '';
+    let rxAssinatura = {
+      nome: vetProfile.nome || DEFAULT_VET_PROFILE.nome,
+      crmv: vetProfile.crmv || DEFAULT_VET_PROFILE.crmv,
+      mapa: vetProfile.mapa || DEFAULT_VET_PROFILE.mapa
+    };
+    let rxManipulado = {
+      formula: '',
+      veiculo: '',
+      posologia: '',
+      quantidade: ''
+    };
+    let rxMeds = [{ farmaco: '', conc: '', posologia: '', qtd: '' }];
+
+    function saveRxTemplates() {
+      localStorage.setItem(RX_TEMPLATES_KEY, JSON.stringify(rxTemplates));
+    }
+
+    function saveCurrentAsRxTemplate() {
+      const nomeInput = document.getElementById('rx-template-name');
+      const nome = (nomeInput ? nomeInput.value : rxTemplateName).trim();
+      if (!nome) {
+        showToast('Digite um nome para salvar o modelo.');
+        return;
+      }
+      const existingIdx = rxTemplates.findIndex(t => t.id === rxSelectedTemplateId || t.nome.toLowerCase() === nome.toLowerCase());
+      const tplData = {
+        id: existingIdx >= 0 ? rxTemplates[existingIdx].id : ('rxt_' + Date.now()),
+        nome,
+        tipo: rxTipo,
+        obs: rxObs,
+        meds: JSON.parse(JSON.stringify(rxMeds)),
+        manipulado: { ...rxManipulado }
+      };
+      if (existingIdx >= 0) {
+        rxTemplates[existingIdx] = tplData;
+        showToast('Modelo de receita atualizado!');
+      } else {
+        rxTemplates.unshift(tplData);
+        showToast('Modelo de receita salvo!');
+      }
+      rxSelectedTemplateId = tplData.id;
+      rxTemplateName = tplData.nome;
+      saveRxTemplates();
+      renderMainPanel();
+    }
+
+    function applyRxTemplate(id) {
+      const tpl = rxTemplates.find(t => t.id === id);
+      if (!tpl) return;
+      rxSelectedTemplateId = tpl.id;
+      rxTemplateName = tpl.nome;
+      rxTipo = tpl.tipo || 'simples';
+      rxObs = tpl.obs || '';
+      rxMeds = Array.isArray(tpl.meds) && tpl.meds.length ? JSON.parse(JSON.stringify(tpl.meds)) : [{ farmaco: '', conc: '', posologia: '', qtd: '' }];
+      rxManipulado = { formula: '', veiculo: '', posologia: '', quantidade: '', ...(tpl.manipulado || {}) };
+      renderMainPanel();
+      showToast(`Modelo "${tpl.nome}" aplicado!`);
+    }
+
+    function deleteRxTemplate(id) {
+      const tpl = rxTemplates.find(t => t.id === id);
+      if (!tpl) return;
+      if (!confirm(`Excluir o modelo "${tpl.nome}"?`)) return;
+      rxTemplates = rxTemplates.filter(t => t.id !== id);
+      if (rxSelectedTemplateId === id) {
+        rxSelectedTemplateId = '';
+        rxTemplateName = '';
+      }
+      saveRxTemplates();
+      renderMainPanel();
+      showToast('Modelo excluído.');
+    }
 
     function createDefaultVacinasBlock() {
       const today = new Date().toISOString().split('T')[0];
       return {
-        exameFisico: {
-          fr: '',
-          fc: '',
-          linfonodos: '',
-          palpacaoAbdominal: '',
-          mucosas: '',
-          observacoes: ''
-        },
-        itens: [
-          {
-            id: 'vac_' + Date.now(),
-            vacina: '',
-            marca: '',
-            lote: '',
-            validade: '',
-            dataAplicacao: today,
-            proximaVacina: ''
-          }
-        ],
-        desparasitacao: {
-          produto: '',
-          doseVia: '',
-          data: '',
-          proximoReforco: ''
-        }
+        exameFisico: { fr: '', fc: '', linfonodos: '', palpacaoAbdominal: '', mucosas: '', observacoes: '' },
+        itens: [{ id: 'vac_' + Date.now(), vacina: '', marca: '', lote: '', validade: '', dataAplicacao: today, proximaVacina: '' }],
+        desparasitacao: { produto: '', doseVia: '', data: '', proximoReforco: '' }
       };
     }
 
-    if (!patients || !Array.isArray(patients) || patients.length === 0) {
-      const nowIso = new Date().toISOString();
-      patients = [
-        {
-          id: 'vc_demo_1',
-          nome: 'Kiko',
-          especie: 'Ave / Psitacídeo',
-          raca: 'Calopsita',
-          sexo: 'Macho Inteiro',
-          idade: '2 anos',
-          peso: '0.092',
-          tutor: 'Camila Rocha',
-          cpf: '123.456.789-00',
-          tel: '(11) 98765-4321',
-          email: 'camila@exemplo.com',
-          data: nowIso.split('T')[0],
-          endereco: 'Av. Paulista, 1000, São Paulo - SP',
-          consultas: [
-            {
-              id: 'cons_demo_1',
-              dataHoraIso: nowIso,
-              dataHoraLabel: formatDateTime(new Date()),
-              titulo: 'Consulta Inicial',
-              sinaisVitais: { fc: '240 bpm', fr: '42 mpm', temp: '40.5 °C', ecc: '3/5' },
-              anamnese: 'Tutora relata leve espirro e penas levemente eriçadas há 2 dias. Apetite preservado.',
-              manejo: 'Viveiro amplo, temperatura 22–26°C, dieta com ração extrusada + sementes + vegetais verde-escuros.',
-              evolucoes: [
-                {
-                  id: 'ev_demo_1',
-                  dataHoraIso: nowIso,
-                  dataHora: formatDateTime(new Date()),
-                  texto: 'Consulta inicial realizada. Exame físico estável, narinas limpas, sem secreção ocular. Solicitado check-up básico.'
-                }
-              ]
-            }
-          ],
-          activeConsultaId: 'cons_demo_1',
-          vacinas: createDefaultVacinasBlock(),
-          cirurgia: {
-            procedimento: '',
-            asa: 'ASA I',
-            tempo: '',
-            anestesia: '',
-            descricao: '',
-            posOp: ''
-          },
-          exames: []
-        }
-      ];
-      saveAll();
-    } else {
-      patients = patients.map(migratePatientRecord);
-      saveAll();
+    function splitEndereco(addr) {
+      const raw = String(addr || '').trim();
+      if (!raw) return { cidade: '', estado: '' };
+      const ufMatch = raw.match(/[-–/]\s*([A-Za-z]{2})\s*$/);
+      const estado = ufMatch ? ufMatch[1].toUpperCase() : '';
+      const beforeUf = ufMatch ? raw.slice(0, ufMatch.index) : raw;
+      const parts = beforeUf.split(',').map(s => s.trim()).filter(Boolean);
+      const cidade = parts.length > 1 ? parts[parts.length - 1] : '';
+      return { cidade, estado };
+    }
+
+    function createDefaultTermosBlock(patient = null, vacBlock = null) {
+      const addrParts = splitEndereco(patient?.endereco || '');
+      const vacs = vacBlock?.itens || [];
+      const antiRabica = vacs.find(v => /rábica|rabica|antirrábica|antirrabica/i.test(v.vacina || '')) || vacs[0] || {};
+      const speciesLower = String(patient?.especie || '').toLowerCase();
+      const isCao = speciesLower.includes('cão') || speciesLower.includes('cao');
+      const isGato = speciesLower.includes('gato');
+      const sexoLower = String(patient?.sexo || '').toLowerCase();
+
+      return {
+        modelo: 'atestado_caes_gatos',
+        atestadoNumero: '',
+        tutor: patient?.tutor || '',
+        cpf: patient?.cpf || '',
+        endereco: patient?.endereco || '',
+        cidade: addrParts.cidade,
+        estado: addrParts.estado,
+        telefone: patient?.tel || '',
+        animalNome: patient?.nome || '',
+        especie: patient?.especie || '',
+        especieTexto: patient ? `${patient.especie}${patient.raca ? ' — ' + patient.raca : ''} (${patient.nome})` : '',
+        especieCientifica: '',
+        especieGrupo: isCao ? 'Canina' : (isGato ? 'Felina' : 'Outra'),
+        sexo: patient?.sexo || '',
+        sexoGrupo: sexoLower.includes('fêmea') ? 'Fêmea' : (sexoLower.includes('macho') ? 'Macho' : 'Desconhecido'),
+        raca: patient?.raca || '',
+        porte: 'Pequeno',
+        nascimentoIdade: patient?.idade || '',
+        pelagem: '',
+        microchip: '',
+        localMicrochip: '',
+        vacinaNomeFab: [antiRabica.vacina, antiRabica.marca].filter(Boolean).join(' / '),
+        vacinaLote: antiRabica.lote || '',
+        vacinaData: antiRabica.dataAplicacao || '',
+        vacinaValidade: antiRabica.validade || '',
+        localDocumento: 'São Paulo',
+        observacoesEutanasia: ''
+      };
     }
 
     function migratePatientRecord(p) {
       const baseIso = p.data ? `${p.data}T09:00:00` : new Date().toISOString();
       let consultas = Array.isArray(p.consultas) ? p.consultas : [];
-
       if (consultas.length === 0) {
-        const legacyEvolucoes = Array.isArray(p.evolucoes) ? p.evolucoes.map((ev, idx) => ({
-          id: ev.id || `ev_leg_${idx}_${Date.now()}`,
-          dataHoraIso: ev.dataHoraIso || parseBRDateTimeToIso(ev.dataHora) || baseIso,
-          dataHora: ev.dataHora || formatDateTime(new Date()),
-          texto: ev.texto || ''
-        })) : [];
-
-        consultas = [
-          {
-            id: `cons_${p.id || Date.now()}`,
-            dataHoraIso: baseIso,
-            dataHoraLabel: p.data ? `${formatDateBR(p.data)} 09:00` : formatDateTime(new Date()),
-            titulo: 'Consulta Inicial',
-            sinaisVitais: p.sinaisVitais || { fc: '', fr: '', temp: '', ecc: '' },
-            anamnese: p.anamnese || '',
-            manejo: p.manejo || '',
-            evolucoes: legacyEvolucoes
-          }
-        ];
+        consultas = [{
+          id: `cons_${p.id || Date.now()}`,
+          dataHoraIso: baseIso,
+          dataHoraLabel: p.data ? `${formatDateBR(p.data)} 09:00` : formatDateTime(new Date()),
+          titulo: 'Consulta Inicial',
+          sinaisVitais: p.sinaisVitais || { fc: '', fr: '', temp: '', ecc: '' },
+          anamnese: p.anamnese || '',
+          manejo: p.manejo || '',
+          evolucoes: Array.isArray(p.evolucoes) ? p.evolucoes : []
+        }];
       }
-
-      consultas = consultas.map((c, idx) => ({
-        id: c.id || `cons_${idx}_${Date.now()}`,
-        dataHoraIso: c.dataHoraIso || parseBRDateTimeToIso(c.dataHoraLabel) || baseIso,
-        dataHoraLabel: c.dataHoraLabel || formatDateTime(new Date(c.dataHoraIso || baseIso)),
-        titulo: c.titulo || `Consulta #${idx + 1}`,
-        sinaisVitais: c.sinaisVitais || { fc: '', fr: '', temp: '', ecc: '' },
-        anamnese: c.anamnese || '',
-        manejo: c.manejo || '',
-        evolucoes: Array.isArray(c.evolucoes) ? c.evolucoes.map((ev, eIdx) => ({
-          id: ev.id || `ev_${idx}_${eIdx}`,
-          dataHoraIso: ev.dataHoraIso || parseBRDateTimeToIso(ev.dataHora) || c.dataHoraIso || baseIso,
-          dataHora: ev.dataHora || formatDateTime(new Date()),
-          texto: ev.texto || ''
-        })) : []
-      }));
-
-      const activeConsultaId = consultas.some(c => c.id === p.activeConsultaId)
-        ? p.activeConsultaId
-        : consultas[consultas.length - 1].id;
-
+      const activeConsultaId = consultas.some(c => c.id === p.activeConsultaId) ? p.activeConsultaId : consultas[consultas.length - 1].id;
       const defaultVac = createDefaultVacinasBlock();
       const vacinas = {
         exameFisico: { ...defaultVac.exameFisico, ...(p.vacinas?.exameFisico || {}) },
         itens: Array.isArray(p.vacinas?.itens) && p.vacinas.itens.length > 0 ? p.vacinas.itens : defaultVac.itens,
         desparasitacao: { ...defaultVac.desparasitacao, ...(p.vacinas?.desparasitacao || {}) }
       };
-
+      const baseTermos = createDefaultTermosBlock(p, vacinas);
+      const termos = {
+        ...baseTermos,
+        ...(p.termos || {}),
+        localDocumento: (p.termos?.localDocumento || p.termos?.localEutanasia || '').trim() || 'São Paulo',
+        tutor: (p.termos?.tutor || '').trim() || p.tutor || '',
+        cpf: (p.termos?.cpf || '').trim() || p.cpf || '',
+        endereco: (p.termos?.endereco || '').trim() || p.endereco || '',
+        telefone: (p.termos?.telefone || '').trim() || p.tel || '',
+        animalNome: (p.termos?.animalNome || '').trim() || p.nome || '',
+        especie: (p.termos?.especie || '').trim() || p.especie || '',
+        especieTexto: (p.termos?.especieTexto || '').trim() || baseTermos.especieTexto,
+        raca: (p.termos?.raca || '').trim() || p.raca || '',
+        sexo: (p.termos?.sexo || '').trim() || p.sexo || '',
+        nascimentoIdade: (p.termos?.nascimentoIdade || '').trim() || p.idade || ''
+      };
       return {
         ...p,
         email: p.email || '',
         consultas,
         activeConsultaId,
         vacinas,
+        termos,
+        termosEmitidos: Array.isArray(p.termosEmitidos) ? p.termosEmitidos : [],
         cirurgia: p.cirurgia || { procedimento: '', asa: 'ASA I', tempo: '', anestesia: '', descricao: '', posOp: '' },
         exames: Array.isArray(p.exames) ? p.exames : []
       };
+    }
+
+    if (!patients || !Array.isArray(patients) || patients.length === 0) {
+      const nowIso = new Date().toISOString();
+      const demo = migratePatientRecord({
+        id: 'vc_demo_1',
+        nome: 'Kiko',
+        especie: 'Ave / Psitacídeo',
+        raca: 'Calopsita',
+        sexo: 'Macho Inteiro',
+        idade: '2 anos',
+        peso: '0.092',
+        tutor: 'Camila Rocha',
+        cpf: '123.456.789-00',
+        tel: '(11) 98765-4321',
+        email: 'camila@exemplo.com',
+        data: nowIso.split('T')[0],
+        endereco: 'Av. Paulista, 1000, São Paulo - SP',
+        consultas: [{
+          id: 'cons_demo_1',
+          dataHoraIso: nowIso,
+          dataHoraLabel: formatDateTime(new Date()),
+          titulo: 'Consulta Inicial',
+          sinaisVitais: { fc: '240 bpm', fr: '42 mpm', temp: '40.5 °C', ecc: '3/5' },
+          anamnese: 'Consulta inicial.',
+          manejo: 'Viveiro amplo.',
+          evolucoes: []
+        }]
+      });
+      patients = [demo];
+      saveAll();
+    } else {
+      patients = patients.map(migratePatientRecord);
+      saveAll();
     }
 
     function parseBRDateTimeToIso(brStr) {
@@ -1290,144 +734,81 @@
       return `${yyyy}-${mm}-${dd}T${hh}:${min}:00`;
     }
 
-    function saveAll() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(patients));
-    }
-
-    function saveVetProfile() {
-      localStorage.setItem(VET_PROFILE_KEY, JSON.stringify(vetProfile));
-    }
-
+    function saveAll() { localStorage.setItem(STORAGE_KEY, JSON.stringify(patients)); }
     function getVetHeaderLines() {
-      const linhas = [
-        vetProfile.nome || DEFAULT_VET_PROFILE.nome,
-        vetProfile.crmv || DEFAULT_VET_PROFILE.crmv,
-        vetProfile.mapa || DEFAULT_VET_PROFILE.mapa
-      ].filter(Boolean);
-
-      if (vetProfile.incluirEndereco && (vetProfile.endereco || '').trim()) {
-        linhas.push(vetProfile.endereco.trim());
-      }
+      const linhas = [vetProfile.nome || DEFAULT_VET_PROFILE.nome, vetProfile.crmv || DEFAULT_VET_PROFILE.crmv, vetProfile.mapa || DEFAULT_VET_PROFILE.mapa].filter(Boolean);
+      if (vetProfile.incluirEndereco && (vetProfile.endereco || '').trim()) linhas.push(vetProfile.endereco.trim());
       return linhas;
     }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2500);
-    }
-
-    function formatDateBR(isoDate) {
-      if (!isoDate) return '';
-      const [y, m, d] = isoDate.split('-');
-      return `${d}/${m}/${y}`;
-    }
-
-    function shiftDaysIso(isoDate, deltaDays) {
-      if (!isoDate) return '';
-      const [y, m, d] = isoDate.split('-').map(Number);
-      if (!y || !m || !d) return '';
-      const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
-      return dt.toISOString().split('T')[0];
-    }
-
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
+    function formatDateBR(isoDate) { if (!isoDate) return ''; const [y, m, d] = isoDate.split('-'); return `${d}/${m}/${y}`; }
+    function shiftDaysIso(isoDate, deltaDays) { if (!isoDate) return ''; const [y, m, d] = isoDate.split('-').map(Number); if (!y || !m || !d) return ''; return new Date(Date.UTC(y, m - 1, d + deltaDays)).toISOString().split('T')[0]; }
     function formatDateTime(dateObj) {
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const y = dateObj.getFullYear();
-      const hh = String(dateObj.getHours()).padStart(2, '0');
-      const mm = String(dateObj.getMinutes()).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0'), m = String(dateObj.getMonth() + 1).padStart(2, '0'), y = dateObj.getFullYear();
+      const hh = String(dateObj.getHours()).padStart(2, '0'), mm = String(dateObj.getMinutes()).padStart(2, '0');
       return `${d}/${m}/${y} ${hh}:${mm}`;
     }
-
     function maskCPF(input) {
       let v = input.value.replace(/\D/g, '').slice(0, 11);
-      v = v.replace(/(\d{3})(\d)/, '$1.$2');
-      v = v.replace(/(\d{3})(\d)/, '$1.$2');
-      v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      v = v.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
       input.value = v;
     }
-
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
-
     function isOtherSpeciesLabel(value) {
-      const normalized = String(value || '').trim().toLowerCase();
-      return normalized === 'outro' || normalized === 'outros' || normalized === 'outro não convencional' || normalized === 'outros não convencionais';
+      const n = String(value || '').trim().toLowerCase();
+      return n === 'outro' || n === 'outros' || n === 'outro não convencional' || n === 'outros não convencionais';
     }
-
     function toggleOtherSpeciesField() {
-      const sel = document.getElementById('f-especie');
-      const wrap = document.getElementById('f-especie-outro-wrap');
-      const inp = document.getElementById('f-especie-outro');
+      const sel = document.getElementById('f-especie'), wrap = document.getElementById('f-especie-outro-wrap'), inp = document.getElementById('f-especie-outro');
       const isOutro = sel.value === 'Outros';
       wrap.style.display = isOutro ? 'flex' : 'none';
       inp.required = isOutro;
       if (!isOutro) inp.value = '';
     }
 
+    function renderDocSignatureHtml(localStr, dataBr, sig = vetProfile) {
+      const vetNome = escapeHtml(sig.nome || DEFAULT_VET_PROFILE.nome);
+      const vetCrmv = escapeHtml(sig.crmv || DEFAULT_VET_PROFILE.crmv);
+      const vetMapa = escapeHtml(sig.mapa || DEFAULT_VET_PROFILE.mapa);
+      const localEsc = escapeHtml(localStr || 'São Paulo');
+      return `
+        <div class="doc-footer-meta"><strong>Local e data de emissão:</strong> ${localEsc}, ${escapeHtml(dataBr)}</div>
+        <div class="doc-sig">
+          <div class="doc-sig-line"></div>
+          <div><strong>${vetNome}</strong></div>
+          <div class="doc-vet-meta">${vetCrmv} • ${vetMapa}</div>
+        </div>
+      `;
+    }
+
     function renderPatientList() {
       const q = (document.getElementById('search-input').value || '').toLowerCase();
       const listEl = document.getElementById('patient-list');
-      const filtered = patients.filter(p =>
-        (p.nome || '').toLowerCase().includes(q) ||
-        (p.tutor || '').toLowerCase().includes(q) ||
-        (p.cpf || '').toLowerCase().includes(q) ||
-        (p.especie || '').toLowerCase().includes(q)
-      );
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<p style="font-size:0.84rem; color:var(--texto-suave); text-align:center; padding:14px;">Nenhum paciente encontrado.</p>`;
-        return;
-      }
-
+      const filtered = patients.filter(p => (p.nome || '').toLowerCase().includes(q) || (p.tutor || '').toLowerCase().includes(q) || (p.cpf || '').toLowerCase().includes(q) || (p.especie || '').toLowerCase().includes(q));
+      if (filtered.length === 0) { listEl.innerHTML = `<p style="font-size:0.84rem; color:var(--texto-suave); text-align:center; padding:14px;">Nenhum paciente encontrado.</p>`; return; }
       listEl.innerHTML = filtered.map(p => `
         <div class="patient-item ${p.id === selectedId ? 'active' : ''}" onclick="selectPatient('${p.id}')">
-          <div class="patient-item-top">
-            <span class="patient-name">${escapeHtml(p.nome)}</span>
-            <span class="badge badge-turquesa">${escapeHtml(p.especie)}</span>
-          </div>
+          <div class="patient-item-top"><span class="patient-name">${escapeHtml(p.nome)}</span><span class="badge badge-turquesa">${escapeHtml(p.especie)}</span></div>
           <div class="patient-meta">Tutor: ${escapeHtml(p.tutor)}</div>
           ${p.cpf ? `<div class="patient-meta">CPF: ${escapeHtml(p.cpf)}</div>` : ''}
         </div>
       `).join('');
     }
 
-    function selectPatient(id) {
-      selectedId = id;
-      consultaViewMode = 'prontuario';
-      renderPatientList();
-      renderMainPanel();
-    }
+    function selectPatient(id) { selectedId = id; consultaViewMode = 'prontuario'; renderPatientList(); renderMainPanel(); }
 
     function openPatientModal(editId = null) {
-      const form = document.getElementById('patient-form');
-      form.reset();
-      document.getElementById('edit-id').value = editId || '';
-      const sel = document.getElementById('f-especie');
-      const outroInp = document.getElementById('f-especie-outro');
-
+      const form = document.getElementById('patient-form'); form.reset(); document.getElementById('edit-id').value = editId || '';
+      const sel = document.getElementById('f-especie'), outroInp = document.getElementById('f-especie-outro');
       if (editId) {
-        const p = patients.find(x => x.id === editId);
-        if (!p) return;
+        const p = patients.find(x => x.id === editId); if (!p) return;
         document.getElementById('modal-title').textContent = 'Editar Paciente';
         document.getElementById('f-nome').value = p.nome || '';
-
-        if (PRESET_SPECIES.includes(p.especie)) {
-          sel.value = p.especie;
-          outroInp.value = '';
-        } else {
-          sel.value = 'Outros';
-          outroInp.value = isOtherSpeciesLabel(p.especie) ? '' : (p.especie || '');
-        }
+        if (PRESET_SPECIES.includes(p.especie)) { sel.value = p.especie; outroInp.value = ''; }
+        else { sel.value = 'Outros'; outroInp.value = isOtherSpeciesLabel(p.especie) ? '' : (p.especie || ''); }
         toggleOtherSpeciesField();
-
         document.getElementById('f-raca').value = p.raca || '';
         document.getElementById('f-sexo').value = p.sexo || 'Macho Inteiro';
         document.getElementById('f-idade').value = p.idade || '';
@@ -1441,16 +822,11 @@
       } else {
         document.getElementById('modal-title').textContent = 'Cadastrar Paciente';
         document.getElementById('f-data').value = new Date().toISOString().split('T')[0];
-        sel.value = 'Cão';
-        outroInp.value = '';
-        toggleOtherSpeciesField();
+        sel.value = 'Cão'; outroInp.value = ''; toggleOtherSpeciesField();
       }
       document.getElementById('patient-modal').classList.add('open');
     }
-
-    function closePatientModal() {
-      document.getElementById('patient-modal').classList.remove('open');
-    }
+    function closePatientModal() { document.getElementById('patient-modal').classList.remove('open'); }
 
     function savePatient(e) {
       e.preventDefault();
@@ -1458,7 +834,6 @@
       const selSpecies = document.getElementById('f-especie').value;
       const customSpecies = document.getElementById('f-especie-outro').value.trim();
       const finalSpecies = selSpecies === 'Outros' ? (customSpecies || 'Outros') : selSpecies;
-
       const dataObj = {
         nome: document.getElementById('f-nome').value.trim(),
         especie: finalSpecies,
@@ -1473,1376 +848,769 @@
         data: document.getElementById('f-data').value,
         endereco: document.getElementById('f-endereco').value.trim()
       };
-
       if (editId) {
         const idx = patients.findIndex(p => p.id === editId);
         if (idx >= 0) {
-          patients[idx] = migratePatientRecord({ ...patients[idx], ...dataObj });
+          const prev = patients[idx];
+          const addr = splitEndereco(dataObj.endereco);
+          patients[idx] = migratePatientRecord({
+            ...prev, ...dataObj,
+            termos: {
+              ...(prev.termos || {}),
+              tutor: dataObj.tutor, cpf: dataObj.cpf, endereco: dataObj.endereco,
+              cidade: addr.cidade, estado: addr.estado, telefone: dataObj.tel,
+              animalNome: dataObj.nome, especie: dataObj.especie, raca: dataObj.raca,
+              sexo: dataObj.sexo, nascimentoIdade: dataObj.idade,
+              especieTexto: `${dataObj.especie}${dataObj.raca ? ' — ' + dataObj.raca : ''} (${dataObj.nome})`
+            }
+          });
           selectedId = editId;
         }
         showToast('Ficha atualizada!');
       } else {
-        const newId = 'vc_' + Date.now();
         const now = new Date();
-        const firstConsId = 'cons_' + Date.now();
-        patients.unshift({
-          id: newId,
-          ...dataObj,
-          consultas: [
-            {
-              id: firstConsId,
-              dataHoraIso: now.toISOString(),
-              dataHoraLabel: formatDateTime(now),
-              titulo: 'Consulta Inicial',
-              sinaisVitais: { fc: '', fr: '', temp: '', ecc: '' },
-              anamnese: '',
-              manejo: '',
-              evolucoes: []
-            }
-          ],
-          activeConsultaId: firstConsId,
-          vacinas: createDefaultVacinasBlock(),
-          cirurgia: { procedimento: '', asa: 'ASA I', tempo: '', anestesia: '', descricao: '', posOp: '' },
-          exames: []
+        const newPatient = migratePatientRecord({
+          id: 'vc_' + Date.now(), ...dataObj,
+          consultas: [{ id: 'cons_' + Date.now(), dataHoraIso: now.toISOString(), dataHoraLabel: formatDateTime(now), titulo: 'Consulta Inicial', sinaisVitais: { fc: '', fr: '', temp: '', ecc: '' }, anamnese: '', manejo: '', evolucoes: [] }]
         });
-        selectedId = newId;
+        patients.unshift(newPatient);
+        selectedId = newPatient.id;
         showToast('Paciente cadastrado!');
       }
-      saveAll();
-      closePatientModal();
-      renderPatientList();
-      renderMainPanel();
+      saveAll(); closePatientModal(); renderPatientList(); renderMainPanel();
     }
 
     function deletePatient(id) {
       if (!confirm('Tem certeza que deseja excluir esta ficha?')) return;
       patients = patients.filter(p => p.id !== id);
       selectedId = patients.length ? patients[0].id : null;
-      saveAll();
-      renderPatientList();
-      renderMainPanel();
-      showToast('Ficha removida.');
+      saveAll(); renderPatientList(); renderMainPanel();
     }
 
-    function switchTab(tab) {
-      activeTab = tab;
-      renderMainPanel();
-    }
-
+    function switchTab(tab) { activeTab = tab; renderMainPanel(); }
     function getCurrentPatient() {
-      const p = patients.find(x => x.id === selectedId);
-      if (!p) return null;
-      const migrated = migratePatientRecord(p);
-      if (migrated !== p) {
-        const idx = patients.findIndex(x => x.id === selectedId);
-        patients[idx] = migrated;
-      }
-      return patients.find(x => x.id === selectedId);
+      const idx = patients.findIndex(x => x.id === selectedId);
+      if (idx < 0) return null;
+      patients[idx] = migratePatientRecord(patients[idx]);
+      return patients[idx];
     }
-
-    function getActiveConsulta(p) {
-      if (!p || !Array.isArray(p.consultas) || p.consultas.length === 0) return null;
-      return p.consultas.find(c => c.id === p.activeConsultaId) || p.consultas[p.consultas.length - 1];
-    }
-
-    function setConsultaViewMode(mode) {
-      consultaViewMode = mode;
-      renderMainPanel();
-    }
-
-    function setHistoryOrder(order) {
-      historyOrder = order;
-      renderMainPanel();
-    }
-
-    function selectConsulta(consultaId) {
-      const p = getCurrentPatient();
-      if (!p) return;
-      p.activeConsultaId = consultaId;
-      consultaViewMode = 'prontuario';
-      saveAll();
-      renderMainPanel();
-    }
-
+    function getActiveConsulta(p) { return p?.consultas?.find(c => c.id === p.activeConsultaId) || p?.consultas?.[p.consultas.length - 1] || null; }
+    function setConsultaViewMode(mode) { consultaViewMode = mode; renderMainPanel(); }
+    function setHistoryOrder(order) { historyOrder = order; renderMainPanel(); }
+    function setGeneralHistoryFilter(val) { generalHistoryFilter = val; renderMainPanel(); }
+    function selectConsulta(consultaId) { const p = getCurrentPatient(); if (!p) return; p.activeConsultaId = consultaId; consultaViewMode = 'prontuario'; activeTab = 'consultas'; saveAll(); renderMainPanel(); }
     function createNewConsulta() {
-      const p = getCurrentPatient();
-      if (!p) return;
+      const p = getCurrentPatient(); if (!p) return;
       const now = new Date();
-      const seq = (p.consultas?.length || 0) + 1;
-      const newCons = {
-        id: 'cons_' + Date.now(),
-        dataHoraIso: now.toISOString(),
-        dataHoraLabel: formatDateTime(now),
-        titulo: `Consulta #${seq}`,
-        sinaisVitais: { fc: '', fr: '', temp: '', ecc: '' },
-        anamnese: '',
-        manejo: '',
-        evolucoes: []
-      };
-      p.consultas.push(newCons);
-      p.activeConsultaId = newCons.id;
-      consultaViewMode = 'prontuario';
-      saveAll();
-      renderMainPanel();
-      showToast('Nova consulta criada!');
+      const newCons = { id: 'cons_' + Date.now(), dataHoraIso: now.toISOString(), dataHoraLabel: formatDateTime(now), titulo: `Consulta #${(p.consultas?.length || 0) + 1}`, sinaisVitais: { fc: '', fr: '', temp: '', ecc: '' }, anamnese: '', manejo: '', evolucoes: [] };
+      p.consultas.push(newCons); p.activeConsultaId = newCons.id; consultaViewMode = 'prontuario'; saveAll(); renderMainPanel(); showToast('Nova consulta criada!');
     }
 
     function getOrderedTimelineItems(p) {
       const items = [];
       (p.consultas || []).forEach((c, idx) => {
         const cTs = Date.parse(c.dataHoraIso || '') || 0;
-        items.push({
-          type: 'consulta',
-          ts: cTs,
-          dataHora: c.dataHoraLabel || formatDateTime(new Date(cTs || Date.now())),
-          consulta: c,
-          consultaIndex: idx
-        });
+        items.push({ type: 'consulta', ts: cTs, dataHora: c.dataHoraLabel || formatDateTime(new Date(cTs || Date.now())), consulta: c, consultaIndex: idx });
         (c.evolucoes || []).forEach((ev, eIdx) => {
           const eTs = Date.parse(ev.dataHoraIso || '') || cTs;
-          items.push({
-            type: 'evolucao',
-            ts: eTs,
-            dataHora: ev.dataHora || formatDateTime(new Date(eTs || Date.now())),
-            consulta: c,
-            evolucao: ev,
-            evolucaoIndex: eIdx
-          });
+          items.push({ type: 'evolucao', ts: eTs, dataHora: ev.dataHora || formatDateTime(new Date(eTs || Date.now())), consulta: c, evolucao: ev, evolucaoIndex: eIdx });
         });
       });
+      items.sort((a, b) => a.ts !== b.ts ? (historyOrder === 'asc' ? a.ts - b.ts : b.ts - a.ts) : 0);
+      return items;
+    }
 
-      items.sort((a, b) => {
-        if (a.ts !== b.ts) {
-          return historyOrder === 'asc' ? a.ts - b.ts : b.ts - a.ts;
-        }
-        if (a.type === b.type) return 0;
-        return historyOrder === 'asc'
-          ? (a.type === 'consulta' ? -1 : 1)
-          : (a.type === 'evolucao' ? -1 : 1);
+    function getAllPatientRecordsTimeline(p) {
+      const items = getOrderedTimelineItems(p).map(it => ({ ...it, category: it.type }));
+      (p.vacinas?.itens || []).forEach((vac, idx) => {
+        if (!vac.vacina && !vac.marca && !vac.lote) return;
+        const iso = vac.dataAplicacao ? `${vac.dataAplicacao}T10:00:00` : new Date().toISOString();
+        items.push({ type: 'vacina', category: 'vacina', ts: Date.parse(iso) || 0, dataHora: vac.dataAplicacao ? formatDateBR(vac.dataAplicacao) : `Vacina #${idx + 1}`, titulo: `Vacina: ${vac.vacina || 'Sem nome'}`, resumo: `Marca: ${vac.marca || '-'} | Lote: ${vac.lote || '-'} | Validade: ${formatDateBR(vac.validade) || '-'} | Próxima: ${formatDateBR(vac.proximaVacina) || '-'}` });
       });
-
+      const desp = p.vacinas?.desparasitacao;
+      if (desp && (desp.produto || desp.doseVia || desp.data)) {
+        const iso = desp.data ? `${desp.data}T10:30:00` : new Date().toISOString();
+        items.push({ type: 'vacina', category: 'vacina', ts: Date.parse(iso) || 0, dataHora: desp.data ? formatDateBR(desp.data) : 'Desparasitação', titulo: `Desparasitação: ${desp.produto || 'Registrada'}`, resumo: `Dose/Via: ${desp.doseVia || '-'} | Próximo reforço: ${formatDateBR(desp.proximoReforco) || '-'}` });
+      }
+      const cir = p.cirurgia;
+      if (cir && (cir.procedimento || cir.anestesia || cir.descricao || cir.posOp)) {
+        const iso = p.data ? `${p.data}T11:00:00` : new Date().toISOString();
+        items.push({ type: 'cirurgia', category: 'cirurgia', ts: Date.parse(iso) || 0, dataHora: formatDateBR(p.data) || 'Cirurgia', titulo: `Cirurgia: ${cir.procedimento || 'Registrada'} (${cir.asa || ''})`, resumo: [cir.tempo ? `Tempo: ${cir.tempo}` : '', cir.anestesia ? `Anestesia: ${cir.anestesia}` : '', cir.posOp ? `Pós-Op: ${cir.posOp}` : ''].filter(Boolean).join(' | ') });
+      }
+      (p.exames || []).forEach(ex => items.push({ type: 'exame', category: 'exame', ts: Date.parse(parseBRDateTimeToIso(ex.date) || '') || 0, dataHora: ex.date || 'Exame', titulo: `Exame anexado: ${ex.name}`, resumo: ex.type || 'Arquivo' }));
+      (p.termosEmitidos || []).forEach(te => items.push({ type: 'termo', category: 'termo', ts: Date.parse(te.iso || parseBRDateTimeToIso(te.dataHora) || '') || 0, dataHora: te.dataHora || 'Emissão', titulo: `Documento emitido: ${te.titulo}`, resumo: te.resumo || '' }));
+      items.sort((a, b) => historyOrder === 'asc' ? a.ts - b.ts : b.ts - a.ts);
       return items;
     }
 
     function buildVaccineReminderMessage(p, vacItem, windowLabel, reminderDateIso) {
-      const vacNome = (vacItem.vacina || '').trim() || 'vacina';
-      const nextBr = formatDateBR(vacItem.proximaVacina);
-      const remBr = formatDateBR(reminderDateIso);
-      return `Olá ${p.tutor || 'Tutor(a)'}! Lembrete da VetClinica (${vetProfile.nome}): o reforço da vacina *${vacNome}* do(a) *${p.nome}* está previsto para *${nextBr}* (aviso de ${windowLabel}, em ${remBr}). Agende seu horário!`;
+      return `Olá ${p.tutor || 'Tutor(a)'}! Lembrete da VetClinica (${vetProfile.nome}): reforço de *${vacItem.vacina || 'vacina'}* de *${p.nome}* em *${formatDateBR(vacItem.proximaVacina)}* (aviso de ${windowLabel}, em ${formatDateBR(reminderDateIso)}).`;
     }
-
     function getWhatsAppUrl(phone, text) {
       const digits = String(phone || '').replace(/\D/g, '');
       const normalized = digits.length <= 11 && digits.length >= 10 ? '55' + digits : digits;
       return `https://wa.me/${normalized}?text=${encodeURIComponent(text)}`;
     }
-
-    function getMailtoUrl(email, subject, body) {
-      return `mailto:${encodeURIComponent(email || '')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    }
-
+    function getMailtoUrl(email, subject, body) { return `mailto:${encodeURIComponent(email || '')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; }
     function downloadVaccineIcs(p, vacItem, windowLabel, reminderDateIso) {
       if (!reminderDateIso) return;
       const cleanDate = reminderDateIso.replace(/-/g, '');
-      const vacNome = (vacItem.vacina || 'Vacina').replace(/[\r\n]/g, ' ');
-      const uid = `${p.id}_${vacItem.id}_${windowLabel.replace(/\s+/g, '')}@vetclinica`;
-      const summary = `Lembrete (${windowLabel}): ${vacNome} — ${p.nome}`;
-      const desc = buildVaccineReminderMessage(p, vacItem, windowLabel, reminderDateIso).replace(/\*/g, '');
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//VetClinica//Lembrete Vacina//PT',
-        'BEGIN:VEVENT',
-        `UID:${uid}`,
-        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
-        `DTSTART;VALUE=DATE:${cleanDate}`,
-        `SUMMARY:${summary}`,
-        `DESCRIPTION:${desc}`,
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', `UID:${p.id}_${vacItem.id}@vetclinica`, `DTSTART;VALUE=DATE:${cleanDate}`, `SUMMARY:Lembrete (${windowLabel}): ${vacItem.vacina || 'Vacina'} — ${p.nome}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
       const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `lembrete_vacina_${p.nome.toLowerCase()}_${reminderDateIso}.ics`;
-      a.click();
-      showToast('Evento .ics gerado para o calendário!');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `lembrete_vacina_${p.nome.toLowerCase()}_${reminderDateIso}.ics`; a.click();
+    }
+
+    function renderEutanasiaBodyHtml(t, p, emissaoBr) {
+      const tutor = escapeHtml(t.tutor || '______________________________');
+      const cpf = escapeHtml(t.cpf || '______________');
+      const endereco = escapeHtml(t.endereco || '____________________________________');
+      const telefone = escapeHtml(t.telefone || '________________');
+      const nome = escapeHtml(t.animalNome || p.nome || '______________');
+      const especie = escapeHtml(t.especie || p.especie || '__________');
+      const raca = escapeHtml(t.raca || p.raca || '__________');
+      const sexo = escapeHtml(t.sexo || p.sexo || '__________');
+      const idade = escapeHtml(t.nascimentoIdade || p.idade || '__________');
+      const obs = escapeHtml(t.observacoesEutanasia || '________________________________________');
+
+      return `
+        <p style="margin-bottom:10px;">
+          Eu, <strong>${tutor}</strong>, CPF nº <strong>${cpf}</strong>, residente na Rua/Av. <strong>${endereco}</strong>, telefone para contato <strong>${telefone}</strong>, declaro estar ciente dos motivos que levam à necessidade de realização da eutanásia no animal de minha responsabilidade de nome <strong>${nome}</strong>, espécie <strong>${especie}</strong>, raça <strong>${raca}</strong>, sexo <strong>${sexo}</strong>, idade (real ou aproximada) <strong>${idade}</strong>.
+        </p>
+        <p style="margin-bottom:10px;">
+          Reconheço que esta é a opção escolhida por mim para cessar definitivamente seu sofrimento e, portanto, AUTORIZO a realização do procedimento da eutanásia no animal supracitado.
+        </p>
+        <p style="margin-bottom:14px;">
+          <strong>Observações Gerais:</strong> ${obs}
+        </p>
+        ${renderDocSignatureHtml(t.localDocumento, emissaoBr)}
+      `;
+    }
+
+    function renderTermosTab(p) {
+      const t = { ...createDefaultTermosBlock(p, p.vacinas), ...(p.termos || {}) };
+      const isCaesGatos = t.modelo === 'atestado_caes_gatos';
+      const isSilvestres = t.modelo === 'atestado_silvestres';
+      const isEutanasia = t.modelo === 'eutanasia';
+      const hojeBr = formatDateBR(new Date().toISOString().split('T')[0]);
+
+      return `
+        <div class="tab-content ${activeTab === 'termos' ? 'active' : ''}">
+          <div class="module-card">
+            <h3>📄 Modelos &amp; Termos (Autopreenchidos e Editáveis)</h3>
+            <div class="grid-3" style="margin-bottom:12px;">
+              <div class="field">
+                <label>Modelo</label>
+                <select onchange="updateTermoField('modelo', this.value)">
+                  <option value="atestado_caes_gatos" ${isCaesGatos ? 'selected' : ''}>Atestado Sanitário — Cães e Gatos (GTA/Trânsito)</option>
+                  <option value="atestado_silvestres" ${isSilvestres ? 'selected' : ''}>Atestado Sanitário — Emissão de GTA Animais Silvestres</option>
+                  <option value="eutanasia" ${isEutanasia ? 'selected' : ''}>Termo de Autorização para Realização de Eutanásia</option>
+                </select>
+              </div>
+              <div class="field"><label>Local</label><input type="text" value="${escapeHtml(t.localDocumento || 'São Paulo')}" onchange="updateTermoField('localDocumento', this.value)" /></div>
+              ${(isCaesGatos || isSilvestres) ? `
+                <div class="field"><label>Atestado N.º</label><input type="text" value="${escapeHtml(t.atestadoNumero)}" onchange="updateTermoField('atestadoNumero', this.value)" placeholder="Ex: 001/2026" /></div>
+              ` : `
+                <div class="field"><label>CPF (ficha)</label><input type="text" value="${escapeHtml(t.cpf)}" onchange="updateTermoField('cpf', this.value)" /></div>
+              `}
+            </div>
+
+            ${(isCaesGatos || isSilvestres) ? `
+              <div class="grid-4" style="margin-bottom:12px;">
+                <div class="field"><label>1. Proprietário / Tutor</label><input type="text" value="${escapeHtml(t.tutor)}" onchange="updateTermoField('tutor', this.value)" /></div>
+                <div class="field" style="grid-column: span 2;"><label>Endereço Completo</label><input type="text" value="${escapeHtml(t.endereco)}" onchange="updateTermoField('endereco', this.value)" /></div>
+                <div class="field"><label>Telefone</label><input type="text" value="${escapeHtml(t.telefone)}" onchange="updateTermoField('telefone', this.value)" /></div>
+              </div>
+              <div class="grid-4" style="margin-bottom:12px;">
+                <div class="field"><label>2. Espécie / Identificação</label><input type="text" value="${escapeHtml(t.especieTexto)}" onchange="updateTermoField('especieTexto', this.value)" /></div>
+                <div class="field"><label>${isSilvestres ? 'Nome Científico' : 'Raça'}</label><input type="text" value="${escapeHtml(isSilvestres ? t.especieCientifica : t.raca)}" onchange="updateTermoField('${isSilvestres ? 'especieCientifica' : 'raca'}', this.value)" /></div>
+                <div class="field"><label>Sexo</label><select onchange="updateTermoField('sexoGrupo', this.value)">${['Fêmea', 'Macho', 'Desconhecido'].map(s => `<option value="${s}" ${t.sexoGrupo === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+                <div class="field"><label>${isCaesGatos ? 'Porte (cães)' : 'Data Nasc. / Idade Est.'}</label><input type="text" value="${escapeHtml(isCaesGatos ? t.porte : t.nascimentoIdade)}" onchange="updateTermoField('${isCaesGatos ? 'porte' : 'nascimentoIdade'}', this.value)" /></div>
+              </div>
+              <div class="grid-4" style="margin-bottom:12px;">
+                <div class="field"><label>Microchip / Identificação</label><input type="text" value="${escapeHtml(t.microchip)}" onchange="updateTermoField('microchip', this.value)" /></div>
+                <div class="field"><label>Localização do Microchip</label><input type="text" value="${escapeHtml(t.localMicrochip)}" onchange="updateTermoField('localMicrochip', this.value)" /></div>
+                <div class="field" style="grid-column: span 2;"><label>3. Vacina Anti-Rábica (Nome/Lab.)</label><input type="text" value="${escapeHtml(t.vacinaNomeFab)}" onchange="updateTermoField('vacinaNomeFab', this.value)" /></div>
+              </div>
+              <div class="grid-3" style="margin-bottom:12px;">
+                <div class="field"><label>N.º do Lote</label><input type="text" value="${escapeHtml(t.vacinaLote)}" onchange="updateTermoField('vacinaLote', this.value)" /></div>
+                <div class="field"><label>Data da Vacinação</label><input type="date" value="${escapeHtml(t.vacinaData)}" onchange="updateTermoField('vacinaData', this.value)" /></div>
+                <div class="field"><label>Válida até</label><input type="date" value="${escapeHtml(t.vacinaValidade)}" onchange="updateTermoField('vacinaValidade', this.value)" /></div>
+              </div>
+            ` : `
+              <div class="grid-3" style="margin-bottom:12px;">
+                <div class="field"><label>Tutor (ficha)</label><input type="text" value="${escapeHtml(t.tutor)}" onchange="updateTermoField('tutor', this.value)" /></div>
+                <div class="field"><label>Endereço (ficha)</label><input type="text" value="${escapeHtml(t.endereco)}" onchange="updateTermoField('endereco', this.value)" /></div>
+                <div class="field"><label>Telefone (ficha)</label><input type="text" value="${escapeHtml(t.telefone)}" onchange="updateTermoField('telefone', this.value)" /></div>
+              </div>
+              <div class="grid-4" style="margin-bottom:12px;">
+                <div class="field"><label>Nome do Animal (ficha)</label><input type="text" value="${escapeHtml(t.animalNome)}" onchange="updateTermoField('animalNome', this.value)" /></div>
+                <div class="field"><label>Espécie (ficha)</label><input type="text" value="${escapeHtml(t.especie)}" onchange="updateTermoField('especie', this.value)" /></div>
+                <div class="field"><label>Raça (ficha)</label><input type="text" value="${escapeHtml(t.raca)}" onchange="updateTermoField('raca', this.value)" /></div>
+                <div class="field"><label>Sexo / Idade (ficha)</label><input type="text" value="${escapeHtml([t.sexo, t.nascimentoIdade].filter(Boolean).join(' • '))}" onchange="updateTermoField('nascimentoIdade', this.value)" /></div>
+              </div>
+              <div class="field" style="margin-bottom:12px;">
+                <label>Observações Gerais (opcional)</label>
+                <input type="text" value="${escapeHtml(t.observacoesEutanasia)}" onchange="updateTermoField('observacoesEutanasia', this.value)" />
+              </div>
+            `}
+
+            <div class="shortcut-bar" style="margin-bottom:12px;">
+              <button class="btn btn-amarelo btn-sm" onclick="printTermo()">🖨 Imprimir / Gerar PDF e Registrar no Histórico</button>
+              <button class="btn btn-azul btn-sm" onclick="resetTermoFromPatient()">↺ Reaplicar dados da ficha</button>
+            </div>
+
+            ${(isCaesGatos || isSilvestres) ? `
+              <div class="atestado-preview">
+                <div class="atestado-top">
+                  <div class="atestado-title">${isCaesGatos ? 'Atestado Sanitário para o Trânsito de Cães e Gatos' : 'Atestado Sanitário para a Emissão de GTA de Animais Silvestres'}</div>
+                  <div class="atestado-num-box"><strong>ATESTADO N.º:</strong> ${escapeHtml(t.atestadoNumero || '________')}</div>
+                </div>
+                <table class="atestado-table">
+                  <tr><th colspan="3">1. PROPRIETÁRIO / PESSOA ACOMPANHANTE DO ANIMAL</th></tr>
+                  <tr><td colspan="3"><strong>Nome Completo:</strong> ${escapeHtml(t.tutor)}</td></tr>
+                  <tr><td colspan="2"><strong>Endereço Completo:</strong> ${escapeHtml(t.endereco)}</td><td><strong>Telefone:</strong> ${escapeHtml(t.telefone)}</td></tr>
+                </table>
+                <table class="atestado-table">
+                  <tr><th colspan="3">2. IDENTIFICAÇÃO DO ANIMAL</th></tr>
+                  <tr>
+                    <td><strong>Espécie:</strong> ${escapeHtml(t.especieTexto)} ${isCaesGatos ? `<div class="atestado-checks">[${t.especieGrupo === 'Felina' ? 'X' : ' '}] Felina &nbsp; [${t.especieGrupo === 'Canina' ? 'X' : ' '}] Canina</div>` : ''}</td>
+                    <td><strong>Sexo:</strong> <div class="atestado-checks">[${t.sexoGrupo === 'Fêmea' ? 'X' : ' '}] Fêmea &nbsp; [${t.sexoGrupo === 'Macho' ? 'X' : ' '}] Macho ${isSilvestres ? `&nbsp; [${t.sexoGrupo === 'Desconhecido' ? 'X' : ' '}] Desconhecido` : ''}</div></td>
+                    <td>${isSilvestres ? `<strong>Nome Científico:</strong> ${escapeHtml(t.especieCientifica)}` : `<strong>Raça:</strong> ${escapeHtml(t.raca)}`}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2"><strong>Identificação / Microchip:</strong> ${escapeHtml(t.microchip)}</td>
+                    <td><strong>Localização:</strong> ${escapeHtml(t.localMicrochip)}</td>
+                  </tr>
+                </table>
+                <table class="atestado-table">
+                  <tr><th colspan="3">3. VACINAÇÃO ANTI-RÁBICA ${isSilvestres ? '(não utilizar de campanha)' : ''}</th></tr>
+                  <tr><td colspan="3"><strong>Nome da Vacina e Laboratório Fabricante:</strong> ${escapeHtml(t.vacinaNomeFab)}</td></tr>
+                  <tr><td><strong>N.º do lote:</strong> ${escapeHtml(t.vacinaLote)}</td><td><strong>Data da vacinação:</strong> ${escapeHtml(formatDateBR(t.vacinaData))}</td><td><strong>Válida até:</strong> ${escapeHtml(formatDateBR(t.vacinaValidade))}</td></tr>
+                </table>
+                <table class="atestado-table">
+                  <tr><th>4. DECLARAÇÃO DO MÉDICO VETERINÁRIO</th></tr>
+                  <tr><td>Declaro que o animal acima identificado foi por mim examinado e estava clinicamente sadio, isento de ectoparasitas à inspeção clínica e apto a ser transportado.</td></tr>
+                </table>
+                ${renderDocSignatureHtml(t.localDocumento, hojeBr)}
+              </div>
+            ` : `
+              <div class="atestado-preview">
+                <div class="atestado-title" style="text-align:center; margin-bottom:14px;">TERMO DE AUTORIZAÇÃO PARA REALIZAÇÃO DE EUTANÁSIA</div>
+                ${renderEutanasiaBodyHtml(t, p, hojeBr)}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateTermoField(field, value) {
+      const p = getCurrentPatient(); if (!p) return;
+      p.termos = { ...createDefaultTermosBlock(p, p.vacinas), ...(p.termos || {}), [field]: value };
+      if (field === 'localDocumento') rxLocal = value;
+      saveAll(); renderMainPanel();
+    }
+    function resetTermoFromPatient() { const p = getCurrentPatient(); if (!p) return; const modelo = p.termos?.modelo || 'atestado_caes_gatos'; p.termos = { ...createDefaultTermosBlock(p, p.vacinas), modelo }; saveAll(); renderMainPanel(); showToast('Campos preenchidos com os dados da ficha!'); }
+
+    function printTermo() {
+      const p = getCurrentPatient(); if (!p) return;
+      const t = { ...createDefaultTermosBlock(p, p.vacinas), ...(p.termos || {}) };
+      const vetLines = getVetHeaderLines();
+      const now = new Date();
+      const dateBR = formatDateBR(now.toISOString().split('T')[0]);
+      const dateTimeBR = formatDateTime(now);
+      const isCaesGatos = t.modelo === 'atestado_caes_gatos';
+      const isSilvestres = t.modelo === 'atestado_silvestres';
+      const titulo = isCaesGatos
+        ? 'ATESTADO SANITÁRIO PARA O TRÂNSITO DE CÃES E GATOS'
+        : isSilvestres
+          ? 'ATESTADO SANITÁRIO PARA A EMISSÃO DE GTA DE ANIMAIS SILVESTRES'
+          : 'TERMO DE AUTORIZAÇÃO PARA REALIZAÇÃO DE EUTANÁSIA';
+
+      p.termosEmitidos = p.termosEmitidos || [];
+      p.termosEmitidos.unshift({ id: 'te_' + Date.now(), iso: now.toISOString(), dataHora: dateTimeBR, titulo, resumo: `Tutor: ${t.tutor} | Paciente: ${t.animalNome || p.nome}` });
+      saveAll();
+
+      const area = document.getElementById('print-area');
+      if (isCaesGatos || isSilvestres) {
+        area.innerHTML = `
+          <div class="print-via">
+            <div class="print-header">
+              <div>
+                <div class="print-title">${escapeHtml(titulo)}</div>
+                ${vetLines.map(l => `<div>${escapeHtml(l)}</div>`).join('')}
+              </div>
+              <div style="border:1px solid #111827; padding:4px 10px;"><strong>ATESTADO N.º:</strong> ${escapeHtml(t.atestadoNumero || '________')}</div>
+            </div>
+            <table class="atestado-table">
+              <tr><th colspan="3">1. PROPRIETÁRIO / PESSOA ACOMPANHANTE DO ANIMAL</th></tr>
+              <tr><td colspan="3"><strong>Nome Completo:</strong> ${escapeHtml(t.tutor)}</td></tr>
+              <tr><td colspan="2"><strong>Endereço Completo:</strong> ${escapeHtml(t.endereco)}</td><td><strong>Telefone:</strong> ${escapeHtml(t.telefone)}</td></tr>
+            </table>
+            <table class="atestado-table">
+              <tr><th colspan="3">2. IDENTIFICAÇÃO DO ANIMAL</th></tr>
+              <tr><td><strong>Espécie:</strong> ${escapeHtml(t.especieTexto)}</td><td><strong>Sexo:</strong> ${escapeHtml(t.sexoGrupo)}</td><td><strong>${isSilvestres ? 'Científico' : 'Raça'}:</strong> ${escapeHtml(isSilvestres ? t.especieCientifica : t.raca)}</td></tr>
+              <tr><td colspan="2"><strong>Microchip / Ident.:</strong> ${escapeHtml(t.microchip)}</td><td><strong>Local:</strong> ${escapeHtml(t.localMicrochip)}</td></tr>
+            </table>
+            <table class="atestado-table">
+              <tr><th colspan="3">3. VACINAÇÃO ANTI-RÁBICA</th></tr>
+              <tr><td colspan="3"><strong>Vacina / Lab.:</strong> ${escapeHtml(t.vacinaNomeFab)}</td></tr>
+              <tr><td><strong>Lote:</strong> ${escapeHtml(t.vacinaLote)}</td><td><strong>Aplicação:</strong> ${escapeHtml(formatDateBR(t.vacinaData))}</td><td><strong>Válida até:</strong> ${escapeHtml(formatDateBR(t.vacinaValidade))}</td></tr>
+            </table>
+            <table class="atestado-table">
+              <tr><th>4. DECLARAÇÃO DO MÉDICO VETERINÁRIO</th></tr>
+              <tr><td>Declaro que o animal acima identificado foi por mim examinado e estava clinicamente sadio, isento de ectoparasitas à inspeção clínica e apto a ser transportado.</td></tr>
+            </table>
+            ${renderDocSignatureHtml(t.localDocumento, dateBR)}
+          </div>
+        `;
+      } else {
+        area.innerHTML = `
+          <div class="print-via">
+            <div class="print-title" style="text-align:center; margin-bottom:14px;">${escapeHtml(titulo)}</div>
+            ${renderEutanasiaBodyHtml(t, p, dateBR)}
+          </div>
+        `;
+      }
+      window.print();
+      showToast('Documento registrado no histórico!');
+    }
+
+    function renderHistoricoGeralTab(p) {
+      const allItems = getAllPatientRecordsTimeline(p);
+      const filtered = generalHistoryFilter === 'all' ? allItems : allItems.filter(it => it.category === generalHistoryFilter);
+      return `
+        <div class="tab-content ${activeTab === 'historico_geral' ? 'active' : ''}">
+          <div class="module-card">
+            <h3>
+              <span>📚 Prontuário &amp; Histórico Completo</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <select class="search-box" style="width:auto; padding:5px 9px; font-size:0.8rem;" onchange="setGeneralHistoryFilter(this.value)">
+                  <option value="all" ${generalHistoryFilter === 'all' ? 'selected' : ''}>Todos (${allItems.length})</option>
+                  <option value="consulta" ${generalHistoryFilter === 'consulta' ? 'selected' : ''}>Consultas</option>
+                  <option value="evolucao" ${generalHistoryFilter === 'evolucao' ? 'selected' : ''}>Evoluções</option>
+                  <option value="vacina" ${generalHistoryFilter === 'vacina' ? 'selected' : ''}>Vacinas</option>
+                  <option value="cirurgia" ${generalHistoryFilter === 'cirurgia' ? 'selected' : ''}>Cirurgias</option>
+                  <option value="termo" ${generalHistoryFilter === 'termo' ? 'selected' : ''}>Termos / Atestados</option>
+                  <option value="exame" ${generalHistoryFilter === 'exame' ? 'selected' : ''}>Exames</option>
+                </select>
+                <select class="search-box" style="width:auto; padding:5px 9px; font-size:0.8rem;" onchange="setHistoryOrder(this.value)">
+                  <option value="desc" ${historyOrder === 'desc' ? 'selected' : ''}>Mais recentes</option>
+                  <option value="asc" ${historyOrder === 'asc' ? 'selected' : ''}>Mais antigas</option>
+                </select>
+                <button class="btn btn-amarelo btn-sm" onclick="printProntuario()">🖨 Imprimir Tudo</button>
+              </div>
+            </h3>
+            <div class="timeline">
+              ${filtered.map(item => {
+                if (item.category === 'consulta') return `<div class="timeline-item consulta-entry"><span class="timeline-date">🩺 ${escapeHtml(item.consulta.titulo)} • ${escapeHtml(item.dataHora)}</span><div class="timeline-text">${escapeHtml(item.consulta.anamnese || '')}</div></div>`;
+                if (item.category === 'evolucao') return `<div class="timeline-item evolucao-entry"><span class="timeline-date">🕒 Evolução • ${escapeHtml(item.dataHora)}</span><div class="timeline-text">${escapeHtml(item.evolucao.texto)}</div></div>`;
+                const cls = item.category === 'vacina' ? 'vacina-entry' : item.category === 'cirurgia' ? 'cirurgia-entry' : item.category === 'termo' ? 'termo-entry' : 'exame-entry';
+                return `<div class="timeline-item ${cls}"><span class="timeline-date">${escapeHtml(item.dataHora)}</span><div class="timeline-text"><strong>${escapeHtml(item.titulo)}</strong></div>${item.resumo ? `<div class="timeline-text" style="font-size:0.84rem;">${escapeHtml(item.resumo)}</div>` : ''}</div>`;
+              }).join('') || '<p style="font-size:0.84rem; color:var(--texto-suave);">Nenhum registro.</p>'}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderVacinasTab(p) {
       const v = p.vacinas || createDefaultVacinasBlock();
       const ef = v.exameFisico || {};
       const desp = v.desparasitacao || {};
-
       return `
         <div class="tab-content ${activeTab === 'vacinas' ? 'active' : ''}">
           <div class="module-card">
             <h3>🩺 Exame Físico Pré-Vacinal</h3>
             <div class="grid-3">
-              <div class="field">
-                <label>FR</label>
-                <input type="text" value="${escapeHtml(ef.fr || '')}" onchange="updateVacExameFisico('fr', this.value)" placeholder="Ex: 24 mpm" />
-              </div>
-              <div class="field">
-                <label>FC</label>
-                <input type="text" value="${escapeHtml(ef.fc || '')}" onchange="updateVacExameFisico('fc', this.value)" placeholder="Ex: 110 bpm" />
-              </div>
-              <div class="field">
-                <label>Linfonodos</label>
-                <input type="text" value="${escapeHtml(ef.linfonodos || '')}" onchange="updateVacExameFisico('linfonodos', this.value)" placeholder="Ex: Não reativos / normais" />
-              </div>
-              <div class="field">
-                <label>Palpação abdominal</label>
-                <input type="text" value="${escapeHtml(ef.palpacaoAbdominal || '')}" onchange="updateVacExameFisico('palpacaoAbdominal', this.value)" placeholder="Ex: Macia, sem dor" />
-              </div>
-              <div class="field">
-                <label>Mucosas</label>
-                <input type="text" value="${escapeHtml(ef.mucosas || '')}" onchange="updateVacExameFisico('mucosas', this.value)" placeholder="Ex: Normocoradas, úmidas" />
-              </div>
-              <div class="field">
-                <label>Observações</label>
-                <input type="text" value="${escapeHtml(ef.observacoes || '')}" onchange="updateVacExameFisico('observacoes', this.value)" placeholder="Ex: Apto para vacinação" />
-              </div>
+              <div class="field"><label>FR</label><input type="text" value="${escapeHtml(ef.fr || '')}" onchange="updateVacExameFisico('fr', this.value)" /></div>
+              <div class="field"><label>FC</label><input type="text" value="${escapeHtml(ef.fc || '')}" onchange="updateVacExameFisico('fc', this.value)" /></div>
+              <div class="field"><label>Mucosas</label><input type="text" value="${escapeHtml(ef.mucosas || '')}" onchange="updateVacExameFisico('mucosas', this.value)" /></div>
             </div>
           </div>
-
           <div class="module-card">
-            <h3>
-              <span>💉 Quadro de Vacinas do Dia</span>
-              <button class="btn btn-turquesa btn-sm" onclick="addVacinaItem()">+ Adicionar Vacina no Mesmo Dia</button>
-            </h3>
+            <h3><span>💉 Quadro de Vacinas</span><button class="btn btn-turquesa btn-sm" onclick="addVacinaItem()">+ Adicionar Vacina</button></h3>
             ${(v.itens || []).map((item, idx) => {
               const rem30 = item.proximaVacina ? shiftDaysIso(item.proximaVacina, -30) : '';
               const rem15 = item.proximaVacina ? shiftDaysIso(item.proximaVacina, -15) : '';
-              const msg30 = rem30 ? buildVaccineReminderMessage(p, item, '1 mês antes', rem30) : '';
-              const msg15 = rem15 ? buildVaccineReminderMessage(p, item, '15 dias antes', rem15) : '';
-              const subject = `Lembrete de próxima vacina — ${p.nome}`;
-
               return `
                 <div class="vaccine-card">
-                  <div class="vaccine-card-header">
-                    <strong>Vacina #${idx + 1}</strong>
-                    <div style="display:flex; gap:6px;">
-                      <button class="btn btn-turquesa btn-sm" onclick="addVacinaItem('${escapeHtml(item.dataAplicacao || '')}')">+</button>
-                      <button class="btn btn-rosa btn-sm" onclick="removeVacinaItem(${idx})">✕</button>
-                    </div>
-                  </div>
+                  <div class="vaccine-card-header"><strong>Vacina #${idx + 1}</strong><button class="btn btn-rosa btn-sm" onclick="removeVacinaItem(${idx})">✕</button></div>
                   <div class="grid-4">
-                    <div class="field">
-                      <label>Vacina</label>
-                      <input type="text" value="${escapeHtml(item.vacina || '')}" onchange="updateVacinaItem(${idx}, 'vacina', this.value)" placeholder="Ex: V10 / Antirrábica" />
-                    </div>
-                    <div class="field">
-                      <label>Marca</label>
-                      <input type="text" value="${escapeHtml(item.marca || '')}" onchange="updateVacinaItem(${idx}, 'marca', this.value)" placeholder="Ex: Zoetis" />
-                    </div>
-                    <div class="field">
-                      <label>Lote</label>
-                      <input type="text" value="${escapeHtml(item.lote || '')}" onchange="updateVacinaItem(${idx}, 'lote', this.value)" placeholder="Ex: L12345" />
-                    </div>
-                    <div class="field">
-                      <label>Data de validade</label>
-                      <input type="date" value="${escapeHtml(item.validade || '')}" onchange="updateVacinaItem(${idx}, 'validade', this.value)" />
-                    </div>
+                    <div class="field"><label>Vacina</label><input type="text" value="${escapeHtml(item.vacina || '')}" onchange="updateVacinaItem(${idx}, 'vacina', this.value)" /></div>
+                    <div class="field"><label>Marca / Lab.</label><input type="text" value="${escapeHtml(item.marca || '')}" onchange="updateVacinaItem(${idx}, 'marca', this.value)" /></div>
+                    <div class="field"><label>Lote</label><input type="text" value="${escapeHtml(item.lote || '')}" onchange="updateVacinaItem(${idx}, 'lote', this.value)" /></div>
+                    <div class="field"><label>Validade</label><input type="date" value="${escapeHtml(item.validade || '')}" onchange="updateVacinaItem(${idx}, 'validade', this.value)" /></div>
                   </div>
                   <div class="grid-2" style="margin-top:10px;">
-                    <div class="field">
-                      <label>Data da aplicação</label>
-                      <input type="date" value="${escapeHtml(item.dataAplicacao || '')}" onchange="updateVacinaItem(${idx}, 'dataAplicacao', this.value)" />
-                    </div>
-                    <div class="field">
-                      <label>Próxima vacina (gera lembretes 30d e 15d antes)</label>
-                      <input type="date" value="${escapeHtml(item.proximaVacina || '')}" onchange="updateVacinaItem(${idx}, 'proximaVacina', this.value)" />
-                    </div>
+                    <div class="field"><label>Data da aplicação</label><input type="date" value="${escapeHtml(item.dataAplicacao || '')}" onchange="updateVacinaItem(${idx}, 'dataAplicacao', this.value)" /></div>
+                    <div class="field"><label>Próxima vacina</label><input type="date" value="${escapeHtml(item.proximaVacina || '')}" onchange="updateVacinaItem(${idx}, 'proximaVacina', this.value)" /></div>
                   </div>
-
                   ${item.proximaVacina ? `
                     <div class="vaccine-reminders">
-                      <div style="font-weight:700; color:var(--turquesa-texto); margin-bottom:6px;">
-                        🔔 Lembretes automáticos calculados (Próxima vacina: ${formatDateBR(item.proximaVacina)})
-                      </div>
-                      <div class="grid-2" style="gap:8px;">
-                        <div style="background:#FFF; border:1px solid var(--azul-borda); border-radius:8px; padding:8px;">
-                          <div><strong>1 mês antes:</strong> ${formatDateBR(rem30)}</div>
-                          <div class="shortcut-bar" style="margin-top:6px;">
-                            <a class="btn btn-azul btn-sm" href="${getMailtoUrl(p.email, subject, msg30)}">✉ E-mail (30d)</a>
-                            <a class="btn btn-turquesa btn-sm" target="_blank" rel="noopener" href="${getWhatsAppUrl(p.tel, msg30)}">💬 WhatsApp (30d)</a>
-                            <button class="btn btn-amarelo btn-sm" onclick="downloadVaccineIcs(getCurrentPatient(), getCurrentPatient().vacinas.itens[${idx}], '1 mês antes', '${rem30}')">📅 .ics</button>
-                          </div>
-                        </div>
-                        <div style="background:#FFF; border:1px solid var(--azul-borda); border-radius:8px; padding:8px;">
-                          <div><strong>15 dias antes:</strong> ${formatDateBR(rem15)}</div>
-                          <div class="shortcut-bar" style="margin-top:6px;">
-                            <a class="btn btn-azul btn-sm" href="${getMailtoUrl(p.email, subject, msg15)}">✉ E-mail (15d)</a>
-                            <a class="btn btn-turquesa btn-sm" target="_blank" rel="noopener" href="${getWhatsAppUrl(p.tel, msg15)}">💬 WhatsApp (15d)</a>
-                            <button class="btn btn-amarelo btn-sm" onclick="downloadVaccineIcs(getCurrentPatient(), getCurrentPatient().vacinas.itens[${idx}], '15 dias antes', '${rem15}')">📅 .ics</button>
-                          </div>
-                        </div>
-                      </div>
-                      <div style="margin-top:6px; font-size:0.75rem; color:var(--texto-suave);">
-                        ${p.email ? `E-mail: <strong>${escapeHtml(p.email)}</strong>` : 'Cadastre o e-mail do tutor em Editar Paciente para preencher o destinatário.'}
-                        ${p.tel ? ` • WhatsApp: <strong>${escapeHtml(p.tel)}</strong>` : ''}
+                      <div><strong>30d:</strong> ${formatDateBR(rem30)} | <strong>15d:</strong> ${formatDateBR(rem15)}</div>
+                      <div class="shortcut-bar">
+                        <a class="btn btn-turquesa btn-sm" target="_blank" rel="noopener" href="${getWhatsAppUrl(p.tel, buildVaccineReminderMessage(p, item, '15 dias', rem15))}">💬 WhatsApp</a>
+                        <a class="btn btn-azul btn-sm" href="${getMailtoUrl(p.email, 'Lembrete de vacina', buildVaccineReminderMessage(p, item, '15 dias', rem15))}">✉ E-mail</a>
+                        <button class="btn btn-amarelo btn-sm" onclick="downloadVaccineIcs(getCurrentPatient(), getCurrentPatient().vacinas.itens[${idx}], '15 dias', '${rem15}')">📅 .ics</button>
                       </div>
                     </div>
                   ` : ''}
                 </div>
               `;
             }).join('')}
-
-            <br />
-
-            <div style="border-top:2px dashed var(--azul-borda); padding-top:14px;">
-              <h3>🐛 Desparasitação e Vermifugação</h3>
-              <div class="grid-4">
-                <div class="field">
-                  <label>Desparasitação e Vermifugação</label>
-                  <input type="text" value="${escapeHtml(desp.produto || '')}" onchange="updateDesparasitacao('produto', this.value)" placeholder="Ex: Drontal / NexGard" />
-                </div>
-                <div class="field">
-                  <label>Dose / Via</label>
-                  <input type="text" value="${escapeHtml(desp.doseVia || '')}" onchange="updateDesparasitacao('doseVia', this.value)" placeholder="Ex: 1 comp VO" />
-                </div>
-                <div class="field">
-                  <label>Data</label>
-                  <input type="date" value="${escapeHtml(desp.data || '')}" onchange="updateDesparasitacao('data', this.value)" />
-                </div>
-                <div class="field">
-                  <label>Próximo reforço</label>
-                  <input type="date" value="${escapeHtml(desp.proximoReforco || '')}" onchange="updateDesparasitacao('proximoReforco', this.value)" />
-                </div>
-              </div>
+            <div class="grid-4" style="margin-top:12px;">
+              <div class="field"><label>Desparasitação</label><input type="text" value="${escapeHtml(desp.produto || '')}" onchange="updateDesparasitacao('produto', this.value)" /></div>
+              <div class="field"><label>Dose / Via</label><input type="text" value="${escapeHtml(desp.doseVia || '')}" onchange="updateDesparasitacao('doseVia', this.value)" /></div>
+              <div class="field"><label>Data</label><input type="date" value="${escapeHtml(desp.data || '')}" onchange="updateDesparasitacao('data', this.value)" /></div>
+              <div class="field"><label>Próximo reforço</label><input type="date" value="${escapeHtml(desp.proximoReforco || '')}" onchange="updateDesparasitacao('proximoReforco', this.value)" /></div>
             </div>
           </div>
         </div>
       `;
     }
 
-    function updateVacExameFisico(field, value) {
-      const p = getCurrentPatient();
-      if (!p) return;
-      p.vacinas.exameFisico[field] = value;
-      saveAll();
+    function updateVacExameFisico(field, value) { const p = getCurrentPatient(); if (p) { p.vacinas.exameFisico[field] = value; saveAll(); } }
+    function updateVacinaItem(idx, field, value) { const p = getCurrentPatient(); if (!p?.vacinas.itens[idx]) return; p.vacinas.itens[idx][field] = value; saveAll(); if (field === 'proximaVacina') renderMainPanel(); }
+    function addVacinaItem() { const p = getCurrentPatient(); if (!p) return; p.vacinas.itens.push({ id: 'vac_' + Date.now(), vacina: '', marca: '', lote: '', validade: '', dataAplicacao: new Date().toISOString().split('T')[0], proximaVacina: '' }); saveAll(); renderMainPanel(); }
+    function removeVacinaItem(idx) { const p = getCurrentPatient(); if (!p) return; if (p.vacinas.itens.length === 1) p.vacinas.itens[0] = { id: 'vac_' + Date.now(), vacina: '', marca: '', lote: '', validade: '', dataAplicacao: new Date().toISOString().split('T')[0], proximaVacina: '' }; else p.vacinas.itens.splice(idx, 1); saveAll(); renderMainPanel(); }
+    function updateDesparasitacao(field, value) { const p = getCurrentPatient(); if (p) { p.vacinas.desparasitacao[field] = value; saveAll(); } }
+    function toDatetimeLocalValue(isoStr) { const d = new Date(isoStr || Date.now()); if (isNaN(d.getTime())) return ''; const pad = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+
+    function renderReceitasTab(p) {
+      const localAtual = (rxLocal || p.termos?.localDocumento || 'São Paulo');
+      const dataAtual = formatDateBR(new Date().toISOString().split('T')[0]);
+      const isManipulado = rxTipo === 'manipulado';
+      const isEspecial = rxTipo === 'especial';
+      const tituloRx = isManipulado ? 'RECEITA DE MEDICAMENTO MANIPULADO' : (isEspecial ? 'RECEITA CONTROLE ESPECIAL' : 'RECEITA SIMPLES');
+
+      return `
+        <div class="tab-content ${activeTab === 'receitas' ? 'active' : ''}">
+          <div class="module-card">
+            <h3>💊 Receita</h3>
+
+            <div class="rx-templates-bar">
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
+                <div class="field" style="flex:1; min-width:200px;">
+                  <label>Nome do Modelo de Receita</label>
+                  <input type="text" id="rx-template-name" value="${escapeHtml(rxTemplateName)}" placeholder="Ex: Pós-op cão, Suplemento felino..." oninput="rxTemplateName = this.value;" />
+                </div>
+                <button class="btn btn-rosa btn-sm" onclick="saveCurrentAsRxTemplate()">💾 Salvar como Modelo</button>
+              </div>
+              <div class="rx-templates-list">
+                ${rxTemplates.length
+                  ? rxTemplates.map(t => `
+                      <div class="rx-template-chip">
+                        <strong>${escapeHtml(t.nome)}</strong>
+                        <span class="badge badge-lilas">${escapeHtml(t.tipo)}</span>
+                        <button class="btn btn-turquesa btn-sm" style="padding:3px 7px; font-size:0.74rem;" onclick="applyRxTemplate('${escapeHtml(t.id)}')">Aplicar</button>
+                        <button class="btn btn-rosa btn-sm" style="padding:3px 7px; font-size:0.74rem;" onclick="deleteRxTemplate('${escapeHtml(t.id)}')">✕</button>
+                      </div>
+                    `).join('')
+                  : '<span style="font-size:0.8rem; color:var(--texto-suave);">Nenhum modelo de receita salvo ainda.</span>'
+                }
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-bottom:10px;">
+              <div class="field">
+                <label>Tipo</label>
+                <select id="rx-tipo" onchange="rxTipo = this.value; renderMainPanel();">
+                  <option value="simples" ${rxTipo === 'simples' ? 'selected' : ''}>Simples</option>
+                  <option value="especial" ${rxTipo === 'especial' ? 'selected' : ''}>Controle Especial (2 vias)</option>
+                  <option value="manipulado" ${rxTipo === 'manipulado' ? 'selected' : ''}>Manipulado</option>
+                </select>
+              </div>
+              <div class="field"><label>Local</label><input type="text" id="rx-local" value="${escapeHtml(localAtual)}" oninput="rxLocal = this.value; updateRxPreview();" /></div>
+              <div class="field"><label>Observações</label><input type="text" id="rx-obs" value="${escapeHtml(rxObs)}" oninput="rxObs = this.value; updateRxPreview();" /></div>
+            </div>
+
+            ${isManipulado ? `
+              <div class="grid-2" style="margin-bottom:10px;">
+                <div class="field"><label>Fórmula / Composição</label><textarea oninput="rxManipulado.formula = this.value; updateRxPreview();">${escapeHtml(rxManipulado.formula)}</textarea></div>
+                <div class="field"><label>Forma Farmacêutica / Veículo</label><textarea oninput="rxManipulado.veiculo = this.value; updateRxPreview();">${escapeHtml(rxManipulado.veiculo)}</textarea></div>
+                <div class="field"><label>Posologia / Modo de Uso</label><textarea oninput="rxManipulado.posologia = this.value; updateRxPreview();">${escapeHtml(rxManipulado.posologia)}</textarea></div>
+                <div class="field"><label>Quantidade / Embalagem</label><input type="text" value="${escapeHtml(rxManipulado.quantidade)}" oninput="rxManipulado.quantidade = this.value; updateRxPreview();" /></div>
+              </div>
+            ` : `
+              <div id="rx-meds"></div>
+              <div style="margin-bottom:10px;">
+                <button class="btn btn-turquesa btn-sm" onclick="addRxMed()">+ Medicamento</button>
+              </div>
+            `}
+
+            <div class="grid-3" style="margin-bottom:12px;">
+              <div class="field"><label>Assinatura — Nome</label><input type="text" id="rx-sig-nome" value="${escapeHtml(rxAssinatura.nome)}" oninput="rxAssinatura.nome = this.value; updateRxPreview();" /></div>
+              <div class="field"><label>Assinatura — CRMV</label><input type="text" id="rx-sig-crmv" value="${escapeHtml(rxAssinatura.crmv)}" oninput="rxAssinatura.crmv = this.value; updateRxPreview();" /></div>
+              <div class="field"><label>Assinatura — MAPA</label><input type="text" id="rx-sig-mapa" value="${escapeHtml(rxAssinatura.mapa)}" oninput="rxAssinatura.mapa = this.value; updateRxPreview();" /></div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+              <button class="btn btn-amarelo btn-sm" onclick="printReceita()">🖨 Imprimir Receita</button>
+              <button class="btn btn-azul btn-sm" onclick="resetRxAssinatura()">↺ Reaplicar assinatura padrão</button>
+            </div>
+
+            <div class="atestado-preview" id="rx-preview">
+              <div class="doc-header-loc">
+                <strong>${escapeHtml(tituloRx)}</strong>
+                <span><strong>Local e data:</strong> ${escapeHtml(localAtual)}, ${escapeHtml(dataAtual)}</span>
+              </div>
+              <div id="rx-preview-body"></div>
+              <div id="rx-preview-sig">${renderDocSignatureHtml(localAtual, dataAtual, rxAssinatura)}</div>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
-    function updateVacinaItem(idx, field, value) {
-      const p = getCurrentPatient();
-      if (!p || !p.vacinas.itens[idx]) return;
-      p.vacinas.itens[idx][field] = value;
-      saveAll();
-      if (field === 'proximaVacina') {
-        renderMainPanel();
-      }
-    }
-
-    function addVacinaItem(sameDayDate = '') {
-      const p = getCurrentPatient();
-      if (!p) return;
-      const baseDate = sameDayDate || (p.vacinas.itens?.[0]?.dataAplicacao) || new Date().toISOString().split('T')[0];
-      p.vacinas.itens.push({
-        id: 'vac_' + Date.now(),
-        vacina: '',
-        marca: '',
-        lote: '',
-        validade: '',
-        dataAplicacao: baseDate,
-        proximaVacina: ''
-      });
-      saveAll();
+    function resetRxAssinatura() {
+      rxAssinatura = {
+        nome: vetProfile.nome || DEFAULT_VET_PROFILE.nome,
+        crmv: vetProfile.crmv || DEFAULT_VET_PROFILE.crmv,
+        mapa: vetProfile.mapa || DEFAULT_VET_PROFILE.mapa
+      };
       renderMainPanel();
-      showToast('Nova vacina adicionada no dia!');
+      showToast('Assinatura reaplicada!');
     }
 
-    function removeVacinaItem(idx) {
-      const p = getCurrentPatient();
-      if (!p) return;
-      if (p.vacinas.itens.length === 1) {
-        p.vacinas.itens[0] = {
-          id: 'vac_' + Date.now(),
-          vacina: '',
-          marca: '',
-          lote: '',
-          validade: '',
-          dataAplicacao: new Date().toISOString().split('T')[0],
-          proximaVacina: ''
-        };
-      } else {
-        p.vacinas.itens.splice(idx, 1);
+    function buildRxBodyHtml(p) {
+      const obsHtml = rxObs.trim() ? `<p style="margin-top:6px;"><strong>Observações:</strong> ${escapeHtml(rxObs.trim())}</p>` : '';
+      if (rxTipo === 'manipulado') {
+        return `
+          <p style="margin-bottom:6px;"><strong>Paciente:</strong> ${escapeHtml(p.nome)} | <strong>Tutor:</strong> ${escapeHtml(p.tutor)}</p>
+          <p style="margin-bottom:4px;"><strong>Fórmula / Composição:</strong> ${escapeHtml(rxManipulado.formula || '—')}</p>
+          <p style="margin-bottom:4px;"><strong>Forma Farmacêutica / Veículo:</strong> ${escapeHtml(rxManipulado.veiculo || '—')}</p>
+          <p style="margin-bottom:4px;"><strong>Posologia / Modo de Uso:</strong> ${escapeHtml(rxManipulado.posologia || '—')}</p>
+          <p style="margin-bottom:4px;"><strong>Quantidade:</strong> ${escapeHtml(rxManipulado.quantidade || '—')}</p>
+          ${obsHtml}
+        `;
       }
-      saveAll();
-      renderMainPanel();
+      const validMeds = rxMeds.filter(m => m.farmaco.trim());
+      return `
+        <p style="margin-bottom:6px;"><strong>Paciente:</strong> ${escapeHtml(p.nome)} | <strong>Tutor:</strong> ${escapeHtml(p.tutor)}</p>
+        ${validMeds.length
+          ? validMeds.map((m, i) => `<p style="margin-bottom:4px;"><strong>${i + 1}. ${escapeHtml(m.farmaco)}</strong>${m.conc ? ` (${escapeHtml(m.conc)})` : ''} — ${escapeHtml(m.posologia)}${m.qtd ? ` • Qtd: ${escapeHtml(m.qtd)}` : ''}</p>`).join('')
+          : '<p style="color:var(--texto-suave);">Adicione ao menos um medicamento.</p>'}
+        ${obsHtml}
+      `;
     }
 
-    function updateDesparasitacao(field, value) {
-      const p = getCurrentPatient();
-      if (!p) return;
-      p.vacinas.desparasitacao[field] = value;
-      saveAll();
-    }
-
-    function toDatetimeLocalValue(isoStr) {
-      const d = new Date(isoStr || Date.now());
-      if (isNaN(d.getTime())) return '';
-      const pad = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    function updateRxPreview() {
+      const p = getCurrentPatient(); if (!p) return;
+      const bodyEl = document.getElementById('rx-preview-body');
+      const sigEl = document.getElementById('rx-preview-sig');
+      const localAtual = (rxLocal || p.termos?.localDocumento || 'São Paulo');
+      const dataAtual = formatDateBR(new Date().toISOString().split('T')[0]);
+      if (bodyEl) bodyEl.innerHTML = buildRxBodyHtml(p);
+      if (sigEl) sigEl.innerHTML = renderDocSignatureHtml(localAtual, dataAtual, rxAssinatura);
     }
 
     function renderMainPanel() {
       const panel = document.getElementById('main-panel');
       const p = getCurrentPatient();
-      if (!p) {
-        panel.innerHTML = `
-          <div class="empty-state">
-            <div class="emoji">🩺</div>
-            <h2>Selecione ou cadastre um paciente</h2>
-            <p style="margin-top:6px;">Tudo fica salvo automaticamente no navegador (separado do VetFicha).</p>
-            <button class="btn btn-rosa" style="margin-top:16px;" onclick="openPatientModal()">+ Cadastrar primeiro paciente</button>
-          </div>
-        `;
-        return;
-      }
-
+      if (!p) { panel.innerHTML = `<div class="empty-state"><div class="emoji">🩺</div><h2>Selecione ou cadastre um paciente</h2></div>`; return; }
       const mapsUrl = p.endereco ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.endereco)}` : '';
-
       panel.innerHTML = `
         <div class="patient-banner">
           <div>
-            <h2>
-              ${escapeHtml(p.nome)}
-              <span class="badge badge-turquesa">${escapeHtml(p.especie)}</span>
-              ${p.raca ? `<span class="badge badge-amarelo">${escapeHtml(p.raca)}</span>` : ''}
-            </h2>
-            <div style="font-size:0.86rem; color:var(--azul-texto); margin-top:4px;">
-              <strong>Tutor:</strong> ${escapeHtml(p.tutor)}
-              ${p.cpf ? ` • <strong>CPF:</strong> ${escapeHtml(p.cpf)}` : ''}
-              ${p.peso ? ` • <strong>Peso:</strong> ${escapeHtml(p.peso)} kg` : ''}
-              ${p.data ? ` • <strong>Data:</strong> ${formatDateBR(p.data)}` : ''}
-            </div>
-            ${p.endereco ? `
-              <div style="margin-top:6px; font-size:0.84rem;">
-                📍 ${escapeHtml(p.endereco)}
-                <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn btn-laranja btn-sm" style="margin-left:6px;">Abrir no Maps</a>
-              </div>
-            ` : ''}
+            <h2>${escapeHtml(p.nome)} <span class="badge badge-turquesa">${escapeHtml(p.especie)}</span> ${p.raca ? `<span class="badge badge-amarelo">${escapeHtml(p.raca)}</span>` : ''}</h2>
+            <div style="font-size:0.86rem; color:var(--azul-texto); margin-top:4px;"><strong>Tutor:</strong> ${escapeHtml(p.tutor)} ${p.cpf ? `• <strong>CPF:</strong> ${escapeHtml(p.cpf)}` : ''} ${p.peso ? `• <strong>Peso:</strong> ${escapeHtml(p.peso)} kg` : ''}</div>
+            ${p.endereco ? `<div style="margin-top:6px; font-size:0.84rem;">📍 ${escapeHtml(p.endereco)} <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn btn-laranja btn-sm">Maps</a></div>` : ''}
           </div>
           <div class="patient-banner-actions">
-            <select id="pdf-mode" class="search-box" style="width:auto; padding:6px 10px;">
-              <option value="completo">PDF: Prontuário Completo</option>
-              <option value="tutor">PDF: Resumo para o Tutor</option>
-            </select>
+            <select id="pdf-mode" class="search-box" style="width:auto; padding:6px 10px;"><option value="completo">PDF: Completo</option><option value="tutor">PDF: Tutor</option></select>
             <button class="btn btn-amarelo btn-sm" onclick="printProntuario()">🖨 Exportar PDF</button>
             <button class="btn btn-rosa btn-sm" onclick="openPatientModal('${p.id}')">✏ Editar</button>
             <button class="btn btn-azul btn-sm" onclick="deletePatient('${p.id}')">🗑</button>
           </div>
         </div>
-
         <div class="tabs">
           <button class="tab-btn ${activeTab === 'consultas' ? 'active' : ''}" onclick="switchTab('consultas')">🩺 Consultas</button>
           <button class="tab-btn ${activeTab === 'vacinas' ? 'active' : ''}" onclick="switchTab('vacinas')">💉 Vacina</button>
-          <button class="tab-btn ${activeTab === 'cirurgia' ? 'active' : ''}" onclick="switchTab('cirurgia')">🔪 Módulo Cirúrgico</button>
-          <button class="tab-btn ${activeTab === 'exames' ? 'active' : ''}" onclick="switchTab('exames')">🧪 Exames (Fotos/PDF)</button>
-          <button class="tab-btn ${activeTab === 'receitas' ? 'active' : ''}" onclick="switchTab('receitas')">💊 Receitas &amp; Doses</button>
+          <button class="tab-btn ${activeTab === 'termos' ? 'active' : ''}" onclick="switchTab('termos')">📄 Termos &amp; GTAs</button>
+          <button class="tab-btn ${activeTab === 'cirurgia' ? 'active' : ''}" onclick="switchTab('cirurgia')">🔪 Cirurgia</button>
+          <button class="tab-btn ${activeTab === 'exames' ? 'active' : ''}" onclick="switchTab('exames')">🧪 Exames</button>
+          <button class="tab-btn ${activeTab === 'receitas' ? 'active' : ''}" onclick="switchTab('receitas')">💊 Receitas</button>
+          <button class="tab-btn ${activeTab === 'historico_geral' ? 'active' : ''}" onclick="switchTab('historico_geral')">📚 Histórico Geral</button>
         </div>
-
         ${renderConsultasTab(p)}
         ${renderVacinasTab(p)}
-
-        <!-- ABA CIRÚRGICO -->
+        ${renderTermosTab(p)}
+        ${renderHistoricoGeralTab(p)}
         <div class="tab-content ${activeTab === 'cirurgia' ? 'active' : ''}">
           <div class="module-card">
-            <h3>🔪 Registro Cirúrgico &amp; Anestésico</h3>
+            <h3>🔪 Registro Cirúrgico</h3>
             <div class="grid-3">
-              <div class="field">
-                <label>Procedimento</label>
-                <input type="text" value="${escapeHtml(p.cirurgia?.procedimento || '')}" onchange="updateCirurgia('procedimento', this.value)" placeholder="Ex: OSH, nodulectomia..." />
-              </div>
-              <div class="field">
-                <label>Risco ASA</label>
-                <select onchange="updateCirurgia('asa', this.value)">
-                  ${['ASA I', 'ASA II', 'ASA III', 'ASA IV', 'ASA V'].map(a => `<option value="${a}" ${p.cirurgia?.asa === a ? 'selected' : ''}>${a}</option>`).join('')}
-                </select>
-              </div>
-              <div class="field">
-                <label>Tempo Cirúrgico</label>
-                <input type="text" value="${escapeHtml(p.cirurgia?.tempo || '')}" onchange="updateCirurgia('tempo', this.value)" placeholder="Ex: 45 min" />
-              </div>
+              <div class="field"><label>Procedimento</label><input type="text" value="${escapeHtml(p.cirurgia?.procedimento || '')}" onchange="updateCirurgia('procedimento', this.value)" /></div>
+              <div class="field"><label>ASA</label><select onchange="updateCirurgia('asa', this.value)">${['ASA I', 'ASA II', 'ASA III', 'ASA IV', 'ASA V'].map(a => `<option value="${a}" ${p.cirurgia?.asa === a ? 'selected' : ''}>${a}</option>`).join('')}</select></div>
+              <div class="field"><label>Tempo</label><input type="text" value="${escapeHtml(p.cirurgia?.tempo || '')}" onchange="updateCirurgia('tempo', this.value)" /></div>
             </div>
-            <div class="field" style="margin-top:10px;">
-              <label>Protocolo Anestésico / Analgesia</label>
-              <textarea onchange="updateCirurgia('anestesia', this.value)" placeholder="MPA, indução, manutenção, analgesia intra/pós-operatória...">${escapeHtml(p.cirurgia?.anestesia || '')}</textarea>
-            </div>
-            <div class="field" style="margin-top:10px;">
-              <label>Descrição Cirúrgica</label>
-              <textarea onchange="updateCirurgia('descricao', this.value)" placeholder="Acesso, técnica, suturas, intercorrências...">${escapeHtml(p.cirurgia?.descricao || '')}</textarea>
-            </div>
-            <div class="field" style="margin-top:10px;">
-              <label>Orientações Pós-Operatórias</label>
-              <textarea onchange="updateCirurgia('posOp', this.value)" placeholder="Cuidados com ferida, colar elizabetano, retorno para pontos...">${escapeHtml(p.cirurgia?.posOp || '')}</textarea>
-            </div>
+            <div class="field" style="margin-top:10px;"><label>Pós-Operatório</label><textarea onchange="updateCirurgia('posOp', this.value)">${escapeHtml(p.cirurgia?.posOp || '')}</textarea></div>
           </div>
         </div>
-
-        <!-- ABA EXAMES -->
         <div class="tab-content ${activeTab === 'exames' ? 'active' : ''}">
           <div class="module-card">
-            <h3>🧪 Anexar Exames (Fotos ou PDF)</h3>
-            <p style="font-size:0.8rem; color:var(--texto-suave); margin-bottom:10px;">Arquivos leves ficam salvos junto à ficha no navegador. Evite PDFs muito grandes para não estourar o limite do armazenamento local.</p>
-            <label class="btn btn-turquesa btn-sm" style="cursor:pointer;">
-              + Subir Foto ou PDF
-              <input type="file" accept="image/*,.pdf" style="display:none" onchange="uploadExam(event)" />
-            </label>
+            <h3>🧪 Exames</h3>
+            <label class="btn btn-turquesa btn-sm" style="cursor:pointer;">+ Subir <input type="file" accept="image/*,.pdf" style="display:none" onchange="uploadExam(event)" /></label>
             <div class="exam-grid">
-              ${(p.exames || []).map((ex, i) => `
-                <div class="exam-card">
-                  ${ex.type.startsWith('image/') ? `<img src="${ex.data}" class="exam-thumb" alt="${escapeHtml(ex.name)}" />` : `<div class="exam-thumb" style="display:flex;align-items:center;justify-content:center;font-size:2rem;">📄</div>`}
-                  <div style="font-size:0.82rem; font-weight:700; word-break:break-all;">${escapeHtml(ex.name)}</div>
-                  <div style="font-size:0.74rem; color:var(--texto-suave);">${escapeHtml(ex.date)}</div>
-                  <div style="display:flex; gap:6px;">
-                    <a href="${ex.data}" download="${escapeHtml(ex.name)}" class="btn btn-azul btn-sm">Baixar</a>
-                    <button class="btn btn-rosa btn-sm" onclick="removeExam(${i})">Excluir</button>
-                  </div>
-                </div>
-              `).join('') || '<p style="font-size:0.84rem; color:var(--texto-suave);">Nenhum exame anexado.</p>'}
+              ${(p.exames || []).map((ex, i) => `<div class="exam-card"><div style="font-size:0.82rem; font-weight:700;">${escapeHtml(ex.name)}</div><div style="font-size:0.74rem;">${escapeHtml(ex.date)}</div><button class="btn btn-rosa btn-sm" onclick="removeExam(${i})">Excluir</button></div>`).join('')}
             </div>
           </div>
         </div>
-
-        <!-- ABA RECEITAS & DOSES -->
-        <div class="tab-content ${activeTab === 'receitas' ? 'active' : ''}">
-          <div class="module-card">
-            <h3>🧮 Calculadora Rápida de Dose por Peso</h3>
-            <div class="grid-4">
-              <div class="field">
-                <label>Peso (kg)</label>
-                <input type="number" step="0.001" id="dose-peso" value="${escapeHtml(p.peso || '')}" oninput="calcDose()" />
-              </div>
-              <div class="field">
-                <label>Dose (mg/kg)</label>
-                <input type="number" step="0.01" id="dose-mgkg" placeholder="Ex: 5" oninput="calcDose()" />
-              </div>
-              <div class="field">
-                <label>Concentração (mg/mL)</label>
-                <input type="number" step="0.01" id="dose-conc" placeholder="Ex: 10" oninput="calcDose()" />
-              </div>
-              <div class="field">
-                <label>Resultado</label>
-                <input type="text" id="dose-result" readonly style="background:var(--amarelo); font-weight:700; color:var(--amarelo-texto);" />
-              </div>
-            </div>
-            <div class="shortcut-bar">
-              <button class="btn btn-laranja btn-sm" onclick="openDrawer()">🧰 Abrir Ferramentas (Vet Guide / Prescreve / Smart)</button>
-            </div>
-          </div>
-
-          <div class="module-card">
-            <h3>👨‍⚕️ Dados do Veterinário nas Receitas (Fixos)</h3>
-            <div class="vet-summary-box" style="margin-bottom:12px;">
-              <div><strong>${escapeHtml(vetProfile.nome)}</strong></div>
-              <div>${escapeHtml(vetProfile.crmv)} • ${escapeHtml(vetProfile.mapa)}</div>
-              <div style="margin-top:4px; font-size:0.82rem; color:var(--azul-texto);">
-                Endereço na receita: <strong>${vetProfile.incluirEndereco ? escapeHtml(vetProfile.endereco || DEFAULT_VET_PROFILE.endereco) : 'Oculto (caixa desmarcada)'}</strong>
-              </div>
-            </div>
-
-            <div style="margin-bottom:10px;">
-              <label class="checkbox-row">
-                <input type="checkbox" id="rx-include-address" ${vetProfile.incluirEndereco ? 'checked' : ''} onchange="toggleRxAddress(this.checked)" />
-                Incluir endereço na receita
-              </label>
-            </div>
-
-            <div id="rx-address-wrap" style="display:${vetProfile.incluirEndereco ? 'block' : 'none'}; margin-bottom:12px;">
-              <div class="field">
-                <label>Endereço do Veterinário para a Receita</label>
-                <input type="text" id="rx-vet-address" value="${escapeHtml(vetProfile.endereco || DEFAULT_VET_PROFILE.endereco)}" oninput="updateVetProfile('endereco', this.value)" placeholder="Rua Itapiru, 724 - Saúde/SP" />
-              </div>
-            </div>
-
-            <details>
-              <summary style="cursor:pointer; font-size:0.84rem; font-weight:700; color:var(--azul-texto);">Ajustar dados fixos (opcional)</summary>
-              <div class="grid-3" style="margin-top:10px;">
-                <div class="field">
-                  <label>Nome</label>
-                  <input type="text" value="${escapeHtml(vetProfile.nome)}" onchange="updateVetProfile('nome', this.value)" />
-                </div>
-                <div class="field">
-                  <label>CRMV</label>
-                  <input type="text" value="${escapeHtml(vetProfile.crmv)}" onchange="updateVetProfile('crmv', this.value)" />
-                </div>
-                <div class="field">
-                  <label>Registro Mapa</label>
-                  <input type="text" value="${escapeHtml(vetProfile.mapa)}" onchange="updateVetProfile('mapa', this.value)" />
-                </div>
-              </div>
-            </details>
-          </div>
-
-          <div class="module-card">
-            <h3>📝 Emitir Receita (Simples ou Controle Especial 2 vias)</h3>
-            <div class="grid-2" style="margin-bottom:10px;">
-              <div class="field">
-                <label>Tipo de Receita</label>
-                <select id="rx-tipo">
-                  <option value="simples">Receita Simples (1 via)</option>
-                  <option value="especial">Receita de Controle Especial (2 vias — Farmácia/Tutor)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Observações Gerais</label>
-                <input type="text" id="rx-obs" placeholder="Retorno em 7 dias, administrar com alimento..." />
-              </div>
-            </div>
-            <div id="rx-meds"></div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-              <button class="btn btn-turquesa btn-sm" onclick="addRxMed()">+ Adicionar Medicamento</button>
-              <button class="btn btn-amarelo btn-sm" onclick="printReceita()">🖨 Imprimir / Gerar PDF da Receita</button>
-              <a class="btn btn-azul btn-sm" href="https://assinador.iti.br" target="_blank" rel="noopener">✍️ Assinar PDF no gov.br</a>
-            </div>
-            <div class="gov-box no-print">
-              <div class="gov-box-title">🔐 Assinatura digital gov.br (após salvar o PDF)</div>
-              <div class="gov-box-note">
-                1. Gere/salve o PDF da receita ao lado. 2. Envie o PDF no Assinador ITI com conta gov.br prata ou ouro e confirme no app gov.br.
-              </div>
-              <div class="shortcut-bar" style="margin-top:0;">
-                <a class="btn btn-turquesa btn-sm" href="https://assinador.iti.br" target="_blank" rel="noopener">🌐 Abrir Assinador ITI (gov.br)</a>
-                <a class="btn btn-azul btn-sm" href="https://play.google.com/store/apps/details?id=br.gov.meugovbr&hl=pt_BR" target="_blank" rel="noopener">📱 App gov.br (Android)</a>
-                <a class="btn btn-azul btn-sm" href="https://apps.apple.com/br/app/gov-br/id1506827551" target="_blank" rel="noopener"> App gov.br (iOS)</a>
-              </div>
-            </div>
-          </div>
-        </div>
+        ${renderReceitasTab(p)}
       `;
-
       if (activeTab === 'receitas') {
-        renderRxMeds();
-        calcDose();
+        if (rxTipo !== 'manipulado') renderRxMeds();
+        updateRxPreview();
       }
     }
 
     function renderConsultasTab(p) {
-      const consultasSorted = [...(p.consultas || [])].sort((a, b) => {
-        const ta = Date.parse(a.dataHoraIso || '') || 0;
-        const tb = Date.parse(b.dataHoraIso || '') || 0;
-        return tb - ta;
-      });
+      const consultasSorted = [...(p.consultas || [])].sort((a, b) => (Date.parse(b.dataHoraIso || '') || 0) - (Date.parse(a.dataHoraIso || '') || 0));
       const activeCons = getActiveConsulta(p);
-
       const toolbarHtml = `
         <div class="consulta-toolbar">
-          <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; flex:1; min-width:240px;">
+          <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; flex:1;">
             <div class="field" style="min-width:230px; flex:1;">
-              <label>Consulta em edição</label>
-              <select onchange="selectConsulta(this.value)">
-                ${consultasSorted.map(c => `
-                  <option value="${escapeHtml(c.id)}" ${activeCons && c.id === activeCons.id ? 'selected' : ''}>
-                    ${escapeHtml(c.titulo)} — ${escapeHtml(c.dataHoraLabel)}
-                  </option>
-                `).join('')}
-              </select>
+              <label>Consulta</label>
+              <select onchange="selectConsulta(this.value)">${consultasSorted.map(c => `<option value="${escapeHtml(c.id)}" ${activeCons && c.id === activeCons.id ? 'selected' : ''}>${escapeHtml(c.titulo)} — ${escapeHtml(c.dataHoraLabel)}</option>`).join('')}</select>
             </div>
             <button class="btn btn-turquesa btn-sm" onclick="createNewConsulta()">+ Nova Consulta</button>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; gap:8px;">
             <button class="btn ${consultaViewMode === 'prontuario' ? 'btn-rosa' : 'btn-azul'} btn-sm" onclick="setConsultaViewMode('prontuario')">📋 Prontuário</button>
-            <button class="btn ${consultaViewMode === 'historico' ? 'btn-rosa' : 'btn-azul'} btn-sm" onclick="setConsultaViewMode('historico')">📚 Histórico (${p.consultas.length})</button>
+            <button class="btn ${consultaViewMode === 'historico' ? 'btn-rosa' : 'btn-azul'} btn-sm" onclick="setConsultaViewMode('historico')">📚 Histórico</button>
           </div>
         </div>
       `;
-
       if (consultaViewMode === 'historico') {
-        const timelineItems = getOrderedTimelineItems(p);
-        return `
-          <div class="tab-content ${activeTab === 'consultas' ? 'active' : ''}">
-            ${toolbarHtml}
-            <div class="module-card">
-              <h3>
-                <span>📚 Histórico Completo (Consultas &amp; Evoluções por Data)</span>
-                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                  <select class="search-box" style="width:auto; padding:5px 9px; font-size:0.8rem;" onchange="setHistoryOrder(this.value)">
-                    <option value="desc" ${historyOrder === 'desc' ? 'selected' : ''}>Mais recentes primeiro</option>
-                    <option value="asc" ${historyOrder === 'asc' ? 'selected' : ''}>Mais antigas primeiro</option>
-                  </select>
-                  <button class="btn btn-amarelo btn-sm" onclick="printHistorico()">🖨 Imprimir Histórico</button>
-                </div>
-              </h3>
-              <div class="timeline">
-                ${timelineItems.map(item => {
-                  if (item.type === 'consulta') {
-                    const c = item.consulta;
-                    return `
-                      <div class="timeline-item consulta-entry">
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                          <span class="timeline-date" style="background:#EDE9FE; color:#5B21B6;">🩺 ${escapeHtml(c.titulo)} • ${escapeHtml(item.dataHora)}</span>
-                          <button class="btn btn-azul btn-sm" onclick="selectConsulta('${escapeHtml(c.id)}')">Abrir consulta</button>
-                        </div>
-                        <div class="timeline-text" style="font-size:0.84rem; margin-bottom:4px;">
-                          <strong>Sinais:</strong> FC ${escapeHtml(c.sinaisVitais?.fc || '-')} | FR ${escapeHtml(c.sinaisVitais?.fr || '-')} | Temp ${escapeHtml(c.sinaisVitais?.temp || '-')} | ECC ${escapeHtml(c.sinaisVitais?.ecc || '-')}
-                        </div>
-                        ${c.anamnese ? `<div class="timeline-text"><strong>Anamnese:</strong> ${escapeHtml(c.anamnese)}</div>` : ''}
-                        ${c.manejo ? `<div class="timeline-text" style="margin-top:4px;"><strong>Manejo:</strong> ${escapeHtml(c.manejo)}</div>` : ''}
-                      </div>
-                    `;
-                  }
-                  const ev = item.evolucao;
-                  return `
-                    <div class="timeline-item evolucao-entry">
-                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                        <span class="timeline-date">🕒 Evolução (${escapeHtml(item.consulta.titulo)}) • ${escapeHtml(item.dataHora)}</span>
-                        <button class="btn btn-azul btn-sm" onclick="removeEvolucao('${escapeHtml(item.consulta.id)}', '${escapeHtml(ev.id)}')">✕</button>
-                      </div>
-                      <div class="timeline-text">${escapeHtml(ev.texto)}</div>
-                    </div>
-                  `;
-                }).join('') || '<p style="font-size:0.84rem; color:var(--texto-suave);">Nenhum registro no histórico.</p>'}
-              </div>
-            </div>
-          </div>
-        `;
+        const items = getOrderedTimelineItems(p);
+        return `<div class="tab-content ${activeTab === 'consultas' ? 'active' : ''}">${toolbarHtml}<div class="module-card"><div class="timeline">${items.map(it => `<div class="timeline-item"><span class="timeline-date">${escapeHtml(it.dataHora)}</span><div class="timeline-text">${escapeHtml(it.consulta?.anamnese || it.evolucao?.texto || '')}</div></div>`).join('')}</div></div></div>`;
       }
-
       const c = activeCons;
       return `
-        <div class="tab-content ${activeTab === 'consultas' ? 'active' : ''}">
-          ${toolbarHtml}
-
+        <div class="tab-content ${activeTab === 'consultas' ? 'active' : ''}">${toolbarHtml}
           <div class="module-card">
-            <h3>
-              <span>Prontuário — ${escapeHtml(c.titulo)}</span>
-              <span class="badge badge-lilas">${escapeHtml(c.dataHoraLabel)}</span>
-            </h3>
+            <h3><span>${escapeHtml(c.titulo)}</span><span class="badge badge-lilas">${escapeHtml(c.dataHoraLabel)}</span></h3>
             <div class="grid-2" style="margin-bottom:10px;">
-              <div class="field">
-                <label>Título / Tipo da Consulta</label>
-                <input type="text" value="${escapeHtml(c.titulo)}" onchange="updateConsultaField('titulo', this.value)" placeholder="Ex: Consulta Inicial, Retorno..." />
-              </div>
-              <div class="field">
-                <label>Data e Hora da Consulta</label>
-                <input type="datetime-local" value="${escapeHtml(toDatetimeLocalValue(c.dataHoraIso))}" onchange="updateConsultaDateTime(this.value)" />
-              </div>
+              <div class="field"><label>Título</label><input type="text" value="${escapeHtml(c.titulo)}" onchange="updateConsultaField('titulo', this.value)" /></div>
+              <div class="field"><label>Data/Hora</label><input type="datetime-local" value="${escapeHtml(toDatetimeLocalValue(c.dataHoraIso))}" onchange="updateConsultaDateTime(this.value)" /></div>
             </div>
-            <div class="grid-4">
-              <div class="field">
-                <label>FC (bpm)</label>
-                <input type="text" value="${escapeHtml(c.sinaisVitais?.fc || '')}" onchange="updateVital('fc', this.value)" placeholder="Ex: 110 bpm" />
-              </div>
-              <div class="field">
-                <label>FR (mpm)</label>
-                <input type="text" value="${escapeHtml(c.sinaisVitais?.fr || '')}" onchange="updateVital('fr', this.value)" placeholder="Ex: 24 mpm" />
-              </div>
-              <div class="field">
-                <label>Temperatura (°C)</label>
-                <input type="text" value="${escapeHtml(c.sinaisVitais?.temp || '')}" onchange="updateVital('temp', this.value)" placeholder="Ex: 38.5 °C" />
-              </div>
-              <div class="field">
-                <label>ECC / Condição</label>
-                <input type="text" value="${escapeHtml(c.sinaisVitais?.ecc || '')}" onchange="updateVital('ecc', this.value)" placeholder="Ex: 3/5" />
-              </div>
-            </div>
+            <div class="field"><label>Anamnese</label><textarea onchange="updateConsultaField('anamnese', this.value)">${escapeHtml(c.anamnese || '')}</textarea></div>
           </div>
-
           <div class="module-card">
-            <h3>Anamnese &amp; Manejo</h3>
-            <div class="field">
-              <label>Anamnese / Queixa Principal</label>
-              <textarea onchange="updateConsultaField('anamnese', this.value)" placeholder="Relato do tutor, histórico clínico, sinais observados...">${escapeHtml(c.anamnese || '')}</textarea>
-            </div>
-            <div class="field" style="margin-top:10px;">
-              <label>Manejo / Ambiente / Dieta</label>
-              <textarea onchange="updateConsultaField('manejo', this.value)" placeholder="Detalhes do recinto, temperatura, umidade, alimentação...">${escapeHtml(c.manejo || '')}</textarea>
-            </div>
-          </div>
-
-          <div class="module-card">
-            <h3>Evolução desta Consulta (carimbada com data e hora)</h3>
-            <div class="field">
-              <textarea id="new-evolucao" placeholder="Escreva um novo registro de evolução ou retorno para esta consulta..."></textarea>
-            </div>
-            <div style="margin-top:8px;">
-              <button class="btn btn-turquesa btn-sm" onclick="addEvolucao()">+ Adicionar Evolução com Data/Hora</button>
-            </div>
-            <div class="timeline">
-              ${(c.evolucoes || []).slice().reverse().map(ev => `
-                <div class="timeline-item">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="timeline-date">🕒 ${escapeHtml(ev.dataHora)}</span>
-                    <button class="btn btn-azul btn-sm" onclick="removeEvolucao('${escapeHtml(c.id)}', '${escapeHtml(ev.id)}')">✕</button>
-                  </div>
-                  <div class="timeline-text">${escapeHtml(ev.texto)}</div>
-                </div>
-              `).join('') || '<p style="font-size:0.84rem; color:var(--texto-suave);">Nenhuma evolução registrada nesta consulta.</p>'}
-            </div>
+            <h3>Evolução</h3>
+            <div class="field"><textarea id="new-evolucao"></textarea></div>
+            <div style="margin-top:8px;"><button class="btn btn-turquesa btn-sm" onclick="addEvolucao()">+ Adicionar Evolução</button></div>
+            <div class="timeline">${(c.evolucoes || []).slice().reverse().map(ev => `<div class="timeline-item"><span class="timeline-date">${escapeHtml(ev.dataHora)}</span><div class="timeline-text">${escapeHtml(ev.texto)}</div></div>`).join('')}</div>
           </div>
         </div>
       `;
     }
 
-    function updateConsultaField(field, value) {
-      const p = getCurrentPatient();
-      const c = getActiveConsulta(p);
-      if (!c) return;
-      c[field] = value;
-      saveAll();
-    }
-
-    function updateConsultaDateTime(localVal) {
-      const p = getCurrentPatient();
-      const c = getActiveConsulta(p);
-      if (!c || !localVal) return;
-      const d = new Date(localVal);
-      if (isNaN(d.getTime())) return;
-      c.dataHoraIso = d.toISOString();
-      c.dataHoraLabel = formatDateTime(d);
-      saveAll();
-      renderMainPanel();
-    }
-
-    function updateVital(field, value) {
-      const p = getCurrentPatient();
-      const c = getActiveConsulta(p);
-      if (!c) return;
-      if (!c.sinaisVitais) c.sinaisVitais = {};
-      c.sinaisVitais[field] = value;
-      saveAll();
-    }
-
-    function updateCirurgia(field, value) {
-      const p = getCurrentPatient();
-      if (!p) return;
-      if (!p.cirurgia) p.cirurgia = {};
-      p.cirurgia[field] = value;
-      saveAll();
-    }
-
-    function addEvolucao() {
-      const p = getCurrentPatient();
-      const c = getActiveConsulta(p);
-      const box = document.getElementById('new-evolucao');
-      const texto = (box.value || '').trim();
-      if (!c || !texto) return;
-      const now = new Date();
-      if (!c.evolucoes) c.evolucoes = [];
-      c.evolucoes.push({
-        id: 'ev_' + Date.now(),
-        dataHoraIso: now.toISOString(),
-        dataHora: formatDateTime(now),
-        texto
-      });
-      saveAll();
-      renderMainPanel();
-      showToast('Evolução registrada!');
-    }
-
-    function removeEvolucao(consultaId, evolucaoId) {
-      const p = getCurrentPatient();
-      if (!p || !confirm('Remover este comentário da evolução?')) return;
-      const c = (p.consultas || []).find(x => x.id === consultaId);
-      if (!c) return;
-      c.evolucoes = (c.evolucoes || []).filter(ev => ev.id !== evolucaoId);
-      saveAll();
-      renderMainPanel();
-    }
+    function updateConsultaField(field, value) { const p = getCurrentPatient(); const c = getActiveConsulta(p); if (c) { c[field] = value; saveAll(); } }
+    function updateConsultaDateTime(localVal) { const p = getCurrentPatient(); const c = getActiveConsulta(p); const d = new Date(localVal); if (c && !isNaN(d.getTime())) { c.dataHoraIso = d.toISOString(); c.dataHoraLabel = formatDateTime(d); saveAll(); renderMainPanel(); } }
+    function updateCirurgia(field, value) { const p = getCurrentPatient(); if (p) { p.cirurgia[field] = value; saveAll(); } }
+    function addEvolucao() { const p = getCurrentPatient(); const c = getActiveConsulta(p); const texto = (document.getElementById('new-evolucao').value || '').trim(); if (!c || !texto) return; const now = new Date(); c.evolucoes.push({ id: 'ev_' + Date.now(), dataHoraIso: now.toISOString(), dataHora: formatDateTime(now), texto }); saveAll(); renderMainPanel(); }
 
     function uploadExam(event) {
-      const file = event.target.files[0];
-      const p = getCurrentPatient();
-      if (!file || !p) return;
+      const file = event.target.files[0]; const p = getCurrentPatient(); if (!file || !p) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
-        if (!p.exames) p.exames = [];
-        p.exames.unshift({
-          name: file.name,
-          type: file.type,
-          date: formatDateTime(new Date()),
-          data: e.target.result
-        });
-        try {
-          saveAll();
-          renderMainPanel();
-          showToast('Exame anexado!');
-        } catch (err) {
-          p.exames.shift();
-          alert('Arquivo muito grande para o armazenamento local do navegador.');
-        }
-      };
+      reader.onload = e => { p.exames.unshift({ name: file.name, type: file.type, date: formatDateTime(new Date()), data: e.target.result }); saveAll(); renderMainPanel(); };
       reader.readAsDataURL(file);
     }
-
-    function removeExam(index) {
-      const p = getCurrentPatient();
-      if (!p || !confirm('Excluir este exame?')) return;
-      p.exames.splice(index, 1);
-      saveAll();
-      renderMainPanel();
-    }
-
-    function calcDose() {
-      const peso = parseFloat(document.getElementById('dose-peso')?.value || 0);
-      const mgkg = parseFloat(document.getElementById('dose-mgkg')?.value || 0);
-      const conc = parseFloat(document.getElementById('dose-conc')?.value || 0);
-      const out = document.getElementById('dose-result');
-      if (!out) return;
-      if (peso > 0 && mgkg > 0) {
-        const mg = peso * mgkg;
-        if (conc > 0) {
-          const ml = mg / conc;
-          out.value = `${mg.toFixed(2)} mg (${ml.toFixed(2)} mL)`;
-        } else {
-          out.value = `${mg.toFixed(2)} mg`;
-        }
-      } else {
-        out.value = '';
-      }
-    }
-
-    function updateVetProfile(field, value) {
-      vetProfile[field] = value;
-      saveVetProfile();
-    }
-
-    function toggleRxAddress(checked) {
-      vetProfile.incluirEndereco = Boolean(checked);
-      if (vetProfile.incluirEndereco && !(vetProfile.endereco || '').trim()) {
-        vetProfile.endereco = DEFAULT_VET_PROFILE.endereco;
-      }
-      saveVetProfile();
-      renderMainPanel();
-    }
-
-    let rxMeds = [{ farmaco: '', conc: '', posologia: '', qtd: '' }];
+    function removeExam(i) { const p = getCurrentPatient(); if (p && confirm('Excluir?')) { p.exames.splice(i, 1); saveAll(); renderMainPanel(); } }
 
     function renderRxMeds() {
-      const wrap = document.getElementById('rx-meds');
-      if (!wrap) return;
-      wrap.innerHTML = rxMeds.map((m, i) => `
-        <div class="med-row">
-          <div class="field"><label>Fármaco / Princípio Ativo</label><input type="text" value="${escapeHtml(m.farmaco)}" oninput="rxMeds[${i}].farmaco=this.value" placeholder="Ex: Meloxicam" /></div>
-          <div class="field"><label>Concentração</label><input type="text" value="${escapeHtml(m.conc)}" oninput="rxMeds[${i}].conc=this.value" placeholder="Ex: 0,5 mg/mL" /></div>
-          <div class="field"><label>Posologia / Via</label><input type="text" value="${escapeHtml(m.posologia)}" oninput="rxMeds[${i}].posologia=this.value" placeholder="Ex: Dar 0,2 mL VO a cada 24h por 5 dias" /></div>
-          <div class="field"><label>Quantidade</label><input type="text" value="${escapeHtml(m.qtd)}" oninput="rxMeds[${i}].qtd=this.value" placeholder="Ex: 1 frasco" /></div>
-          <button class="btn btn-rosa btn-sm" onclick="removeRxMed(${i})">✕</button>
-        </div>
-      `).join('');
+      const wrap = document.getElementById('rx-meds'); if (!wrap) return;
+      wrap.innerHTML = rxMeds.map((m, i) => `<div class="med-row"><div class="field"><label>Fármaco</label><input type="text" value="${escapeHtml(m.farmaco)}" oninput="rxMeds[${i}].farmaco=this.value; updateRxPreview();" /></div><div class="field"><label>Conc.</label><input type="text" value="${escapeHtml(m.conc)}" oninput="rxMeds[${i}].conc=this.value; updateRxPreview();" /></div><div class="field"><label>Posologia</label><input type="text" value="${escapeHtml(m.posologia)}" oninput="rxMeds[${i}].posologia=this.value; updateRxPreview();" /></div><div class="field"><label>Qtd.</label><input type="text" value="${escapeHtml(m.qtd)}" oninput="rxMeds[${i}].qtd=this.value; updateRxPreview();" /></div><button class="btn btn-rosa btn-sm" onclick="removeRxMed(${i})">✕</button></div>`).join('');
     }
-
-    function addRxMed() {
-      rxMeds.push({ farmaco: '', conc: '', posologia: '', qtd: '' });
-      renderRxMeds();
-    }
-
-    function removeRxMed(i) {
-      if (rxMeds.length === 1) {
-        rxMeds[0] = { farmaco: '', conc: '', posologia: '', qtd: '' };
-      } else {
-        rxMeds.splice(i, 1);
-      }
-      renderRxMeds();
-    }
-
-    function renderSignatureBlock(dateText, compact = false) {
-      const vetNome = escapeHtml(vetProfile.nome || DEFAULT_VET_PROFILE.nome);
-      const vetCred = escapeHtml(`${vetProfile.crmv || DEFAULT_VET_PROFILE.crmv} • ${vetProfile.mapa || DEFAULT_VET_PROFILE.mapa}`);
-      return `
-        <div class="print-sig-row" ${compact ? 'style="margin-top:10px; padding-top:6px;"' : ''}>
-          <div class="print-sig-date">Data: ${escapeHtml(dateText)}</div>
-          <div class="print-sig">
-            <div class="print-sig-line"></div>
-            <div><strong>${vetNome}</strong></div>
-            <div>${vetCred}</div>
-          </div>
-        </div>
-      `;
-    }
-
-    function printHistorico() {
-      const p = getCurrentPatient();
-      if (!p) return;
-      const area = document.getElementById('print-area');
-      const vetLines = getVetHeaderLines();
-      const nowStr = formatDateTime(new Date());
-      const items = getOrderedTimelineItems(p);
-
-      area.innerHTML = `
-        <div class="print-via">
-          <div class="print-header">
-            <div>
-              <div class="print-title">VetClinica — Histórico de Consultas &amp; Evoluções</div>
-              ${vetLines.map(line => `<div>${escapeHtml(line)}</div>`).join('')}
-            </div>
-            <div style="text-align:right;">
-              <div><strong>Emitido em:</strong> ${nowStr}</div>
-              <div><strong>Ordem:</strong> ${historyOrder === 'asc' ? 'Mais antigas' : 'Mais recentes'}</div>
-            </div>
-          </div>
-          <div class="print-section">
-            <h4>Paciente &amp; Tutor</h4>
-            <p><strong>Paciente:</strong> ${escapeHtml(p.nome)} (${escapeHtml(p.especie)}) | <strong>Tutor:</strong> ${escapeHtml(p.tutor)}</p>
-          </div>
-          <div class="print-section">
-            <h4>Linha do Tempo</h4>
-            ${items.map(item => {
-              if (item.type === 'consulta') {
-                const c = item.consulta;
-                return `
-                  <p style="margin-bottom:8px;">
-                    <strong>[${escapeHtml(item.dataHora)}] ${escapeHtml(c.titulo)}</strong><br/>
-                    Sinais: FC ${escapeHtml(c.sinaisVitais?.fc || '-')} | FR ${escapeHtml(c.sinaisVitais?.fr || '-')} | Temp ${escapeHtml(c.sinaisVitais?.temp || '-')} | ECC ${escapeHtml(c.sinaisVitais?.ecc || '-')}<br/>
-                    ${c.anamnese ? `Anamnese: ${escapeHtml(c.anamnese)}<br/>` : ''}
-                    ${c.manejo ? `Manejo: ${escapeHtml(c.manejo)}` : ''}
-                  </p>
-                `;
-              }
-              return `
-                <p style="margin-bottom:6px; margin-left:14px;">
-                  <strong>↳ Evolução [${escapeHtml(item.dataHora)}]:</strong> ${escapeHtml(item.evolucao.texto)}
-                </p>
-              `;
-            }).join('')}
-          </div>
-          ${renderSignatureBlock(nowStr, false)}
-        </div>
-      `;
-      window.print();
-    }
+    function addRxMed() { rxMeds.push({ farmaco: '', conc: '', posologia: '', qtd: '' }); renderRxMeds(); updateRxPreview(); }
+    function removeRxMed(i) { if (rxMeds.length === 1) rxMeds[0] = { farmaco: '', conc: '', posologia: '', qtd: '' }; else rxMeds.splice(i, 1); renderRxMeds(); updateRxPreview(); }
 
     function printProntuario() {
-      const p = getCurrentPatient();
-      if (!p) return;
-      const mode = document.getElementById('pdf-mode')?.value || 'completo';
-      const activeCons = getActiveConsulta(p);
-      const area = document.getElementById('print-area');
-      const vetLines = getVetHeaderLines();
+      const p = getCurrentPatient(); if (!p) return;
       const nowStr = formatDateTime(new Date());
-      const timelineItems = getOrderedTimelineItems(p);
-      const vac = p.vacinas || createDefaultVacinasBlock();
-
-      area.innerHTML = `
-        <div class="print-via">
-          <div class="print-header">
-            <div>
-              <div class="print-title">VetClinica — ${mode === 'tutor' ? 'Resumo do Atendimento' : 'Prontuário Completo'}</div>
-              ${vetLines.map(line => `<div>${escapeHtml(line)}</div>`).join('')}
-            </div>
-            <div style="text-align:right;">
-              <div><strong>Emitido em:</strong> ${nowStr}</div>
-              <div><strong>Abertura:</strong> ${formatDateBR(p.data)}</div>
-            </div>
-          </div>
-
-          <div class="print-section">
-            <h4>Identificação do Paciente &amp; Tutor</h4>
-            <p><strong>Paciente:</strong> ${escapeHtml(p.nome)} | <strong>Espécie:</strong> ${escapeHtml(p.especie)} | <strong>Raça:</strong> ${escapeHtml(p.raca || '-')}</p>
-            <p><strong>Sexo:</strong> ${escapeHtml(p.sexo)} | <strong>Idade:</strong> ${escapeHtml(p.idade || '-')} | <strong>Peso:</strong> ${escapeHtml(p.peso || '-')} kg</p>
-            <p><strong>Tutor:</strong> ${escapeHtml(p.tutor)} ${p.cpf ? '| <strong>CPF:</strong> ' + escapeHtml(p.cpf) : ''} ${p.tel ? '| <strong>Tel:</strong> ' + escapeHtml(p.tel) : ''}</p>
-            ${p.endereco ? `<p><strong>Endereço:</strong> ${escapeHtml(p.endereco)}</p>` : ''}
-          </div>
-
-          ${activeCons && mode === 'completo' ? `
-            <div class="print-section">
-              <h4>Consulta Atual (${escapeHtml(activeCons.titulo)} — ${escapeHtml(activeCons.dataHoraLabel)})</h4>
-              <p>FC: ${escapeHtml(activeCons.sinaisVitais?.fc || '-')} | FR: ${escapeHtml(activeCons.sinaisVitais?.fr || '-')} | Temp: ${escapeHtml(activeCons.sinaisVitais?.temp || '-')} | ECC: ${escapeHtml(activeCons.sinaisVitais?.ecc || '-')}</p>
-              ${activeCons.anamnese ? `<p style="margin-top:4px;"><strong>Anamnese:</strong> ${escapeHtml(activeCons.anamnese)}</p>` : ''}
-              ${activeCons.manejo ? `<p style="margin-top:4px;"><strong>Manejo:</strong> ${escapeHtml(activeCons.manejo)}</p>` : ''}
-            </div>
-          ` : ''}
-
-          ${(vac.itens || []).some(it => it.vacina) ? `
-            <div class="print-section">
-              <h4>Vacinação &amp; Desparasitação</h4>
-              ${vac.itens.filter(it => it.vacina).map(it => `
-                <p>• <strong>${escapeHtml(it.vacina)}</strong> (Marca: ${escapeHtml(it.marca || '-')} | Lote: ${escapeHtml(it.lote || '-')} | Validade: ${formatDateBR(it.validade) || '-'} | Aplicação: ${formatDateBR(it.dataAplicacao) || '-'} | Próxima: ${formatDateBR(it.proximaVacina) || '-'})</p>
-              `).join('')}
-              ${vac.desparasitacao?.produto ? `<p style="margin-top:4px;"><strong>Desparasitação / Vermifugação:</strong> ${escapeHtml(vac.desparasitacao.produto)} (${escapeHtml(vac.desparasitacao.doseVia || '-')}) — Data: ${formatDateBR(vac.desparasitacao.data) || '-'}</p>` : ''}
-            </div>
-          ` : ''}
-
-          ${(p.cirurgia?.procedimento || p.cirurgia?.posOp) ? `
-            <div class="print-section">
-              <h4>Módulo Cirúrgico</h4>
-              ${p.cirurgia.procedimento ? `<p><strong>Procedimento:</strong> ${escapeHtml(p.cirurgia.procedimento)} (${escapeHtml(p.cirurgia.asa || '')} • ${escapeHtml(p.cirurgia.tempo || '-')})</p>` : ''}
-              ${mode === 'completo' && p.cirurgia.anestesia ? `<p><strong>Anestesia:</strong> ${escapeHtml(p.cirurgia.anestesia)}</p>` : ''}
-              ${mode === 'completo' && p.cirurgia.descricao ? `<p><strong>Descrição:</strong> ${escapeHtml(p.cirurgia.descricao)}</p>` : ''}
-              ${p.cirurgia.posOp ? `<p><strong>Pós-Operatório:</strong> ${escapeHtml(p.cirurgia.posOp)}</p>` : ''}
-            </div>
-          ` : ''}
-
-          ${timelineItems.length ? `
-            <div class="print-section">
-              <h4>Histórico de Consultas &amp; Evoluções</h4>
-              ${timelineItems.map(item => item.type === 'consulta'
-                ? `<p style="margin-bottom:6px;"><strong>[${escapeHtml(item.dataHora)}] ${escapeHtml(item.consulta.titulo)}</strong> — ${escapeHtml(item.consulta.anamnese || '')}</p>`
-                : `<p style="margin-bottom:5px; margin-left:12px;"><strong>↳ Evolução [${escapeHtml(item.dataHora)}]:</strong> ${escapeHtml(item.evolucao.texto)}</p>`
-              ).join('')}
-            </div>
-          ` : ''}
-
-          ${renderSignatureBlock(nowStr, false)}
-        </div>
-      `;
+      const allItems = getAllPatientRecordsTimeline(p);
+      document.getElementById('print-area').innerHTML = `<div class="print-via"><div class="print-header"><div><div class="print-title">Prontuário — ${escapeHtml(p.nome)}</div><div>${escapeHtml(vetProfile.nome)} • ${escapeHtml(vetProfile.crmv)}</div></div><div>${nowStr}</div></div>${allItems.map(it => `<p style="margin-bottom:4px;"><strong>[${escapeHtml(it.dataHora)}]</strong> ${escapeHtml(it.titulo || it.consulta?.titulo || 'Evolução')} — ${escapeHtml(it.resumo || it.evolucao?.texto || it.consulta?.anamnese || '')}</p>`).join('')}</div>`;
       window.print();
     }
 
     function printReceita() {
-      const p = getCurrentPatient();
-      if (!p) return;
-      const tipo = document.getElementById('rx-tipo')?.value || 'simples';
-      const obs = document.getElementById('rx-obs')?.value || '';
-      const validMeds = rxMeds.filter(m => m.farmaco.trim() !== '');
-      if (validMeds.length === 0) {
-        alert('Adicione pelo menos um medicamento para imprimir a receita.');
-        return;
-      }
+      const p = getCurrentPatient(); if (!p) return;
+      const isManipulado = rxTipo === 'manipulado';
+      const isEspecial = rxTipo === 'especial';
+      const validMeds = rxMeds.filter(m => m.farmaco.trim());
+      if (!isManipulado && !validMeds.length) { showToast('Adicione ao menos um medicamento.'); return; }
+      if (isManipulado && !rxManipulado.formula.trim() && !rxManipulado.posologia.trim()) { showToast('Preencha a fórmula ou posologia do manipulado.'); return; }
 
-      const vetLines = getVetHeaderLines();
+      const localVal = (rxLocal || p.termos?.localDocumento || 'São Paulo').trim();
       const dateBR = formatDateBR(new Date().toISOString().split('T')[0]);
-      const isEspecial = tipo === 'especial';
+      const titulo = isManipulado ? 'RECEITA DE MEDICAMENTO MANIPULADO' : (isEspecial ? 'RECEITA CONTROLE ESPECIAL' : 'RECEITA SIMPLES');
+      const bodyHtml = buildRxBodyHtml(p);
 
-      const buildVia = (label) => `
+      const via = label => `
         <div class="print-via ${isEspecial ? 'via-especial' : ''}">
-          <div class="print-header">
-            <div>
-              <div class="print-title">${isEspecial ? 'RECEITUÁRIO DE CONTROLE ESPECIAL' : 'RECEITA VETERINÁRIA SIMPLES'}</div>
-              ${vetLines.map((line, idx) => `<div>${idx === 0 ? '<strong>' + escapeHtml(line) + '</strong>' : escapeHtml(line)}</div>`).join('')}
-            </div>
-            <div style="text-align:right; font-size:9.5pt;">
-              <div><strong>${label}</strong></div>
-              <div>Data: ${dateBR}</div>
-            </div>
+          <div class="doc-header-loc">
+            <strong>${escapeHtml(titulo)}${isEspecial ? ` — ${escapeHtml(label)}` : ''}</strong>
+            <span><strong>Local e data:</strong> ${escapeHtml(localVal)}, ${escapeHtml(dateBR)}</span>
           </div>
-
-          <div class="print-section">
-            <p><strong>Paciente:</strong> ${escapeHtml(p.nome)} (${escapeHtml(p.especie)}${p.peso ? ' • ' + escapeHtml(p.peso) + ' kg' : ''})</p>
-            <p><strong>Tutor:</strong> ${escapeHtml(p.tutor)} ${p.cpf ? '• <strong>CPF:</strong> ' + escapeHtml(p.cpf) : ''}</p>
-            ${p.endereco ? `<p><strong>Endereço:</strong> ${escapeHtml(p.endereco)}</p>` : ''}
-          </div>
-
-          <div class="print-section">
-            <h4>Prescrição</h4>
-            ${validMeds.map((m, idx) => `
-              <p style="margin-bottom:${isEspecial ? '5px' : '8px'};">
-                <strong>${idx + 1}. ${escapeHtml(m.farmaco)}</strong> ${m.conc ? `(${escapeHtml(m.conc)})` : ''} — <em>${escapeHtml(m.qtd || '')}</em><br/>
-                ${escapeHtml(m.posologia)}
-              </p>
-            `).join('')}
-            ${obs ? `<p style="margin-top:6px;"><strong>Observações:</strong> ${escapeHtml(obs)}</p>` : ''}
-          </div>
-
-          ${renderSignatureBlock(dateBR, isEspecial)}
+          ${bodyHtml}
+          ${renderDocSignatureHtml(localVal, dateBR, rxAssinatura)}
         </div>
       `;
-
-      const area = document.getElementById('print-area');
-      area.innerHTML = isEspecial
-        ? buildVia('1ª VIA — RETENÇÃO DA FARMÁCIA') + buildVia('2ª VIA — ORIENTAÇÃO DO TUTOR')
-        : buildVia('VIA ÚNICA');
+      document.getElementById('print-area').innerHTML = isEspecial ? via('1ª VIA') + via('2ª VIA') : via('VIA ÚNICA');
       window.print();
     }
 
     function exportBackup() {
-      const blob = new Blob([JSON.stringify({ app: 'VetClinica', patients, vetProfile }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ app: 'VetClinica', patients, vetProfile, rxTemplates }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `vetclinica_backup_${new Date().toISOString().split('T')[0]}.json`;
       a.click();
-      showToast('Backup JSON exportado!');
     }
-
     function importBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (Array.isArray(parsed.patients)) {
-            patients = parsed.patients.map(migratePatientRecord);
-            if (parsed.vetProfile) {
-              vetProfile = { ...DEFAULT_VET_PROFILE, ...parsed.vetProfile };
-              saveVetProfile();
-            }
-            saveAll();
-            selectedId = patients.length ? patients[0].id : null;
-            renderPatientList();
-            renderMainPanel();
-            showToast('Backup importado com sucesso!');
-          } else {
-            alert('Arquivo JSON inválido.');
-          }
-        } catch {
-          alert('Erro ao ler o arquivo JSON.');
+      const f = event.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        const parsed = JSON.parse(e.target.result);
+        if (Array.isArray(parsed.patients)) {
+          patients = parsed.patients.map(migratePatientRecord);
+          saveAll();
+          selectedId = patients[0]?.id || null;
         }
+        if (Array.isArray(parsed.rxTemplates)) {
+          rxTemplates = parsed.rxTemplates;
+          saveRxTemplates();
+        }
+        renderPatientList();
+        renderMainPanel();
+        showToast('Backup importado!');
       };
-      reader.readAsText(file);
+      r.readAsText(f);
     }
 
-    function openDrawer() {
-      document.getElementById('drawer-backdrop').classList.add('open');
-      document.getElementById('tools-drawer').classList.add('open');
-    }
-    function closeDrawer() {
-      document.getElementById('drawer-backdrop').classList.remove('open');
-      document.getElementById('tools-drawer').classList.remove('open');
-    }
+    function openDrawer() { document.getElementById('drawer-backdrop').classList.add('open'); document.getElementById('tools-drawer').classList.add('open'); }
+    function closeDrawer() { document.getElementById('drawer-backdrop').classList.remove('open'); document.getElementById('tools-drawer').classList.remove('open'); }
 
-    let timerRemaining = 15.0;
-    let timerInterval = null;
-
-    function playBeep() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.frequency.value = 880;
-        osc.type = 'sine';
-        gain.gain.value = 0.15;
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 300);
-      } catch {}
-    }
-
-    function updateTimerUI() {
-      document.getElementById('timer-display').textContent = timerRemaining.toFixed(1) + 's';
-      document.getElementById('timer-bar').style.width = ((timerRemaining / 15) * 100) + '%';
-    }
-
-    function toggleTimer() {
-      const btn = document.getElementById('timer-toggle');
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        btn.textContent = '▶ Continuar';
-        return;
-      }
-      if (timerRemaining <= 0) timerRemaining = 15.0;
-      btn.textContent = '⏸ Pausar';
-      timerInterval = setInterval(() => {
-        timerRemaining = Math.max(0, timerRemaining - 0.1);
-        updateTimerUI();
-        if (timerRemaining <= 0) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          btn.textContent = '▶ Iniciar';
-          playBeep();
-          showToast('⏰ 15 segundos concluídos!');
-        }
-      }, 100);
-    }
-
-    function resetTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      timerRemaining = 15.0;
-      document.getElementById('timer-toggle').textContent = '▶ Iniciar';
-      updateTimerUI();
-    }
-
-    function calcR3() {
-      const a = parseFloat(document.getElementById('r3-a').value);
-      const b = parseFloat(document.getElementById('r3-b').value);
-      const c = parseFloat(document.getElementById('r3-c').value);
-      const out = document.getElementById('r3-x');
-      if (a && !isNaN(b) && !isNaN(c)) {
-        out.value = ((b * c) / a).toFixed(3);
-      } else {
-        out.value = '';
-      }
-    }
-
+    let timerRemaining = 15.0, timerInterval = null;
+    function updateTimerUI() { document.getElementById('timer-display').textContent = timerRemaining.toFixed(1) + 's'; document.getElementById('timer-bar').style.width = ((timerRemaining / 15) * 100) + '%'; }
+    function toggleTimer() { const btn = document.getElementById('timer-toggle'); if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = '▶ Continuar'; return; } if (timerRemaining <= 0) timerRemaining = 15.0; btn.textContent = '⏸ Pausar'; timerInterval = setInterval(() => { timerRemaining = Math.max(0, timerRemaining - 0.1); updateTimerUI(); if (timerRemaining <= 0) { clearInterval(timerInterval); timerInterval = null; btn.textContent = '▶ Iniciar'; } }, 100); }
+    function resetTimer() { clearInterval(timerInterval); timerInterval = null; timerRemaining = 15.0; document.getElementById('timer-toggle').textContent = '▶ Iniciar'; updateTimerUI(); }
+    function calcR3() { const a = parseFloat(document.getElementById('r3-a').value), b = parseFloat(document.getElementById('r3-b').value), c = parseFloat(document.getElementById('r3-c').value); document.getElementById('r3-x').value = (a && !isNaN(b) && !isNaN(c)) ? ((b * c) / a).toFixed(3) : ''; }
     let calcExpr = '';
-    function calcInput(val) {
-      if (calcExpr === '0') calcExpr = '';
-      calcExpr += val;
-      document.getElementById('calc-display').value = calcExpr;
-    }
-    function calcClear() {
-      calcExpr = '';
-      document.getElementById('calc-display').value = '0';
-    }
-    function calcBack() {
-      calcExpr = calcExpr.slice(0, -1);
-      document.getElementById('calc-display').value = calcExpr || '0';
-    }
-    function calcEqual() {
-      try {
-        const res = Function('"use strict";return (' + calcExpr + ')')();
-        calcExpr = String(Number(res.toFixed(6)));
-        document.getElementById('calc-display').value = calcExpr;
-      } catch {
-        document.getElementById('calc-display').value = 'Erro';
-        calcExpr = '';
-      }
-    }
+    function calcInput(val) { if (calcExpr === '0') calcExpr = ''; calcExpr += val; document.getElementById('calc-display').value = calcExpr; }
+    function calcClear() { calcExpr = ''; document.getElementById('calc-display').value = '0'; }
+    function calcBack() { calcExpr = calcExpr.slice(0, -1); document.getElementById('calc-display').value = calcExpr || '0'; }
+    function calcEqual() { try { const r = Function('"use strict";return (' + calcExpr + ')')(); calcExpr = String(Number(r.toFixed(6))); document.getElementById('calc-display').value = calcExpr; } catch { document.getElementById('calc-display').value = 'Erro'; calcExpr = ''; } }
 
     let epubChaptersData = [];
-
-    async function handleEpubUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      document.getElementById('epub-status').textContent = 'Lendo arquivo EPUB...';
-      try {
-        const arrayBuf = await file.arrayBuffer();
-        await parseEpub(arrayBuf, file.name);
-        saveEpubToDB(file.name, arrayBuf);
-      } catch {
-        document.getElementById('epub-status').textContent = 'Erro ao abrir o EPUB.';
-      }
-    }
-
-    async function parseEpub(arrayBuf, name) {
-      if (typeof JSZip === 'undefined') {
-        document.getElementById('epub-status').textContent = 'Biblioteca JSZip indisponível (verifique a internet).';
-        return;
-      }
-      const zip = await JSZip.loadAsync(arrayBuf);
-      const htmlFiles = Object.keys(zip.files).filter(k => /\.(xhtml|html|htm)$/i.test(k)).sort();
-      epubChaptersData = [];
-      for (const path of htmlFiles) {
-        const text = await zip.files[path].async('string');
-        const clean = text.replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<script[\s\S]*?<\/script>/gi, '');
-        epubChaptersData.push({ title: path.split('/').pop(), html: clean });
-      }
-      const sel = document.getElementById('epub-chapters');
-      sel.innerHTML = epubChaptersData.map((c, i) => `<option value="${i}">${escapeHtml(c.title)}</option>`).join('');
-      sel.style.display = 'block';
-      document.getElementById('epub-viewer').style.display = 'block';
-      document.getElementById('epub-status').textContent = `Carregado: ${name} (${epubChaptersData.length} capítulos)`;
-      showEpubChapter();
-    }
-
-    function showEpubChapter() {
-      const idx = parseInt(document.getElementById('epub-chapters').value || 0, 10);
-      const viewer = document.getElementById('epub-viewer');
-      if (epubChaptersData[idx]) {
-        const div = document.createElement('div');
-        div.innerHTML = epubChaptersData[idx].html;
-        viewer.textContent = div.innerText || div.textContent || '';
-      }
-    }
-
-    function saveEpubToDB(name, buf) {
-      const req = indexedDB.open(EPUB_DB_NAME, 1);
-      req.onupgradeneeded = () => req.result.createObjectStore('files');
-      req.onsuccess = () => {
-        const tx = req.result.transaction('files', 'readwrite');
-        tx.objectStore('files').put({ name, buf }, 'lastEpub');
-      };
-    }
-
-    function loadEpubFromDB() {
-      const req = indexedDB.open(EPUB_DB_NAME, 1);
-      req.onupgradeneeded = () => req.result.createObjectStore('files');
-      req.onsuccess = () => {
-        const tx = req.result.transaction('files', 'readonly');
-        const getReq = tx.objectStore('files').get('lastEpub');
-        getReq.onsuccess = () => {
-          if (getReq.result) {
-            parseEpub(getReq.result.buf, getReq.result.name);
-          }
-        };
-      };
-    }
+    async function handleEpubUpload(event) { const f = event.target.files[0]; if (!f) return; const buf = await f.arrayBuffer(); await parseEpub(buf, f.name); saveEpubToDB(f.name, buf); }
+    async function parseEpub(buf, name) { if (typeof JSZip === 'undefined') return; const zip = await JSZip.loadAsync(buf); const files = Object.keys(zip.files).filter(k => /\.(xhtml|html|htm)$/i.test(k)).sort(); epubChaptersData = []; for (const p of files) epubChaptersData.push({ title: p.split('/').pop(), html: await zip.files[p].async('string') }); const sel = document.getElementById('epub-chapters'); sel.innerHTML = epubChaptersData.map((c, i) => `<option value="${i}">${escapeHtml(c.title)}</option>`).join(''); sel.style.display = 'block'; document.getElementById('epub-viewer').style.display = 'block'; document.getElementById('epub-status').textContent = `Carregado: ${name}`; showEpubChapter(); }
+    function showEpubChapter() { const idx = parseInt(document.getElementById('epub-chapters').value || 0, 10); const d = document.createElement('div'); d.innerHTML = epubChaptersData[idx]?.html || ''; document.getElementById('epub-viewer').textContent = d.innerText || d.textContent || ''; }
+    function saveEpubToDB(name, buf) { const req = indexedDB.open(EPUB_DB_NAME, 1); req.onupgradeneeded = () => req.result.createObjectStore('files'); req.onsuccess = () => req.result.transaction('files', 'readwrite').objectStore('files').put({ name, buf }, 'lastEpub'); }
+    function loadEpubFromDB() { const req = indexedDB.open(EPUB_DB_NAME, 1); req.onupgradeneeded = () => req.result.createObjectStore('files'); req.onsuccess = () => { const getReq = req.result.transaction('files', 'readonly').objectStore('files').get('lastEpub'); getReq.onsuccess = e => { if (e.target.result) parseEpub(e.target.result.buf, e.target.result.name); }; }; }
 
     if (patients.length > 0) selectedId = patients[0].id;
     renderPatientList();
